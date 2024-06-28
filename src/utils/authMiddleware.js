@@ -1,0 +1,38 @@
+ 
+import { verifyToken } from "./securityutils";
+import { getPhoneNumberByUserId } from "./securityutils";
+
+export default function authMiddleware(handler) {
+  return async (req, res) => {
+    
+    // Verify authentication token
+    const token = req.headers.authorization?.replace('Bearer ', '');
+    var {userId} = req.query;
+    var phoneNumber ;
+    if(userId != null){
+      phoneNumber = await getPhoneNumberByUserId(userId);
+    }
+    
+    if(phoneNumber==null){
+      phoneNumber = req.body.phone_number;
+    }
+
+    // console.log('print token ',token);
+    
+    if (!token) {
+      return res.status(401).json({ message: 'Unauthorized: Missing token' });
+    }
+
+    const userData =  await verifyToken(token,phoneNumber);
+
+    if (!userData) {
+      return res.status(401).json({ message: 'Unauthorized: Invalid token' });
+    }
+
+    // Pass authenticated user data to the route handler
+    req.userData = userData;
+
+    // Proceed to the route-specific logic
+    return handler(req, res);
+  };
+}
