@@ -15,9 +15,7 @@ export default async function handler(req, res) {
 
             // Retrieve the active challenge by creator_id
             const [activeChallenge] = await connection.execute(
-                'SELECT * FROM Challenges WHERE creator_id = ? AND status = "active"',
-                [creator_id]
-            );
+                `SELECT * FROM Challenges WHERE creator_id = ${creator_id} AND status = 'active' `);
 
             if (activeChallenge.length === 0) {
                 return res.status(404).json({ message: 'Active challenge not found for the specified creator_id' });

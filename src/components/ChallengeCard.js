@@ -171,9 +171,9 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
 
   const handlePlayClick = async() => {
    
-    await delay(200);
-    
+
     if (isActive) {
+      await delay(200);
       axios.post('/api/challenge/deleterequest', {
         challengeId: challenge.challenge_id,
         userId: storedUser.user_id,
@@ -203,7 +203,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
         }   
       });
     } else {
-      await delay(500);
+      await delay(200);
       axios.post('/api/challenge/request', {
         challengeId: challenge.challenge_id,
         userId: storedUser.user_id,

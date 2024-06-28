@@ -112,8 +112,8 @@ CREATE TABLE UserSessions (
     is_accepted BOOLEAN DEFAULT FALSE,
     running_challenge_id INT,
     is_running BOOLEAN DEFAULT FALSE,
-    mychallenge JSON NOT NULL,
-    myopponent JSON NOT NULL,
+    mychallenge JSON DEFAULT NULL ,
+    myopponent JSON DEFAULT NULL,
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(user_id)

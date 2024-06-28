@@ -222,7 +222,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
 
   const handleStart = async() => {
     
-    await delay(1000); // Pause for 1 seconds (if opponent delete request and creator tries to start then to handle that case need to give some delay )
+    await delay(200); // Pause for 1 seconds (if opponent delete request and creator tries to start then to handle that case need to give some delay )
     
     axios.post('/api/gamesession/create', {
       phone_number: storedUser.phone_number, // Replace with actual phone number if needed

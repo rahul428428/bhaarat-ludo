@@ -34,11 +34,7 @@ export default authMiddleware( async function handler(req, res) {
  
       // Update the status of the challenge to 'completed'
       await connection.execute(
-        `UPDATE Challenges 
-         SET status = 'completed' 
-         WHERE challenge_id = ?`,
-        [challengeId]
-      );
+        `UPDATE Challenges  SET status = 'completed'  WHERE challenge_id = ${challengeId}`);
 
       res.status(200).json({ message: 'Challenge marked as completed' });
     } catch (error) {

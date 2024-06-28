@@ -15,9 +15,7 @@ export default authMiddleware(async function handler(req, res) {
         try {
             // Update the challenge status to 'accepted'
             const [result] = await connection.execute(
-                'UPDATE ChallengeRequest SET status = "accepted" WHERE challenge_id = ?',
-                [challengeId]
-            );
+                `UPDATE ChallengeRequest SET status = 'accepted' WHERE challenge_id = ${challengeId}`);
 
             const[sessionResult] = await connection.execute(
                 'UPDATE UserSessions SET is_accepted = TRUE WHERE user_id = ?',
