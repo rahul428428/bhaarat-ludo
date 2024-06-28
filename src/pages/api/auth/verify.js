@@ -1,8 +1,11 @@
 // pages/api/verify.js
 
 import { sign } from 'jsonwebtoken';
-import speakeasy from 'speakeasy';
+
 import { getUserByPhoneNumber, updateUserStatusByPhoneNumber , getSecret } from 'src/utils/securityutils';
+import axios from 'axios';
+
+
  
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -10,6 +13,8 @@ export default async function handler(req, res) {
   }
 
   const { phone_number, otp } = req.body;
+  const customer_id = process.env.C_ID;
+  const auth_token =  process.env.AUTH_TOKEN;
 
   try {
     const user = await getUserByPhoneNumber(phone_number);
@@ -17,26 +22,37 @@ export default async function handler(req, res) {
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
     }
+     
+    const verificationId = user.secret_key;
 
-    // Verify OTP
-    const isValidOTP = speakeasy.totp.verify({
-      secret: user.secret_key,
-      encoding: 'base32',
-      step: 30, // OTP changes every 30 seconds
-      token: otp,
-      window: 1,
-    });
+    console.log(" print secretKey of user",verificationId);
 
-    if (!isValidOTP) {
-      return res.status(401).json({ message: 'Invalid OTP' });
-    }
+    // validate otp api call
+    axios.get(`https://cpaas.messagecentral.com/verification/v2/verification/validateOtp?countryCode=91&mobileNumber=${phone_number}&verificationId=${verificationId}&customerId=${customer_id}&code=${otp}`,
+      {
+        headers: {
+          'authToken': `${auth_token}`
+        }
+      }
+    )
+      .then(response => {
+        const isValidOTP = response.data.message;
+         
+        if (isValidOTP !== 'SUCCESS') {
+          return res.status(401).json({ message: 'Invalid OTP' });
+        }
+        
+      })
+      .catch(error => {
+        console.error('Error fetching active challenge:', error);
+      });
+
 
     // Update user status to active
     await updateUserStatusByPhoneNumber(phone_number, 'active');
     
-  
     // Generate JWT token
-    const token = sign({ userId: user.id, role: user.role }, await getSecret(user.phone_number) , {
+    const token = sign({ userId: user.id, role: user.role , phoneNumber : phone_number  }, process.env.JWT_SECRET , {
       expiresIn: '24h', // Token expires after 24 hours
     });
 

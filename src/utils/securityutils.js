@@ -175,7 +175,7 @@ export async function verifyToken(token,phoneNumber) {
   try {
        
    // Verify the token using the secret key
-    const decodedToken = jwt.verify(token, await getSecret(phoneNumber));
+    const decodedToken = jwt.verify(token, process.env.JWT_SECRET);
     
     // If verification succeeds, return the decoded token
     return decodedToken;
