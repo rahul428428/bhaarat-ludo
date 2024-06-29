@@ -527,7 +527,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
       const loadInitialMatchOption = async () => {
         const savedMatchOption = await fetchMatchOption();
         console.log(" debbugiing load intila Matchoptioin" , savedMatchOption)
-        if(savedMatchOption != null){ 
+        if(savedMatchOption != null && savedMatchOption.session_status === "completed"){ 
          if ( savedMatchOption.creator_id != null && storedUser.user_id === savedMatchOption.creator_id) {
            setMatchStatus(savedMatchOption.creator_status);
            setIsMatchStatusOptionsDisabled(true)
