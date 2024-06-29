@@ -56,7 +56,7 @@ let  items = [
     path: '/disputed-games',
     icon: (
       <SvgIcon fontSize="small">
-        <CurrencyRupee />
+        <DisputeIcon />
       </SvgIcon>
     )
   },
