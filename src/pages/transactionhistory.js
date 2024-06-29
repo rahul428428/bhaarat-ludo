@@ -150,7 +150,7 @@ const Page = () => {
         </Box>
       ) : transactions.length === 0 ? (
         <Box display="flex" flexDirection="column" alignItems="center" marginTop={4}>
-          <Image src="/assets/icons/transactionhistory.png" alt="No History" width={200} height={200} />
+          <Image src="/assets/icons/transactionHistory.png" alt="No History" width={200} height={200} />
           <Typography variant="h6" color="textSecondary" marginTop={4}>
             No Transaction History Yet
           </Typography>
