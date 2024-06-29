@@ -72,6 +72,10 @@ export const TopNav = (props) => {
    const handleCash =()=>{
       router.push('/pay');
    }
+
+   const handleClick = () => {
+    router.push('/'); // Navigate to the home page
+  };
   
 
   return (
@@ -126,6 +130,7 @@ export const TopNav = (props) => {
                        height: '25px', // Set the desired height for the original rectangle
                        marginLeft : "15%" ,
                      }}
+                     onClick={handleClick}
                    >
                      {/* Upper Rectangle */}
                      <Box

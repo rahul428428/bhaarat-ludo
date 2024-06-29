@@ -1,4 +1,5 @@
 import { useCallback, useState } from 'react';
+import Cookies from 'js-cookie';
 import {
   Box,
   Button,
@@ -31,11 +32,15 @@ const states = [
 ];
 
 export const AccountProfileDetails = () => {
+
+  const storedToken = Cookies.get('authToken');
+  const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
+
   const [values, setValues] = useState({
-    firstName: 'Rahul',
-    lastName: 'Meena',
-    email: 'rahul@gmail.com',
-    phone: '',
+    firstName: '',
+    lastName: '',
+    email: '',
+    phone: storedUser.phone_number,
     state: 'Rajasthan',
     country: 'India'
   });

@@ -3,11 +3,14 @@ import { useRouter } from 'next/navigation';
 import PropTypes from 'prop-types';
 import { Box, Divider, MenuItem, MenuList, Popover, Typography } from '@mui/material';
 import { useAuth } from 'src/hooks/use-auth';
+import Cookies from 'js-cookie';
 
 export const AccountPopover = (props) => {
   const { anchorEl, onClose, open } = props;
   const router = useRouter();
   const auth = useAuth();
+  const storedToken = Cookies.get('authToken');
+  const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
 
   const handleSignOut = useCallback(
     () => {
@@ -41,8 +44,9 @@ export const AccountPopover = (props) => {
         <Typography
           color="text.secondary"
           variant="body2"
+          fontWeight= "700"
         >
-          Rahul
+         {storedUser.username}
         </Typography>
       </Box>
       <Divider />

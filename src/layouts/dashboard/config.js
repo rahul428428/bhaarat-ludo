@@ -7,9 +7,14 @@ import NotificationIcon from '@heroicons/react/24/solid/BellAlertIcon';
 import CurrencyRupee from '@heroicons/react/24/solid/CurrencyRupeeIcon';
 import TrophyIcon from '@heroicons/react/24/solid/TrophyIcon';
 import SupportIcon from '@heroicons/react/24/solid/QuestionMarkCircleIcon';
+import DisputeIcon from '@heroicons/react/24/solid/PuzzlePieceIcon';
 import { SvgIcon } from '@mui/material';
+import Cookies from 'js-cookie';
+ 
+const storedToken = Cookies.get('authToken');
+const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
 
-export const items = [
+let  items = [
   {
     title: 'Home',
     path: '/',
@@ -43,6 +48,15 @@ export const items = [
     icon: (
       <SvgIcon fontSize="small">
         <TrophyIcon />
+      </SvgIcon>
+    )
+  },
+  {
+    title: 'Dispute Games',
+    path: '/disputed-games',
+    icon: (
+      <SvgIcon fontSize="small">
+        <CurrencyRupee />
       </SvgIcon>
     )
   },
@@ -95,3 +109,27 @@ export const items = [
     )
   }
 ];
+
+// // Conditionally add the "Dispute Games" item
+// if (storedUser.role === 'admin') {
+//   items = [
+//     ...items.slice(0, 5), // keep the first 5 items unchanged
+//     {
+//       title: 'Dispute Games',
+//       path: '/disputed-games',
+//       icon: (
+//         <SvgIcon fontSize="small">
+//           <DisputeIcon />
+//         </SvgIcon>
+//       )
+//     },
+//     ...items.slice(5) // keep the rest of the items unchanged
+//   ];
+// }
+
+// Remove the "Dispute Games" item if not admin
+if (storedUser.role !== 'admin') {
+  items = items.filter(item => item.title !== 'Dispute Games');
+}
+
+export { items };

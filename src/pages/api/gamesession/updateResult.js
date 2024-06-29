@@ -250,6 +250,16 @@ export default authMiddleware( async function handler(req, res){
               await connection.execute(
                 `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ${updatedSession.opponent_id}` 
               );
+
+              // First emit
+             res.socket.server.io.emit('closeRunningChallengeState', { userId: gamesession.creator_id ,ischallengeCreator : true });
+             
+             // Set a delay (e.g., 500 milliseconds) before executing the second emit
+             setTimeout(() => {
+               // Second emit
+                res.socket.server.io.emit('closeRunningChallengeState', { userId: gamesession.opponent_id , ischallengeCreator : false });
+               }, 500); // 500 milliseconds delay
+
             } else if( (updatedSession.creator_status === 'cancel' && updatedSession.opponent_status === 'cancel') ||
                        (updatedSession.creator_status === 'lose' && updatedSession.opponent_status === 'cancel')   ||
                        (updatedSession.creator_status === 'cancel' && updatedSession.opponent_status === 'lose') ){

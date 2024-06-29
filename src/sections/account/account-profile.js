@@ -8,12 +8,16 @@ import {
   Divider,
   Typography
 } from '@mui/material';
+import Cookies from 'js-cookie';
+
+const storedToken = Cookies.get('authToken');
+const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
 
 const user = {
   avatar: '/assets/avatars/avatar-alcides-antonio.png',
   city: 'Delhi',
   country: 'India',
-  name: 'Rahule Meena'
+  name: storedUser.username
 };
 
 export const AccountProfile = () => (

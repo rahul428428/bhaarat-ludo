@@ -18,6 +18,7 @@ import io from 'socket.io-client';
 import Cookies from 'js-cookie';
 
 
+
 const Container = styled.div`
    
   padding: 20px;
@@ -138,12 +139,19 @@ const RulesList = styled.ul`
   list-style-type: none;
   padding: 0;
   font-size: 0.9rem;
+  margin-left : 10px;
 `;
 
 const RuleItem = styled.li`
+  
   margin: 5px 0;
   display: flex;
   align-items: center;
+   padding: 10px 0;
+  border-bottom: 1px solid #ccc;
+  &:last-child {
+    border-bottom: none;
+  }
 `;
 
 const MatchStatusSection = styled(Section)`
@@ -494,12 +502,57 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
     const [openDialog, setOpenDialog] = useState(false);
     const [screenshot, setScreenshot] = useState(null);
     const [cancelReason, setCancelReason] = useState('');
+    const [isPostResultDisabled, setIsPostResultDisabled] = useState(false);
+    const [isMatchStatusOptionsDisabled, setIsMatchStatusOptionsDisabled] = useState(false);
+    
 
   
     const storedToken = Cookies.get('authToken');
-    if(Cookies.get('authUser')){
-      var storedUser = JSON.parse(Cookies.get('authUser'));
-    }
+    const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : null;
+    
+
+    const fetchMatchOption = async () => {
+      try {
+        const response = await axios.get(`/api/gamesession/getByChallengeId?challenge_id=${challenge_id}`);
+        return response.data;
+      } catch (error) {
+        console.error("Error fetching match option:", error);
+        return null;
+      }
+    };
+    
+    
+
+    useEffect(() => {
+      const loadInitialMatchOption = async () => {
+        const savedMatchOption = await fetchMatchOption();
+        console.log(" debbugiing load intila Matchoptioin" , savedMatchOption)
+        if(savedMatchOption != null){ 
+         if ( savedMatchOption.creator_id != null && storedUser.user_id === savedMatchOption.creator_id) {
+           setMatchStatus(savedMatchOption.creator_status);
+           setIsMatchStatusOptionsDisabled(true)
+           setIsPostResultDisabled(true);
+           setCancelReason(savedMatchOption.creator_cancel_reason);
+         } else if (savedMatchOption.opponent_id != null && storedUser.user_id === savedMatchOption.opponent_id) {
+           setMatchStatus(savedMatchOption.opponent_status);
+           setIsMatchStatusOptionsDisabled(true)
+           setIsPostResultDisabled(true);
+           setCancelReason(savedMatchOption.opponent_cancel_reason);
+        }
+        }
+      };
+      
+      loadInitialMatchOption();
+    }, [challenge_id, storedUser, challengeData]);
+    
+    // useEffect(() => {
+    //   const loadInitialPostResultClicked = async () => {
+    //     const savedPostResultClicked = await fetchPostResultClicked();
+    //     setPostResultClicked(savedPostResultClicked);
+    //   };
+    //   loadInitialPostResultClicked();
+    // }, []);
+
   
     useEffect(() => {
         if (challenge_id) {
@@ -593,6 +646,8 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                     'Content-Type': 'multipart/form-data',
                 },
             });
+            setIsPostResultDisabled(true);
+            setIsMatchStatusOptionsDisabled(true);
             console.log(response.data);
         } catch (error) {
             console.error('Error:', error.response?.data?.message || error.message);
@@ -672,8 +727,8 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
           <RulesList>
             <RuleItem>Record every game while playing.</RuleItem>
             <RuleItem>For cancellation of game, video proof is necessary.</RuleItem>
-            <RuleItem>50 Penalty will be charged for updating wrong result.</RuleItem>
-            <RuleItem>25 Penalty will be charged for not updating result.</RuleItem>
+            <RuleItem>₹50 Penalty will be charged for updating wrong result.</RuleItem>
+            <RuleItem>₹25 Penalty will be charged for not updating result.</RuleItem>
           </RulesList>
         </Section>
   
@@ -688,6 +743,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                         value="win"
                         checked={matchStatus === 'win'}
                         onChange={(e) => setMatchStatus(e.target.value)}
+                        disabled={isMatchStatusOptionsDisabled}
                     />
                     WIN
                 </MatchStatusButton>
@@ -698,6 +754,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                         value="lose"
                         checked={matchStatus === 'lose'}
                         onChange={(e) => setMatchStatus(e.target.value)}
+                        disabled={isMatchStatusOptionsDisabled}
                     />
                     LOSE
                 </MatchStatusButton>
@@ -708,6 +765,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                         value="cancel"
                         checked={matchStatus === 'cancel'}
                         onChange={(e) => setMatchStatus(e.target.value)}
+                        disabled={isMatchStatusOptionsDisabled}
                     />
                     CANCEL
                 </MatchStatusButton>
@@ -726,10 +784,11 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                         value={cancelReason}
                         onChange={(e) => setCancelReason(e.target.value)}
                         placeholder="Enter the reason for cancellation"
+                        disabled={isMatchStatusOptionsDisabled}
                     />
                 </>
             )}
-            <PostResultButton onClick={handlePostResult}>POST RESULT</PostResultButton>
+            <PostResultButton onClick={handlePostResult} disabled={isPostResultDisabled}>POST RESULT</PostResultButton>
         </MatchStatusSection>
 
         <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>

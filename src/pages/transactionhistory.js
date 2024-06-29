@@ -1,9 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Cookies from 'js-cookie';
-import { List, ListItem, ListItemText, Divider, Box, Typography, Pagination } from '@mui/material';
+import { List, ListItem, ListItemText, Divider, Box, Typography, Pagination , CircularProgress  } from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import styled from 'styled-components'; 
+import Image from 'next/image'; // Import the Image component from Next.js
 
 const TransactionContent = styled.div`
   display: flex;
@@ -84,6 +85,7 @@ const Page = () => {
   const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
   const [transactions, setTransactions] = useState([]);
   const [page, setPage] = useState(1);
+  const [isLoading, setIsLoading] = useState(true); // Loading state
   const itemsPerPage = 8;
 
   useEffect(() => {
@@ -91,6 +93,7 @@ const Page = () => {
   }, []);
 
   const fetchTransactions = async () => {
+    setIsLoading(true); // Set loading state to true before fetching data
     try {
       const response = await axios.get(`/api/payment/getTransactions?userId=${storedUser.user_id}`,{ 
         headers: {
@@ -99,6 +102,8 @@ const Page = () => {
       setTransactions(response.data);
     } catch (error) {
       console.error('Error fetching transactions:', error);
+    } finally {
+      setIsLoading(false); // Set loading state to false after fetching data
     }
   };
 
@@ -132,41 +137,56 @@ const Page = () => {
     );
   };
 
-return (
+  return (
     <Box>
       <Box display="flex" justifyContent="center" marginTop={2}>
-      <Typography   variant="h5" gutterBottom>
-        Transaction History
-      </Typography>
+        <Typography variant="h5" gutterBottom>
+          Transaction History
+        </Typography>
       </Box>
-      <Pagination
-        count={Math.ceil(transactions.length / itemsPerPage)}
-        page={page}
-        onChange={handlePageChange}
-        color="primary"
-        sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}
-      />
-      <List>
-        {paginatedTransactions.map((transaction) => (
-          <React.Fragment key={transaction.id}>
-            <ListItem>
-              <TransactionContent>
-                <DateAmountContainer>
-                  <DateText>{formatDate(transaction.timestamp)}</DateText> 
-                </DateAmountContainer>
-                <TransactionDetails>
-                  <TransactionText>
-                    Cash {transaction.transaction_type === 'deposit' ? 'added' : 'withdrawn'} using UPI
-                  </TransactionText>
-                  <OrderIdText>TX-ID: {transaction.upi_transaction_id}</OrderIdText>
-                </TransactionDetails>
-                {formatAmount(transaction.amount, transaction.transaction_type)}
-              </TransactionContent>
-            </ListItem>
-            <StyledDivider />
-          </React.Fragment>
-        ))}
-      </List>
+      {isLoading ? (
+        <Box display="flex" justifyContent="center" marginTop={4}>
+          <CircularProgress />
+        </Box>
+      ) : transactions.length === 0 ? (
+        <Box display="flex" flexDirection="column" alignItems="center" marginTop={4}>
+          <Image src="/assets/icons/transactionhistory.png" alt="No History" width={200} height={200} />
+          <Typography variant="h6" color="textSecondary" marginTop={4}>
+            No Transaction History Yet
+          </Typography>
+        </Box>
+      ) : (
+        <>
+          <Pagination
+            count={Math.ceil(transactions.length / itemsPerPage)}
+            page={page}
+            onChange={handlePageChange}
+            color="primary"
+            sx={{ display: 'flex', justifyContent: 'center', mt: 2 }}
+          />
+          <List>
+            {paginatedTransactions.map((transaction) => (
+              <React.Fragment key={transaction.id}>
+                <ListItem>
+                  <TransactionContent>
+                    <DateAmountContainer>
+                      <DateText>{formatDate(transaction.timestamp)}</DateText>
+                    </DateAmountContainer>
+                    <TransactionDetails>
+                      <TransactionText>
+                        Cash {transaction.transaction_type === 'deposit' ? 'added' : 'withdrawn'} using UPI
+                      </TransactionText>
+                      <OrderIdText>TX-ID: {transaction.upi_transaction_id}</OrderIdText>
+                    </TransactionDetails>
+                    {formatAmount(transaction.amount, transaction.transaction_type)}
+                  </TransactionContent>
+                </ListItem>
+                <StyledDivider />
+              </React.Fragment>
+            ))}
+          </List>
+        </>
+      )}
     </Box>
   );
  
