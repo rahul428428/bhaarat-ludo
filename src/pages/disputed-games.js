@@ -218,7 +218,7 @@ const Page = () => {
                           <CardMedia
                             component="img"
                             height="140"
-                            image={game.creator_screenshot_path}
+                            image=   {'/public/'+ game.creator_screenshot_path}
                             alt="Creator Screenshot"
                             style={{ marginBottom: '10px', cursor: 'pointer' }}
                             onClick={() => handleImageClick(game.creator_screenshot_path, game.creator_username)}
