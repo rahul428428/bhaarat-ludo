@@ -55,7 +55,7 @@ export default authMiddleware( async function handler(req, res){
    
     if(screenshot!==null){
        newScreenshotPath = '/uploads/' +  screenshot.newFilename ;
-       console.log("file uploadded in directory",newScreenshotPath);
+       console.log("file uploadded in directory for debugging",newScreenshotPath);
     } 
  
     console.log('Fields:', fields);
