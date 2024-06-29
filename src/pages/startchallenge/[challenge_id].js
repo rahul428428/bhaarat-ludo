@@ -527,13 +527,13 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
       const loadInitialMatchOption = async () => {
         const savedMatchOption = await fetchMatchOption();
         console.log(" debbugiing load intila Matchoptioin" , savedMatchOption)
-        if(savedMatchOption != null && savedMatchOption.session_status === "completed"){ 
-         if ( savedMatchOption.creator_id != null && storedUser.user_id === savedMatchOption.creator_id) {
+        if(savedMatchOption != null ){ 
+         if ( savedMatchOption.creator_id != null && savedMatchOption.creator_status != null && storedUser.user_id === savedMatchOption.creator_id) {
            setMatchStatus(savedMatchOption.creator_status);
            setIsMatchStatusOptionsDisabled(true)
            setIsPostResultDisabled(true);
            setCancelReason(savedMatchOption.creator_cancel_reason);
-         } else if (savedMatchOption.opponent_id != null && storedUser.user_id === savedMatchOption.opponent_id) {
+         } else if (savedMatchOption.opponent_id != null && savedMatchOption.opponent_status != null && storedUser.user_id === savedMatchOption.opponent_id) {
            setMatchStatus(savedMatchOption.opponent_status);
            setIsMatchStatusOptionsDisabled(true)
            setIsPostResultDisabled(true);
