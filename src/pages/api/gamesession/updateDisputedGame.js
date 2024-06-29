@@ -107,7 +107,7 @@ export default authAdminMiddleware(async function handler(req, res) {
     }
 
     await connection.execute(
-      `UPDATE GameSessions SET  creator_status = ${creator_status}, opponent_status = ${opponent_status}, winner_id = ${winnerId}, session_status = 'completed' WHERE session_id = ${sessionId} ` );
+      `UPDATE GameSessions SET  creator_status = '${creator_status}', opponent_status = '${opponent_status}', winner_id = ${winnerId}, session_status = 'completed' WHERE session_id = ${sessionId} ` );
     
      // sync with usersessions table
      await connection.execute(
