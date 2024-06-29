@@ -76,8 +76,6 @@ const Page = () => {
   };
 
   const handleImageClick = (imagePath, username) => {
-
-    console.log("debuuging handleimage click",imagePath);
     setSelectedImage(imagePath);
     setSelectedUsername(username);
     setOpenDialog(true);
@@ -218,7 +216,7 @@ const Page = () => {
                           <CardMedia
                             component="img"
                             height="140"
-                            image=   {'/public/'+ game.creator_screenshot_path}
+                            image={game.creator_screenshot_path}
                             alt="Creator Screenshot"
                             style={{ marginBottom: '10px', cursor: 'pointer' }}
                             onClick={() => handleImageClick(game.creator_screenshot_path, game.creator_username)}
