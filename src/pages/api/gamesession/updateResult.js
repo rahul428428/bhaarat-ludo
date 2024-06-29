@@ -1,10 +1,23 @@
 // pages/api/gamesession/updateResult.js
 
-import { promises as fs } from 'fs';
+import fs from 'fs';  
 import path from 'path';
 import formidable from 'formidable';
 import { connectToDatabase } from 'src/database/db';
 import authMiddleware from 'src/utils/authMiddleware';
+import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'; // Import AWS SDK for S3
+
+// Configure AWS S3 Client
+const s3Client = new S3Client({
+  endpoint: "https://blr1.digitaloceanspaces.com", // Replace with your Space's endpoint
+  forcePathStyle: false,
+  region: "us-east-1", // Replace with your Space's region
+  credentials: {
+    accessKeyId: process.env.Space_access_Key_Id , // Replace with your Spaces Access Key ID
+    secretAccessKey: process.env.Space_Access_Secret // Replace with your Spaces Secret Access Key
+  }
+});
+
 
 export const config = {
   api: {
@@ -19,13 +32,9 @@ export default authMiddleware( async function handler(req, res){
 
   const { userId } = req.query;
   console.log("userid who is updating result", userId);
-  const uploadDir = path.join(process.cwd(), '/public/uploads');
-
-  // Ensure the upload directory exists
-  await fs.mkdir(uploadDir, { recursive: true });
-
+  
   const form = formidable({
-    uploadDir,
+    
     keepExtensions: true,
     maxFileSize: 1.5 * 1024 * 1024, // 1.5MB in bytes
   });
@@ -53,11 +62,28 @@ export default authMiddleware( async function handler(req, res){
     const screenshot = files.screenshot ? files.screenshot[0] : null;
     var newScreenshotPath = null;
    
-    if(screenshot!==null){
-       newScreenshotPath = '/uploads/' +  screenshot.newFilename ;
-       console.log("file uploadded in directory for debugging",newScreenshotPath);
-    } 
- 
+    if (screenshot !== null) {
+      const fileContent = await fs.promises.readFile(screenshot.filepath);
+      const params = {
+        Bucket: "bhaaratludo", // Your Space name
+        Key: `uploads/${screenshot.newFilename}`, // File path in the Space
+        Body: fileContent,
+        ACL: "public-read", // Define ACL permissions
+        Metadata: {
+          "x-amz-meta-my-key": "your-value"
+        }
+      };
+
+      try {
+        const data = await s3Client.send(new PutObjectCommand(params));
+        newScreenshotPath = `https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/uploads/${screenshot.newFilename}`;
+        console.log("Successfully uploaded object: " + newScreenshotPath);
+      } catch (err) {
+        console.log("Error uploading to Space", err);
+        return res.status(500).json({ message: 'Error uploading file' });
+      }
+    }
+
     console.log('Fields:', fields);
 
     const connection = await connectToDatabase();
