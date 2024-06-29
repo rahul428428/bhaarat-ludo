@@ -76,6 +76,8 @@ const Page = () => {
   };
 
   const handleImageClick = (imagePath, username) => {
+
+    console.log("debuuging handleimage click",imagePath);
     setSelectedImage(imagePath);
     setSelectedUsername(username);
     setOpenDialog(true);
