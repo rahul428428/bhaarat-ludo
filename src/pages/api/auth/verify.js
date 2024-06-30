@@ -52,7 +52,7 @@ export default async function handler(req, res) {
     await updateUserStatusByPhoneNumber(phone_number, 'active');
     
     // Generate JWT token
-    const token = sign({ userId: user.id, role: user.role , phoneNumber : phone_number  }, process.env.JWT_SECRET , {
+    const token = sign({ userId: user.user_id, role: user.role , phoneNumber : phone_number  }, process.env.JWT_SECRET , {
       expiresIn: '24h', // Token expires after 24 hours
     });
 

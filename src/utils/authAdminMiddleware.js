@@ -31,7 +31,13 @@ export default function authAdminMiddleware(handler) {
 
     const userData =  await verifyToken(token,phoneNumber);
 
-    if (!userData) {
+    // Accessing the payload
+   const decodedUserId = userData.userId;
+   const decodedRole = userData.role;
+   const decodedPhoneNumber = userData.phoneNumber;
+    
+
+    if (decodedUserId !== userId && decodedRole === 'admin' && decodedPhoneNumber !== phoneNumber) {
       return res.status(401).json({ message: 'Unauthorized: Invalid token' });
     }
 
