@@ -1,0 +1,246 @@
+import { useState , useEffect } from 'react';
+import { TextField, Button, Container, Typography , Box , Snackbar  } from '@mui/material';
+import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
+import axios from 'axios';
+import Cookies from 'js-cookie';
+import { useRouter } from 'next/router';
+const Page = () => {
+  const router = useRouter();
+  const [aadhaarNumber, setAadhaarNumber] = useState('');
+  const [otp, setOtp] = useState('');
+  const [refId, setRefId] = useState('');
+  const [isOtpSent, setIsOtpSent] = useState(false);
+  const [isVerified, setIsVerified] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [accessToken, setAccessToken] = useState('');
+  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const [openSnackbar, setOpenSnackbar] = useState(false);
+ 
+
+  useEffect(() => {
+    const storedToken = Cookies.get('authToken');
+    const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
+    const fetchVerification = async () => {
+      
+      if(storedUser.is_Verified ===0){
+        setIsVerified(false);
+      }else{
+        setAadhaarNumber(storedUser.aadhar);
+        setIsVerified(true);
+      }
+    };
+
+    fetchVerification();
+  }, []);
+ 
+  const handleSnackbarClose = () => {
+    setOpenSnackbar(false);
+  };
+
+  const handleSendOtp = async () => {
+    const storedToken = Cookies.get('authToken');
+    const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {}; 
+   let isAdhaarExist = false;
+    try{
+      const response = await axios.post(`api/user/isAdhaarExist?userId=${storedUser.user_id}`, {
+        "adhaar_no": aadhaarNumber
+      },
+      {
+        headers: {
+          'Authorization': `${storedToken}`
+        }
+      }
+    );
+     if(response.data.data === true){
+      isAdhaarExist = true;
+      setSnackbarMessage("Another User Already Exists For This Adhhar No.");
+      setOpenSnackbar(true);
+     }
+    }
+    catch (error) {
+      console.error('Error verifying If Adhhar Exists:', error);
+    }
+
+    if(isAdhaarExist === false){
+        setLoading(true);
+        try {
+          // Step 1: Authenticate
+          const authResponse = await axios.post('/api/authenticate',{},
+            {
+              headers: {
+                'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+                'x-api-secret': 'secret_live_ico2ngdDOHZzNfgeFc4OPryfthCdaikT',
+                'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+              }
+            }
+          );
+          const token = authResponse.data.access_token;
+          setAccessToken(token);
+    
+          // Step 2: Send OTP
+          const otpResponse = await axios.post('/api/sendOtp', {
+            "@entity": "in.co.sandbox.kyc.aadhaar.okyc.otp.request",
+            "aadhaar_number": aadhaarNumber,
+            "consent": "Y",
+            "reason": "For KYC"
+          },
+          {
+            headers: {
+              'authorization': `${token}`,
+              'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+              'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+              'Content-Type': 'application/json',
+            }
+          }
+        );
+    
+          setRefId(otpResponse.data.data.ref_id);
+          setIsOtpSent(true);
+          // Display Snackbar with message
+          setSnackbarMessage(otpResponse.data.data.message);
+          setOpenSnackbar(true);
+        } catch (error) {
+          setSnackbarMessage(error.response.data.message);
+          setOpenSnackbar(true);
+          console.error('Error sending OTP:', error);
+        }
+        setLoading(false);
+      }   
+  };
+
+  const handleVerifyOtp = async () => {
+    const storedToken = Cookies.get('authToken');
+    const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
+    setLoading(true);
+    try {
+      // Step 3: Verify OTP
+      const verifyResponse = await axios.post('/api/verifyOtp', {
+        "@entity": "in.co.sandbox.kyc.aadhaar.okyc.request",
+        "ref_id": refId,
+        "otp": otp,
+      },
+      {
+        headers: {
+          'authorization': `${accessToken}`,
+          'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+          'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+          'Content-Type': 'application/json',
+        }
+      }
+    );
+
+      if (verifyResponse.data.code === 200) {
+        setIsVerified(true);
+        console.log('print user id in kyc verufy',  storedUser.user_id);
+        try{
+          const updateKYCResponse = await axios.post(`api/user/updateKYC?userId=${storedUser.user_id}`, {
+            'FullName': `${verifyResponse.data.data.name}`,
+            "adhaar_no": aadhaarNumber
+          },
+          {
+            headers: {
+              'Authorization': `${storedToken}`
+            }
+          }
+        );
+        storedUser.name = verifyResponse.data.data.name;
+        storedUser.is_Verified = 1;
+        storedUser.aadhar = aadhaarNumber;
+        Cookies.set('authUser', JSON.stringify(storedUser));
+        router.push(`/`);
+        }
+        catch (error) {
+          console.error('Error verifying OTP:', error);
+        }
+
+      } else {
+        console.error('OTP verification failed:', verifyResponse.data.message);
+      }
+    } catch (error) {
+      setSnackbarMessage(error.response.data.message);
+      setOpenSnackbar(true);
+      console.error('Error verifying OTP:', error);
+    }
+    setLoading(false);
+  };
+
+  return (
+    <Container maxWidth="sm">
+      <Box display="flex" justifyContent="center" marginTop={2}>
+      <Typography variant="h5" gutterBottom>
+        KYC Verification
+      </Typography>
+      </Box>
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={2000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        style={{ marginTop: '360px' }} 
+      />
+     <Box mb={2}>
+        <TextField
+          label="Aadhaar Number"
+          variant="outlined"
+          fullWidth
+          value={aadhaarNumber}
+          onChange={(e) => setAadhaarNumber(e.target.value)}
+          margin="normal"
+          disabled={isOtpSent || isVerified}
+          
+        />
+        {!isOtpSent && !isVerified && (
+          <Box display="flex" justifyContent="center" marginTop={2} > 
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleSendOtp}
+            disabled={loading}
+          >
+            {loading ? 'Sending OTP...' : 'Send OTP'}
+          </Button>
+          </Box>
+        )}
+      </Box>
+      {isOtpSent && !isVerified && (
+        <Box mb={2}>
+          <TextField
+            label="OTP"
+            variant="outlined"
+            fullWidth
+            value={otp}
+            onChange={(e) => setOtp(e.target.value)}
+            margin="normal"
+          />
+          <Box display="flex" justifyContent="center" marginTop={2} > 
+          <Button
+            variant="contained"
+            color="primary"
+            onClick={handleVerifyOtp}
+            disabled={loading || !accessToken}
+          >
+            {loading ? 'Verifying OTP...' : 'Verify OTP'}
+          </Button>
+          </Box>
+        </Box>
+      )}
+      {isVerified && (
+        <Box display="flex" justifyContent="center" marginTop={5}> 
+        <Typography variant="h6" color="green">
+          User Verified Successfully!
+        </Typography>
+        </Box>
+      )}
+      
+    </Container>
+  );
+};
+
+Page.getLayout = (page) => (
+  <DashboardLayout>
+    {page}
+  </DashboardLayout>
+);
+
+export default Page;

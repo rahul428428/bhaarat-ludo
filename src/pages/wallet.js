@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Head from 'next/head';
 import Cookies from 'js-cookie';
+import { useRouter } from 'next/router';
 import { Container, Link , Typography, Box } from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import WalletCard from 'src/components/WalletCard';
@@ -15,7 +16,7 @@ const Page = () => {
     const [winningCash, setWinningCash] = useState(0);
     const storedToken = Cookies.get('authToken');
     const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
-
+    const router = useRouter();
     useEffect(() => {
 
         // Fetch the deposit cash value from an API
@@ -49,6 +50,14 @@ const Page = () => {
 
       }, []);
 
+      const handleWithdrawClick = () => {
+        if (storedUser.is_Verified) {
+          router.push('/withdrawalpage');
+        } else {
+          router.push('/KYCVerification');
+        }
+      };
+
       return (
         <div>
           <Head>
@@ -75,12 +84,12 @@ const Page = () => {
               <WalletCard 
                 value={winningCash}
                 label="WINNINGS CASH"
-                buttonText="WITHDRAW"
+                buttonText={storedUser.is_Verified ? "WITHDRAW" : "VERIFY KYC"}
                 description="Can be withdrawn to Paytm or Bank. Can be used to play Tournaments & Battles."
                 IconComponent={MoneyIcon}
                 imageSrc="/assets/avatars/money.png"
                 buttonColor="green"
-                buttonLink="/withdraw"
+                onButtonClick={handleWithdrawClick}
                 bgColor = "sandybrown"
               />
             </Box>

@@ -6,14 +6,18 @@ import AddIcon from '@mui/icons-material/Add';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 
-const WalletCard = ({ value, label, buttonText, description , IconComponent , imageSrc , buttonColor , buttonLink , bgColor    }) => {
+const WalletCard = ({ value, label, buttonText, description , IconComponent , imageSrc , buttonColor , buttonLink , bgColor ,onButtonClick    }) => {
     
     const Icon = IconComponent || AddIcon;
 
     const router = useRouter();
 
     const handleClick = () => {
-      router.push(buttonLink);
+      if (onButtonClick) {
+        onButtonClick();
+      } else {
+        router.push(buttonLink);
+      }
     };
 
     return (

@@ -1,4 +1,4 @@
-// pages/api/user/totalbalance.js
+// pages/api/user/withdrawal.js
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";

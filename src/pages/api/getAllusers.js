@@ -1,8 +1,9 @@
 // pages/api/getAllUsers.js
 
 import { connectToDatabase } from "src/database/db";
+import authAdminMiddleware from "src/utils/authAdminMiddleware";
 
-export default async function handler(req, res) {
+export default authAdminMiddleware( async function handler(req, res) {
     if (req.method === 'GET') {
         
         const connection = await connectToDatabase();
@@ -19,4 +20,4 @@ export default async function handler(req, res) {
         res.setHeader('Allow', ['GET']);
         res.status(405).end(`Method ${req.method} Not Allowed`);
     }
-}
+});
