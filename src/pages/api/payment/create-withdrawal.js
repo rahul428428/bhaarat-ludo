@@ -9,6 +9,11 @@ export default authMiddleware( async function handler(req, res) {
          if (req.method === 'POST') {
             const {userId} = req.query;
              const { amount , upi_id } = req.body;
+            
+             // Validate request body
+            if (!amount || !upi_id || !userId ) {
+               return res.status(400).json({ message: 'Missing required fields' });
+           }
 
              const connection = await connectToDatabase();
 
@@ -17,7 +22,11 @@ export default authMiddleware( async function handler(req, res) {
              const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id =  ${userId} AND status = 'pending' `);
              
              console.log("withdrawal transaction of the user :",user.user_id ,WithdrawTransaction)
-
+            
+                         
+             if(!user.is_Verified){
+                return res.status(400).json({ message: 'Please complete your kyc for withdrawals' });
+             } 
               
              if( amount < 50){
                 return res.status(400).json({ message: 'Minimum Withdrawal amount is 50 Rs' });
@@ -26,6 +35,11 @@ export default authMiddleware( async function handler(req, res) {
              if( amount > 20000){
                 return res.status(400).json({ message: 'Maximum Withdrawal amount is 20000 Rs' });
              } 
+             console.log("withdrawal transaction of the user :",amount.includes('.'))
+             // Validate that amount is an integer
+             if (amount.includes('.')) {
+                return res.status(400).json({ message: 'Invalid amount' });
+            }
 
              if(user.withdrawal_balance < amount){
                 return res.status(400).json({ message: 'You do not have sufficient Balance' });
@@ -38,12 +52,8 @@ export default authMiddleware( async function handler(req, res) {
              
              try {
      
-                 
-     
                  // Insert the new withdrawal transaction
                  const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
-     
-                  
                  
                  res.status(201).json( "Withdrawal Request Sent Successfully" );
              } catch (error) {

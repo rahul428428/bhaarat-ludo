@@ -247,13 +247,13 @@ const Page = () => {
                           borderRadius: '4px',
                           '& .MuiOutlinedInput-root': {
                             '& fieldset': {
-                              borderColor: '#1976d2', // Default border color
+                              borderColor: 'red', // Default border color
                             },
                             '&:hover fieldset': {
-                              borderColor: '#115293', // Border color on hover
+                              borderColor: 'red', // Border color on hover
                             },
                             '&.Mui-focused fieldset': {
-                              borderColor: '#0d47a1', // Border color when focused
+                              borderColor: 'red', // Border color when focused
                             },
                           },
                         }}    size="small">

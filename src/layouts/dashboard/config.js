@@ -8,6 +8,7 @@ import CurrencyRupee from '@heroicons/react/24/solid/CurrencyRupeeIcon';
 import TrophyIcon from '@heroicons/react/24/solid/TrophyIcon';
 import SupportIcon from '@heroicons/react/24/solid/QuestionMarkCircleIcon';
 import DisputeIcon from '@heroicons/react/24/solid/PuzzlePieceIcon';
+import RupeeIcon from '@heroicons/react/24/solid/CurrencyRupeeIcon';
 import { SvgIcon } from '@mui/material';
 import Cookies from 'js-cookie';
  
@@ -61,6 +62,15 @@ let  items = [
     )
   },
   {
+    title: 'Withdrawals',
+    path: '/withdrawalsRequests',
+    icon: (
+      <SvgIcon fontSize="small">
+        <RupeeIcon />
+      </SvgIcon>
+    )
+  },
+  {
     title: 'Transaction History',
     path: '/transactionhistory',
     icon: (
@@ -110,26 +120,11 @@ let  items = [
   }
 ];
 
-// // Conditionally add the "Dispute Games" item
-// if (storedUser.role === 'admin') {
-//   items = [
-//     ...items.slice(0, 5), // keep the first 5 items unchanged
-//     {
-//       title: 'Dispute Games',
-//       path: '/disputed-games',
-//       icon: (
-//         <SvgIcon fontSize="small">
-//           <DisputeIcon />
-//         </SvgIcon>
-//       )
-//     },
-//     ...items.slice(5) // keep the rest of the items unchanged
-//   ];
-// }
+ 
 
-// Remove the "Dispute Games" item if not admin
+// Remove the "Dispute Games" and "Withdrawals" items if not admin
 if (storedUser.role !== 'admin') {
-  items = items.filter(item => item.title !== 'Dispute Games');
+  items = items.filter(item => item.title !== 'Dispute Games' && item.title !== 'Withdrawals');
 }
 
 export { items };

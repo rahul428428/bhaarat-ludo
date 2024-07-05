@@ -96,8 +96,11 @@ const Page = () => {
         storedUser.upi_id = upiID;
         Cookies.set('authUser', JSON.stringify(storedUser));
         setDialogMessage(response.data);
+        setDialogOpen(true);
         setIsEditingUpi(false);
       } catch (error) {
+        setDialogMessage(error.response.data.message);
+        setDialogOpen(true);
         console.error('Error updating UPI ID:', error);
       }
 

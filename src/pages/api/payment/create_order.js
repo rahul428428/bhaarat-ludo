@@ -15,7 +15,7 @@ export default authMiddleware ( async function handler(req, res) {
         
         const user = await getUserByUserId(user_id);
 
-        const connection = await connectToDatabase();
+        
         const customer_mobile = phone_number.toString();
         const p_info = user.role.toString();
         const customer_name = phone_number.toString() ;
@@ -34,7 +34,8 @@ export default authMiddleware ( async function handler(req, res) {
             if (!client_txn_id || !amount || !customer_mobile || !redirect_url) {
                 return res.status(400).json({ message: 'Missing required fields' });
             }
-
+           
+            const connection = await connectToDatabase();
             const orderData = {
                 key,
                 client_txn_id,
