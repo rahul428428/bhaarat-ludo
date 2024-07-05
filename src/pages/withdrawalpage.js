@@ -1,5 +1,5 @@
 import { useState,useEffect} from 'react';
-import { TextField, Button, Container, Typography, Box , CircularProgress  } from '@mui/material';
+import { TextField, Button, Container, Typography, Box , CircularProgress , Snackbar } from '@mui/material';
 import axios from 'axios';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import Cookies from 'js-cookie';
@@ -20,6 +20,8 @@ const Page = () => {
   const [loading, setLoading] = useState(true); // Track overall loading state
   const [dialogOpen, setDialogOpen] = useState(false);
   const [dialogMessage, setDialogMessage] = useState('');
+  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const [openSnackbar, setOpenSnackbar] = useState(false);
 
   useEffect(() => {
     const fetchAvailableAmount = async () => {
@@ -108,13 +110,38 @@ const Page = () => {
     
   };
 
-  const handleWithdraw = () => {
-    // Add your withdrawal logic here
-    console.log(`Withdrawing ${amount} to UPI ID: ${upiID}`);
+  const handleWithdraw = async () => {
+    
+    try {
+      // Call API to update UPI ID
+      
+     const response =  await axios.post(`/api/payment/create-withdrawal?userId=${storedUser.user_id}`, 
+        { upi_id: storedUser.upi_id,
+          amount : amount
+        },
+        {
+          headers: {
+            'Authorization': `${storedToken}`
+          }
+        }
+      );
+      
+      setSnackbarMessage(response.data);
+      setOpenSnackbar(true);
+    } catch (error) {
+      console.error('Error creating  withdrawal request :', error.response.data.message);
+      setSnackbarMessage(error.response.data.message);
+      setOpenSnackbar(true);
+    }
+    
   };
 
   const handleCloseDialog = () => {
     setDialogOpen(false);
+  };
+
+  const handleSnackbarClose = () => {
+    setOpenSnackbar(false);
   };
 
   if (loading) {
@@ -134,15 +161,44 @@ const Page = () => {
       </Typography>
       </Box>
 
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={2000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        style={{ marginTop: '465px' }} 
+      />
+
       <Box   display="flex" alignItems="center">
         <TextField
-          label="Enter UPI ID"
+          label="UPI ID"
           variant="outlined"
-          fullWidth
           value={upiID}
           onChange={(e) => setupiID(e.target.value)}
           margin="normal"
           disabled={!isEditingUpi && storedUser.upi_id}
+          style={{
+            width : '70%'
+          }}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              '&:hover fieldset': {
+                borderColor: 'blue',
+              },
+              '&.Mui-focused fieldset': {
+                borderColor: 'white',
+              },
+            },
+            '& .MuiInputLabel-root': {
+              backgroundColor: 'white',
+              padding: '0 8px',
+            },
+            '& .MuiInputLabel-shrink': {
+              transform: 'translate(14px, -6px) scale(0.75)',
+              transformOrigin: 'top left',
+            },
+          }}
         />
         
         <Button
@@ -151,9 +207,10 @@ const Page = () => {
           onClick={isEditingUpi ? handleUpdateUpi : () => setIsEditingUpi(true)}
           disabled={loading}
           style={{
+            width : '30%',
             marginLeft: '10px',
             height: '50px', // Adjust height as needed
-            backgroundColor: isEditingUpi || !storedUser.upi_id ? 'green' : 'blue', // Adjust color as needed
+            backgroundColor: isEditingUpi || !storedUser.upi_id ? 'green' : 'primary', // Adjust color as needed
             color: 'white'
           }}
         >
@@ -166,18 +223,39 @@ const Page = () => {
         </Typography>
         </Box>
       <Box display="flex" justifyContent="center" marginBottom={2}>
-      <TextField
-        label="Enter Amount"
-        variant="outlined"
-        fullWidth
-        value={amount}
-        onChange={(e) => setAmount(e.target.value)}
-        margin="normal"
+       <TextField
+         label="Enter Amount"
+         variant="outlined"
+         fullWidth
+         type="number"
+         InputProps={{
+          startAdornment: <Typography variant="h6" marginRight={1}>₹</Typography>,
+        }}
+        helperText="Min: 50, Max: 20000"
+         value= {amount}
+         onChange={(e) => setAmount(e.target.value)}
+         margin="normal"
+         sx={{
+           '& .MuiOutlinedInput-root': {
+             '&:hover fieldset': {
+               borderColor: 'blue',
+             },
+             '&.Mui-focused fieldset': {
+               borderColor: 'white',
+             },
+           },
+           '& .MuiInputLabel-root': {
+             backgroundColor: 'white',
+             padding: '0 8px',
+           },
+           '& .MuiInputLabel-shrink': {
+             transform: 'translate(14px, -6px) scale(0.75)',
+             transformOrigin: 'top left',
+           },
+         }}
       />
       </Box>
-      <Typography variant="caption" display="block" gutterBottom>
-        Min: 50, Max: 10000
-      </Typography>
+      
 
       <Box display="flex" justifyContent="space-between" mb={2}>
         {[1000, 2000, 3000, 5000].map((value) => (

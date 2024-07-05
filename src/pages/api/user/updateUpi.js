@@ -2,7 +2,6 @@
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";
-import axios from 'axios';
 import { getUserByUserId } from "src/utils/securityutils";
  
 

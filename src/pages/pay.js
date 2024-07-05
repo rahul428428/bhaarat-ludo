@@ -93,12 +93,13 @@ const Page = () => {
         </Typography>
         <TextField
           label="Enter Amount"
+          type="number"
           variant="outlined"
           fullWidth
           value={amount}
           onChange={handleAmountChange}
           InputProps={{
-            startAdornment: <Typography variant="h6">₹</Typography>,
+            startAdornment: <Typography variant="h6" marginRight={1}>₹</Typography>,
           }}
           helperText="Min: 50, Max: 10000"
           margin="normal"

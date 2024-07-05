@@ -9,12 +9,13 @@ CREATE TABLE Users (
 
 CREATE TABLE Transactions ( 
     id INT AUTO_INCREMENT PRIMARY KEY,
-    upi_transaction_id INT ,
+    upi_transaction_id VARCHAR(50) ,
     user_id INT,
     transaction_type ENUM('deposit', 'withdrawal'),
     amount DECIMAL(10,2),
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    FOREIGN KEY (user_id) REFERENCES Users(user_id)
+    FOREIGN KEY (user_id) REFERENCES Users(user_id),
+    Add column status ENUM('pending','completed') DEFAULT 'pending'
 );
 
 CREATE TABLE Referrals (

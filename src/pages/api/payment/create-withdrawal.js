@@ -1,0 +1,58 @@
+// pages/api/payment/create-withdrawal.js
+
+import { connectToDatabase } from "src/database/db";  
+import authMiddleware from "src/utils/authMiddleware";
+import { getUserByUserId } from "src/utils/securityutils";
+
+
+export default authMiddleware( async function handler(req, res) {
+         if (req.method === 'POST') {
+            const {userId} = req.query;
+             const { amount , upi_id } = req.body;
+
+             const connection = await connectToDatabase();
+
+             const user = await getUserByUserId(userId);
+
+             const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id =  ${userId} AND status = 'pending' `);
+             
+             console.log("withdrawal transaction of the user :",user.user_id ,WithdrawTransaction)
+
+              
+             if( amount < 50){
+                return res.status(400).json({ message: 'Minimum Withdrawal amount is 50 Rs' });
+             } 
+
+             if( amount > 20000){
+                return res.status(400).json({ message: 'Maximum Withdrawal amount is 20000 Rs' });
+             } 
+
+             if(user.withdrawal_balance < amount){
+                return res.status(400).json({ message: 'You do not have sufficient Balance' });
+             } 
+
+             if(WithdrawTransaction.length>0){
+                return res.status(400).json({ message: 'You have an already pending withdrawal request' });
+             }
+ 
+             
+             try {
+     
+                 
+     
+                 // Insert the new withdrawal transaction
+                 const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
+     
+                  
+                 
+                 res.status(201).json( "Withdrawal Request Sent Successfully" );
+             } catch (error) {
+                 res.status(500).json({ message: error.message });
+             } finally {
+                 connection.end(); // Close the connection after executing the query
+             }
+         } else {
+             res.setHeader('Allow', ['POST']);
+             res.status(405).end(`Method ${req.method} Not Allowed`);
+         }
+     });
