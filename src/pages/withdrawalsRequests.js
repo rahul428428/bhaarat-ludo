@@ -129,7 +129,7 @@ const Page = () => {
         anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
         style={{ marginTop: '465px' }} 
       />
-      {!withdrawals.length === 0 && 
+      {!withdrawals.length == 0 && 
        <Pagination
              count={Math.ceil(withdrawals.length / itemsPerPage)}
              page={page}

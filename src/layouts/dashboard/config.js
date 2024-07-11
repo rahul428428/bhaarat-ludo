@@ -9,6 +9,7 @@ import TrophyIcon from '@heroicons/react/24/solid/TrophyIcon';
 import SupportIcon from '@heroicons/react/24/solid/QuestionMarkCircleIcon';
 import DisputeIcon from '@heroicons/react/24/solid/PuzzlePieceIcon';
 import RupeeIcon from '@heroicons/react/24/solid/CurrencyRupeeIcon';
+import DocIcon from '@heroicons/react/24/solid/DocumentCheckIcon'
 import { SvgIcon } from '@mui/material';
 import Cookies from 'js-cookie';
  
@@ -81,17 +82,17 @@ let  items = [
   },
   
   {
-    title: 'Settings',
-    path: '/settings',
+    title: 'All Policies',
+    path: '/allPolicy',
     icon: (
       <SvgIcon fontSize="small">
-        <CogIcon />
+        <DocIcon />
       </SvgIcon>
     )
   },
   {
     title: 'Notification',
-    path: '/auth/login',
+    path: '/notifications',
     icon: (
       <SvgIcon fontSize="small">
         <NotificationIcon />

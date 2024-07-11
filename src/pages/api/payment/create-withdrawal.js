@@ -17,6 +17,9 @@ export default authMiddleware( async function handler(req, res) {
 
              const connection = await connectToDatabase();
 
+             // Start transaction
+             await connection.beginTransaction();
+
              const user = await getUserByUserId(userId);
 
              const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id =  ${userId} AND status = 'pending' `);
@@ -55,8 +58,11 @@ export default authMiddleware( async function handler(req, res) {
                  // Insert the new withdrawal transaction
                  const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
                  
+                 // Commit transaction
+                 await connection.commit();  
                  res.status(201).json( "Withdrawal Request Sent Successfully" );
              } catch (error) {
+               await connection.rollback();
                  res.status(500).json({ message: error.message });
              } finally {
                  connection.end(); // Close the connection after executing the query
