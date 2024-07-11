@@ -244,7 +244,7 @@ const Page = () => {
         </AccordionSummary>
         <AccordionDetails>
           <Typography>
-          support@bhaaratludo.com
+          123amitmeena@gmail.com
           <p>
           If you have any questions or need assistance, you can reach us directly on WhatsApp:
           <a href="https://wa.me/+916367650727" target="_blank" rel="noopener noreferrer">
