@@ -23,10 +23,10 @@ const revolve = keyframes`
 `;
 
 const LoaderViewPort = styled.div`
-  
   display: flex;
   justify-content: center;
   align-items: center;
+  perspective: 1000px;
 `;
 
 const LoaderContainer = styled.div`
@@ -40,10 +40,10 @@ const LoaderContainer = styled.div`
 
 const Side = styled.div`
   background-color: rgba(255, 255, 255, 1);
-  padding: 0.288rem; /* Adjusted padding for 10% reduction */
+  padding: 0.288rem;
   position: absolute;
-  width: 2.304em; /* Adjusted width for 10% reduction */
-  aspect-ratio: 1;
+  width: 2.304rem;
+  height: 2.304rem;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -51,8 +51,8 @@ const Side = styled.div`
 `;
 
 const Dot = styled.div`
-  width: 0.288rem; /* Adjusted width for 10% reduction */
-  aspect-ratio: 1;
+  width: 0.288rem;
+  height: 0.288rem;
   background-color: white;
   border-radius: 50%;
 `;
@@ -63,7 +63,6 @@ const DotContainer = styled.div`
   display: flex;
   justify-content: space-around;
   align-items: center;
-  
 `;
 
 const SubDotContainer = styled.div`
@@ -74,12 +73,12 @@ const SubDotContainer = styled.div`
 `;
 
 const Front = styled(Side)`
-  transform: translateZ(1.152rem); /* Adjusted translation for 10% reduction */
+  transform: translateZ(1.152rem);
   background-color: #5488f0;
 `;
 
 const Back = styled(Side)`
-  transform: translateZ(-1.152rem); /* Adjusted translation for 10% reduction */
+  transform: translateZ(-1.152rem);
   background-color: #5488f0;
   ${DotContainer} {
     transform: rotate(-45deg);
@@ -87,7 +86,7 @@ const Back = styled(Side)`
 `;
 
 const Left = styled(Side)`
-  transform: rotateY(90deg) translateZ(1.152rem); /* Adjusted translation for 10% reduction */
+  transform: rotateY(90deg) translateZ(1.152rem);
   background-color: #5488f0;
   ${DotContainer} {
     transform: rotate(45deg);
@@ -95,18 +94,18 @@ const Left = styled(Side)`
 `;
 
 const Right = styled(Side)`
-background-color: #5488f0;
-  transform: rotateY(90deg) translateZ(-1.152rem); /* Adjusted translation for 10% reduction */
+  background-color: #5488f0;
+  transform: rotateY(90deg) translateZ(-1.152rem);
 `;
 
 const Bottom = styled(Side)`
-background-color: #5488f0;
-  transform: translateY(1.152rem) rotateX(90deg); /* Adjusted translation for 10% reduction */
+  background-color: #5488f0;
+  transform: translateY(1.152rem) rotateX(90deg);
 `;
 
 const Top = styled(Side)`
-background-color: #5488f0;
-  transform: translateY(-1.152rem) rotateX(90deg); /* Adjusted translation for 10% reduction */
+  background-color: #5488f0;
+  transform: translateY(-1.152rem) rotateX(90deg);
 `;
 
 const DiceLoader2 = () => (
