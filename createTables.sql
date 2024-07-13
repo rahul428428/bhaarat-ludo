@@ -159,6 +159,7 @@ CREATE TABLE orders (
     udf1 VARCHAR(25),
     udf2 VARCHAR(25),
     udf3 VARCHAR(25),
+    status ENUM('pending','completed','failure') DEFAULT 'pending',
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 

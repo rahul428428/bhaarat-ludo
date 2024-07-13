@@ -10,8 +10,6 @@ export const config = {
 export default async function handler(req, res) {
     if (req.method === 'POST') {
 
-        
-        
         let body = '';
         
         req.on('data', chunk => {
@@ -40,30 +38,30 @@ export default async function handler(req, res) {
                 // Start transaction
                 await connection.beginTransaction();
 
-                // Insert webhook data into the database
-                await connection.execute(
-                    `INSERT INTO webhooks (client_txn_id, amount, createdAt, customer_email, customer_mobile, customer_name, customer_vpa, id, p_info, redirect_url, remark, status, txnAt, udf1, udf2, udf3, upi_txn_id)
-                     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-                    [
-                        client_txn_id, amount, createdAt, customer_email, customer_mobile, customer_name, customer_vpa,
-                        id, p_info, redirect_url, remark, status, txnAt, udf1, udf2, udf3, upi_txn_id
-                    ]
-                );
+               
 
                // Update wallet balance of user  based on webhook response
                if(status == "success"){
                    await connection.execute(
+                       `UPDATE orders SET status = "completed"  WHERE udf1 = ${udf1} ?`
+                    );
+                   await connection.execute(
                       `UPDATE Users SET wallet_balance = wallet_balance + ${amount} WHERE user_id = ${udf1} ?`
                    );
                    await connection.execute(
-                      `UPDATE  upi_transaction_id = ${upi_txn_id} , transactions SET amout =  ${amount} , status = "completed", transaction_type = "deposit" WHERE user_id = ${udf1} ?`
+                      `INSERT INTO Transactions (user_id, upi_transaction_id, amount, status, transaction_type) VALUES (${udf1}, ${upi_txn_id}, ${amount}, "completed", "deposit")`
                    );
-               } 
+               } else if (status == "failure") {
+                await connection.execute(
+                    `UPDATE orders SET status = "failure"  WHERE udf1 = ${udf1} ?`
+                 );
+               }
                  // Commit transaction
                 await connection.commit(); 
                 res.status(200).send('Webhook received');
             } catch (error) {
                 await connection.rollback();
+                console.log("error updating webhook",error);
                 res.status(500).json({ message: error.message });
             } finally {
                 connection.end(); // Close the connection after executing the query
