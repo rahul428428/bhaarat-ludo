@@ -31,9 +31,9 @@ export default async function handler(req, res) {
 
             try {
                 // Validate required fields
-                if (!client_txn_id || !amount || !createdAt || !customer_email || !customer_mobile || !customer_name || !id || !p_info || !redirect_url || !status || !txnAt) {
-                    return res.status(400).json({ message: 'Missing required fields' });
-                }
+                // if (!client_txn_id || !amount || !createdAt || !customer_email || !customer_mobile || !customer_name || !id || !p_info || !redirect_url || !status || !txnAt) {
+                //     return res.status(400).json({ message: 'Missing required fields' });
+                // }
                 
                 console.log("entered web hook api",client_txn_id, amount, createdAt, customer_email, customer_mobile, customer_name, customer_vpa, id, p_info, redirect_url, remark, status, txnAt, udf1, udf2, udf3, upi_txn_id);
 
