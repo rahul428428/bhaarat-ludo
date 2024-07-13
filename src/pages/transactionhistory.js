@@ -72,6 +72,21 @@ const OrderIdText = styled.div`
   line-height : 2;
 `;
 
+const PendingText = styled.div`
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: red;
+  line-height: 2;
+`;
+
+const FailureText = styled.div`
+  font-size: 0.7rem;
+  font-weight: 400;
+  color: red;
+  line-height: 2;
+`;
+
+
 const StyledDivider = styled(Divider)`
   margin-left: 16px;
   margin-right: 16px;
@@ -176,7 +191,13 @@ const Page = () => {
                       <TransactionText>
                         Cash {transaction.transaction_type === 'deposit' ? 'added' : 'withdrawn'} using UPI
                       </TransactionText>
-                      <OrderIdText>TX-ID: {transaction.upi_transaction_id}</OrderIdText>
+                      {transaction.status === 'completed' ? (
+                        <OrderIdText>TX-ID: {transaction.upi_transaction_id}</OrderIdText>
+                      ) : transaction.status === 'pending' ? (
+                        <PendingText>Pending</PendingText>
+                      ) : transaction.status === 'cancelled' ? (
+                        <FailureText>Failure</FailureText>
+                      ) : null}
                     </TransactionDetails>
                     {formatAmount(transaction.amount, transaction.transaction_type)}
                   </TransactionContent>
