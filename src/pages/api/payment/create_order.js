@@ -20,14 +20,14 @@ export default authMiddleware ( async function handler(req, res) {
         const p_info = user.role.toString();
         const customer_name = phone_number.toString() ;
         const customer_email = user.username.toString() + "@gmail.com";
-        const key = process.env.API_KEY;
+        const key = "0d24914b-d616-48c3-ae92-7bb8788097d8";
         const amount = Amount.toString();
         const udf1 = user_id.toString();
         const udf2 =phone_number.toString();
         const udf3 =phone_number.toString();
         
         const client_txn_id =  uniqid().toString(); ;
-        const redirect_url = "https://7cd8-2402-e280-231b-a-496c-fdc1-887d-8f99.ngrok-free.app/wallet" ;
+        const redirect_url = "https://bhaaratludo.com/wallet" ;
         
         try {
             // Validate request body
