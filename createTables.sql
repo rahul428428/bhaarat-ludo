@@ -16,8 +16,8 @@ CREATE TABLE Transactions (
     amount DECIMAL(10,2),
     timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     FOREIGN KEY (user_id) REFERENCES Users(user_id),
-    Add column status ENUM('pending','completed') DEFAULT 'pending'
-);
+	status ENUM('pending','completed','cancelled') DEFAULT 'pending'
+)
 
 CREATE TABLE Referrals (
     referral_id INT AUTO_INCREMENT PRIMARY KEY,

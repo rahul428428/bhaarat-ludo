@@ -54,7 +54,7 @@ export default async function handler(req, res) {
                       `UPDATE Users SET wallet_balance = wallet_balance + ${amount} WHERE user_id = ${udf1} ?`
                    );
                    await connection.execute(
-                      `UPDATE  upi_transaction_id = ${upi_txn_id} , transactions SET amout =  ${amount} , transaction_type = "deposit" WHERE user_id = ${udf1} ?`
+                      `UPDATE  upi_transaction_id = ${upi_txn_id} , transactions SET amout =  ${amount} , status = "completed", transaction_type = "deposit" WHERE user_id = ${udf1} ?`
                    );
                } 
                  // Commit transaction

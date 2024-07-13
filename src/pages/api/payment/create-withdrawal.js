@@ -1,5 +1,6 @@
 // pages/api/payment/create-withdrawal.js
 
+import { connect } from "http2";
 import { connectToDatabase } from "src/database/db";  
 import authMiddleware from "src/utils/authMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
@@ -31,9 +32,9 @@ export default authMiddleware( async function handler(req, res) {
                 return res.status(400).json({ message: 'Please complete your kyc for withdrawals' });
              } 
               
-             if( amount < 50){
-                return res.status(400).json({ message: 'Minimum Withdrawal amount is 50 Rs' });
-             } 
+            //  if( amount < 50){
+            //     return res.status(400).json({ message: 'Minimum Withdrawal amount is 50 Rs' });
+            //  } 
 
              if( amount > 20000){
                 return res.status(400).json({ message: 'Maximum Withdrawal amount is 20000 Rs' });
@@ -57,7 +58,7 @@ export default authMiddleware( async function handler(req, res) {
      
                  // Insert the new withdrawal transaction
                  const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
-                 
+                 const [rest]  = await connection.execute(`Update Users set `)
                  // Commit transaction
                  await connection.commit();  
                  res.status(201).json( "Withdrawal Request Sent Successfully" );
