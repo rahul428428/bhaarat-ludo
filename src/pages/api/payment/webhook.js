@@ -43,7 +43,7 @@ export default async function handler(req, res) {
                // Update wallet balance of user  based on webhook response
                if(status == "success"){
                    await connection.execute(
-                       `UPDATE orders SET status = 'completed'  WHERE client_txn_id = ${client_txn_id} `
+                       `UPDATE orders SET status = 'completed'  WHERE client_txn_id = '${client_txn_id}' `
                     );
                    await connection.execute(
                       `UPDATE Users SET wallet_balance = wallet_balance + ${amount} WHERE user_id = ${udf1} `
