@@ -10,7 +10,7 @@ export const config = {
 export default async function handler(req, res) {
     if (req.method === 'POST') {
 
-        console.log("entered web hook api");
+        
         
         let body = '';
         
@@ -27,7 +27,7 @@ export default async function handler(req, res) {
 
             const connection = await connectToDatabase();
         
-            console.log("entered web hook api",client_txn_id);
+            
 
             try {
                 // Validate required fields
@@ -35,6 +35,8 @@ export default async function handler(req, res) {
                     return res.status(400).json({ message: 'Missing required fields' });
                 }
                 
+                console.log("entered web hook api",client_txn_id, amount, createdAt, customer_email, customer_mobile, customer_name, customer_vpa, id, p_info, redirect_url, remark, status, txnAt, udf1, udf2, udf3, upi_txn_id);
+
                 // Start transaction
                 await connection.beginTransaction();
 
