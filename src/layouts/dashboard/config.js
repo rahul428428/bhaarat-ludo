@@ -36,7 +36,7 @@ let  items = [
     )
   },
   {
-    title: 'MyWallet',
+    title: 'Wallet',
     path: '/wallet',
     icon: (
       <SvgIcon fontSize="small">
