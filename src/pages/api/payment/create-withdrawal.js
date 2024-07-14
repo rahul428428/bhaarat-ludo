@@ -58,7 +58,7 @@ export default authMiddleware( async function handler(req, res) {
      
                  // Insert the new withdrawal transaction
                  const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
-                 const [rest]  = await connection.execute(`Update Users set withdrawal_balance = withdrawal_balance - amount WHERE user_id = ${userId}  `)
+                 const [rest]  = await connection.execute(`Update Users set withdrawal_balance = withdrawal_balance - ${amount} WHERE user_id = ${userId}  `)
                  // Commit transaction
                  await connection.commit();  
                  res.status(201).json( "Withdrawal Request Sent Successfully" );
