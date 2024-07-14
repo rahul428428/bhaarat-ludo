@@ -30,7 +30,7 @@ const Page = () => {
           variant="contained"
           color="secondary"
           startIcon={<EmailIcon />}
-          href="mailto:support@gotiking.com"
+          href="mailto:borntowin428428@gmail.com"
           style={{ width: '100%' }}
         >
           Reach us via Email
