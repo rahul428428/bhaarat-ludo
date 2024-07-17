@@ -32,6 +32,7 @@ const OpenBattle = () =>{
          >
           <Trophy src="/assets/avatars/trophy.png" alt="Trophy Logo" />
          </Box> 
+         <Box sx={{ display: 'flex', justifyContent: 'flex-start', width: '100%' }}>
           <Typography  variant="h9" 
             sx={{
               fontFamily: 'Metropolis, sans-serif',
@@ -43,9 +44,12 @@ const OpenBattle = () =>{
               justifyContent: 'center',
             }}
           >OPEN BATTLES</Typography>
-         
-          <RulesButton/>
+          </Box>
+          <Box sx={{ display: 'flex', justifyContent: 'flex-start' }}>
+          <RulesButton />
+          </Box>
        </Box>
+       
       </Grid>
     )
   }

@@ -17,7 +17,7 @@ const RulesButton = () => {
       startIcon={<ShieldIcon />}
       onClick={handleClick}
       disableRipple
-      sx={{ textTransform: 'none', color: 'inherit' , marginLeft : '22%' }} // Optional: Ensure it inherits color and text is not transformed to uppercase
+      sx={{ textTransform: 'none', color: 'inherit'  }} // Optional: Ensure it inherits color and text is not transformed to uppercase
     >
       RULES
     </Button>
