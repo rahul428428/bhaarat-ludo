@@ -42,7 +42,7 @@ const App = (props) => {
           name="viewport"
           content="initial-scale=1, width=device-width"
         />
-        <meta property="og:title" content="Bhaarat Ludo" />
+        <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
         <meta property="og:description" content="Play Ludo and Earn Money Real Cash With Bhaarat Ludo" />
         <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
         <meta property="og:url" content="https://bhaaratludo.com/" />

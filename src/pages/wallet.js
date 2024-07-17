@@ -26,8 +26,11 @@ const Page = () => {
             }
           })
           .then((response) => {
-            console.log(response.data.wallet);
-            setDepositCash(response.data.wallet);
+            if (response.data.wallet < 0) {
+              setDepositCash(0);
+            } else {
+              setDepositCash(response.data.wallet);
+            }
           })
           .catch(error => {
             console.error('Error fetching  waller balance:', error);
