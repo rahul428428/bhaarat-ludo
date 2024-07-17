@@ -16,6 +16,7 @@ export default authMiddleware( async function handler(req, res) {
   
   const user = await getUserByUserId(userId);
   const requesting_username = user.username;
+  const user_avatar = user.avatar;
 
   const [challenge] = await connection.execute('SELECT * FROM Challenges WHERE challenge_id = ?',[challengeId]);
   const [activeChallenge] = await connection.execute(`SELECT * FROM Challenges WHERE creator_id = ${userId} AND status = 'active' `);
@@ -76,7 +77,7 @@ export default authMiddleware( async function handler(req, res) {
     
     if (res.socket.server.io) {
       console.log(`Emitting Challenge Request event for challengeId: ${challengeId}`);
-      res.socket.server.io.emit('challengeRequestCreated', { challengeId, userId, requesting_username });
+      res.socket.server.io.emit('challengeRequestCreated', { challengeId, userId, requesting_username , user_avatar });
     }
 
     // Respond with success message

@@ -31,6 +31,7 @@ CREATE TABLE Referrals (
 CREATE TABLE Challenges (
     challenge_id INT AUTO_INCREMENT PRIMARY KEY,
     creator_id INT,
+    avatar VARCHAR(100),
     entry_fee INT,
     prize_money INT,
     status ENUM('active', 'completed') DEFAULT 'active',
@@ -44,6 +45,8 @@ CREATE TABLE GameSessions (
     opponent_id INT,
     creator_username VARCHAR(255),
     opponent_username VARCHAR(255),
+    creator_avatar VARCHAR(100),
+    opponent_avatar VARCHAR(100),
     session_status ENUM('pending','completed', 'cancelled','dispute') DEFAULT 'pending',
     creator_status VARCHAR(50), -- win, lose, cancel
     opponent_status VARCHAR(50), -- win, lose, cancel
@@ -69,6 +72,7 @@ CREATE TABLE GameSessions (
 
 ALTER TABLE Users
 ADD COLUMN name VARCHAR(100),
+ADD COLUMN avatar VARCHAR(100),
 ADD COLUMN aadhar BIGINT(12),
 ADD COLUMN is_Verified BOOLEAN DEFAULT FALSE,
 ADD COLUMN upi_id VARCHAR(50);

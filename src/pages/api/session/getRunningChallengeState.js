@@ -20,7 +20,7 @@ export default authMiddleware(async function handler(req, res) {
       
           
     [challenge] = await  connection.execute(
-        `SELECT challenge_id,creator_id,opponent_id,creator_username,opponent_username,fee,prize FROM GameSessions  WHERE challenge_id = ?`,
+        `SELECT challenge_id,creator_id,opponent_id,creator_username,opponent_username,creator_avatar,opponent_avatar,fee,prize FROM GameSessions  WHERE challenge_id = ?`,
         [challengeId]
       );
 

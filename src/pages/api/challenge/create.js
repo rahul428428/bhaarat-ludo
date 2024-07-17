@@ -12,6 +12,7 @@ export default authMiddleware( async function handler(req, res) {
              const connection = await connectToDatabase();
 
              const user = await getUserByUserId(creator_id);
+             const user_avatar = user.avatar;
 
              const [challengeRequest] = await connection.execute(`SELECT * FROM ChallengeRequest where requesting_user_id =  ${creator_id} AND status = 'pending' `);
              
@@ -43,10 +44,7 @@ export default authMiddleware( async function handler(req, res) {
                  }
      
                  // Insert the new challenge
-                 const [result] = await connection.execute(
-                     'INSERT INTO Challenges (creator_id, creator_username, entry_fee, prize_money) VALUES (?, ?, ?, ?)',
-                     [creator_id, creator_username, entry_fee, prize_money]
-                 );
+                 const [result] = await connection.execute( `INSERT INTO Challenges (creator_id, creator_username, entry_fee, prize_money,avatar) VALUES (${creator_id}, '${creator_username}', ${entry_fee}, ${prize_money},'${user_avatar}' )`  );
      
                  const insertedChallengeId = result.insertId;
 
@@ -57,6 +55,7 @@ export default authMiddleware( async function handler(req, res) {
                     entry_fee,
                     prize_money,
                     status: 'active',
+                    avatar : user_avatar
                   };
             
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event

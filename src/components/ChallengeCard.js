@@ -311,7 +311,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
                  justifyContent: 'center',
                }}
              >
-               <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+               <UserLogo src={challenge.avatar} alt="User Logo" />
              </Box>
    
              <Box

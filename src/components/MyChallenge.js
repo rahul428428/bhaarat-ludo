@@ -157,9 +157,9 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
 
     const newSocket = io();
  
-    newSocket.on('challengeRequestCreated', ({ challengeId, userId, requesting_username }) => {
+    newSocket.on('challengeRequestCreated', ({ challengeId, userId, requesting_username , user_avatar }) => {
       if (challengeId == challenge_id) {
-        const newOpponent = { userId, username: requesting_username };
+        const newOpponent = { userId, username: requesting_username , user_avatar };
         setOpponent(newOpponent);
 
         // setting myopponent state to userssion 
@@ -475,7 +475,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
                    justifyContent: 'center'
                  }}
                >
-                 <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                 <UserLogo src={storedUser.avatar} alt="User Logo" />
                </Box>  
                 
                <Box
@@ -570,7 +570,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
             {opponent ? (
               <Box sx={{ width: '33%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
                 <Box sx={{ width: '50px', height: '70%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                  <UserLogo src= {opponent.user_avatar} alt="User Logo" />
                 </Box>
                 <Box sx={{ width: '80px', height: '30%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   <Typography variant="h9" sx={{ fontFamily: 'Metropolis, sens-serif', fontSize: '0.8rem', fontWeight: '600', marginTop: '5px'}}>

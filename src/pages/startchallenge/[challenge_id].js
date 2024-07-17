@@ -242,7 +242,7 @@ const CancelReasonInput = styled.textarea`
 `;
  
 
-const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) => {
+const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,opponent_avatar,fee, prize }) => {
     return (
       <Grid item xs={12} md={6} lg={3} sx={{ padding: '10px' }}>
         <ChallengeCardContainer>
@@ -392,7 +392,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                     justifyContent: 'center',
                   }}
                 >
-                  <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                  <UserLogo src={creator_avatar} alt="User Logo" />
                 </Box>
   
                 <Box
@@ -458,7 +458,7 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
                     justifyContent: 'center',
                   }}
                 >
-                  <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                  <UserLogo src={opponent_avatar} alt="User Logo" />
                 </Box>
   
                 <Box
@@ -682,6 +682,8 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
           <RunningChallenge
             creator_username={challengeData.creator_username}
             opponent_username={challengeData.opponent_username}
+            creator_avatar = {challengeData.creator_avatar}
+            opponent_avatar = {challengeData.opponent_avatar}
             fee={challengeData.fee}
             prize={challengeData.prize}
           />

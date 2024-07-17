@@ -322,7 +322,7 @@ export const TopNav = (props) => {
                 height: 35,
                 width: 35
               }}
-              src="/assets/avatars/avatar-alcides-antonio.png"
+              src= {storedUser.avatar}
             />
           </Stack>
         </Stack>

@@ -12,6 +12,8 @@ export default authMiddleware(async function handler(req, res) {
 
     const creator = await getUserByUserId(creator_id);
     const opponent = await getUserByUserId(opponent_id);
+    const creatorAvatar = creator.avatar;
+    const opponentAvatar = opponent.avatar;
     const creatorUpdatedWallet = creator.wallet_balance - fee;
     const opponentUpdatedWallet = opponent.wallet_balance - fee;
     var  creatorWithdrawBal = creator.withdrawal_balance;
@@ -55,10 +57,8 @@ export default authMiddleware(async function handler(req, res) {
       // Insert the new game session
       const [result] = await connection.execute(
         `INSERT INTO GameSessions 
-        (challenge_id, creator_id, opponent_id, creator_username, opponent_username, fee, prize) 
-        VALUES (?, ?, ?, ?, ?, ?, ?)`,
-        [challenge_id, creator_id, opponent_id, creator_username, opponent_username, fee, prize]
-      );
+        (challenge_id, creator_id, opponent_id, creator_username, opponent_username, creator_avatar ,opponent_avatar, fee, prize) 
+        VALUES (${challenge_id}, ${creator_id}, ${opponent_id}, '${creator_username}' , '${opponent_username}' , '${creatorAvatar}' , '${opponentAvatar}', ${fee} , ${prize})`);
    
        // deduct fee for match and update wallet
       await connection.execute(

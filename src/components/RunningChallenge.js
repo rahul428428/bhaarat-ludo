@@ -196,7 +196,7 @@ const RunningChallenge = ({challenge}) => {
                    justifyContent: 'center',
                  }}
                >
-                 <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                 <UserLogo src={challenge.creator_avatar} alt="User Logo" />
                </Box>  
                 
                <Box
@@ -264,7 +264,7 @@ const RunningChallenge = ({challenge}) => {
                    justifyContent: 'center',
                  }}
                >
-                 <UserLogo src="/assets/avatars/avatar-fran-perez.png" alt="User Logo" />
+                 <UserLogo src={challenge.opponent_avatar} alt="User Logo" />
                </Box>  
                 
                <Box
