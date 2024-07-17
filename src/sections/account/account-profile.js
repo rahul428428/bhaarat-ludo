@@ -11,8 +11,11 @@ import {
   DialogTitle,
   Divider,
   Grid,
+  IconButton,
+  TextField,
   Typography
 } from '@mui/material';
+import EditIcon from '@mui/icons-material/Edit';
 import Cookies from 'js-cookie';
 import { useState } from 'react';
 import axios from 'axios';
@@ -47,7 +50,11 @@ const user = {
 
 export const AccountProfile = () => {
   const [open, setOpen] = useState(false);
+  const [editOpen, setEditOpen] = useState(false);
+  const [errorOpen, setErrorOpen] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState(user.avatar);
+  const [newUsername, setNewUsername] = useState(storedUser.username);
+  const [currentUsername, setCurrentUsername] = useState(storedUser.username);
 
   const handleOpen = () => {
     setOpen(true);
@@ -55,6 +62,22 @@ export const AccountProfile = () => {
 
   const handleClose = () => {
     setOpen(false);
+  };
+
+  const handleEditOpen = () => {
+    setEditOpen(true);
+  };
+
+  const handleEditClose = () => {
+    setEditOpen(false);
+  };
+
+  const handleErrorOpen = () => {
+    setErrorOpen(true);
+  };
+
+  const handleErrorClose = () => {
+    setErrorOpen(false);
   };
 
   const handleAvatarSelect = async (avatar) => {
@@ -78,6 +101,37 @@ export const AccountProfile = () => {
     handleClose();
   };
 
+  const handleUsernameChange = (event) => {
+    const username = event.target.value;
+    if (username.length <= 12) {
+      setNewUsername(username);
+    } else {
+      handleErrorOpen();
+    }
+  };
+
+  const handleUsernameSubmit = async () => {
+    try {
+      const response = await axios.post(`/api/user/updateUsername?userId=${storedUser.user_id}`, {
+        userName: newUsername
+      }, {
+        headers: {
+          Authorization: `${storedToken}`
+        }
+      });
+      if (response.status === 200) {
+        // Update the cookie with the new username
+        const updatedUser = { ...storedUser, username: newUsername };
+        Cookies.set('authUser', JSON.stringify(updatedUser));
+        // Update the displayed username
+        setCurrentUsername(newUsername);
+      }
+    } catch (error) {
+      console.error('Error updating username:', error);
+    }
+    handleEditClose();
+  };
+
   return (
     <Card>
       <CardContent>
@@ -96,12 +150,17 @@ export const AccountProfile = () => {
               width: 80
             }}
           />
-          <Typography
-            gutterBottom
-            variant="h5"
-          >
-            {storedUser.username}
-          </Typography>
+          <Box sx={{ display: 'flex', alignItems: 'center' }}>
+            <Typography
+              gutterBottom
+              variant="h5"
+            >
+              {currentUsername}
+            </Typography>
+            <IconButton onClick={handleEditOpen}>
+              <EditIcon />
+            </IconButton>
+          </Box>
         </Box>
       </CardContent>
       <Divider />
@@ -136,6 +195,41 @@ export const AccountProfile = () => {
         <DialogActions>
           <Button onClick={handleClose} color="primary">
             Cancel
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog open={editOpen} onClose={handleEditClose}>
+        <DialogTitle>Edit Username</DialogTitle>
+        <DialogContent>
+          <TextField
+            autoFocus
+            margin="dense"
+            label="Username"
+            type="text"
+            fullWidth
+            value={newUsername}
+            onChange={handleUsernameChange}
+          />
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleEditClose} color="primary">
+            Cancel
+          </Button>
+          <Button onClick={handleUsernameSubmit} color="primary">
+            Save
+          </Button>
+        </DialogActions>
+      </Dialog>
+      <Dialog open={errorOpen} onClose={handleErrorClose}>
+        <DialogTitle>Error</DialogTitle>
+        <DialogContent>
+          <Typography variant="body1" color="error">
+            Username cannot exceed 12 characters.
+          </Typography>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={handleErrorClose} color="primary">
+            Close
           </Button>
         </DialogActions>
       </Dialog>

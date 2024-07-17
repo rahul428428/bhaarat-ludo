@@ -1,4 +1,4 @@
-// pages/api/user/updateUpi.js
+// pages/api/user/update-avatar.js
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";

@@ -299,7 +299,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
                flexDirection: 'column',
                alignItems: 'center',
                justifyContent: 'center',
-               
+              //  border : '1px solid green'
              }}
            >
              <Box
@@ -316,11 +316,12 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
    
              <Box
                sx={{
-                 width: '70px',
+                 width : '100px',
                  height: '30%',
                  display: 'flex',
                  alignItems: 'center',
                  justifyContent: 'center',
+                //  border : '1px solid red'
                }}
              >
                <Typography
@@ -329,7 +330,10 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
                    fontFamily: 'Metropolis, sens-serif',
                    fontSize: '0.8rem',
                    fontWeight: '600',
-                   marginTop: '5px',
+                   marginTop: '0.5rem',
+                   overflow: 'hidden',
+                   textOverflow: 'ellipsis',
+                   whiteSpace: 'nowrap',
                  }}
                >
                  {challenge.creator_username}

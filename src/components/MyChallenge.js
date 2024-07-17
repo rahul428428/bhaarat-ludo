@@ -480,7 +480,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
                 
                <Box
                  sx={{
-                   width: '80px',
+                   width: '100px',
                    height: '30%',
                    display: 'flex',
                    alignItems: 'center',
@@ -493,6 +493,9 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
                         fontSize: '0.8rem',
                         fontWeight : '600',
                         marginTop : '5px',
+                        overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',
                       }}
                     > {creator_username} </Typography>
                </Box>  
@@ -573,7 +576,10 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
                   <UserLogo src= {opponent.user_avatar} alt="User Logo" />
                 </Box>
                 <Box sx={{ width: '80px', height: '30%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-                  <Typography variant="h9" sx={{ fontFamily: 'Metropolis, sens-serif', fontSize: '0.8rem', fontWeight: '600', marginTop: '5px'}}>
+                  <Typography variant="h9" 
+                    sx={{ fontFamily: 'Metropolis, sens-serif', fontSize: '0.8rem', fontWeight: '600', marginTop: '5px', overflow: 'hidden',
+                        textOverflow: 'ellipsis',
+                        whiteSpace: 'nowrap',}}>
                     {opponent.username}
                   </Typography>
                 </Box>
