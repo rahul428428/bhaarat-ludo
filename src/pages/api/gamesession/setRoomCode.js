@@ -49,7 +49,7 @@ export default authMiddleware(async function handler(req, res) {
 
       // Update the room code
       await connection.execute(
-        `UPDATE GameSessions SET room_code = '${roomcode}}' WHERE challenge_id = ${challengeId} `);
+        `UPDATE GameSessions SET room_code = '${roomcode}' WHERE challenge_id = ${challengeId} `);
 
       // Emit event using socket.io
       res.socket.server.io.emit('roomCodeUpdated', { challengeId, roomcode });

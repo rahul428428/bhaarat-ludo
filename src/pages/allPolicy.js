@@ -244,10 +244,10 @@ const Page = () => {
         </AccordionSummary>
         <AccordionDetails>
           <Typography>
-          123amitmeena@gmail.com
+          borntowin428428@gmail.com
           <p>
           If you have any questions or need assistance, you can reach us directly on WhatsApp:
-          <a href="https://wa.me/+916367650727" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/+911234567890" target="_blank" rel="noopener noreferrer">
           Contact us on WhatsApp
           </a>
           </p>

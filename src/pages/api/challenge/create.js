@@ -14,7 +14,7 @@ export default authMiddleware( async function handler(req, res) {
              const user = await getUserByUserId(creator_id);
 
              const [challengeRequest] = await connection.execute(`SELECT * FROM ChallengeRequest where requesting_user_id =  ${creator_id} AND status = 'pending' `);
- 
+             
              if(challengeRequest.length>0){
                 return res.status(400).json({ message: 'Please cancel your challenge request' });
              }
@@ -22,6 +22,14 @@ export default authMiddleware( async function handler(req, res) {
              if(user.wallet_balance + user.withdrawal_balance < entry_fee){
                 return res.status(400).json({ message: 'You do not have sufficient Balance' });
              } 
+            
+            // check if the creator already created the match then dont allow to delete request
+            const [GameSessions] = await connection.execute(`SELECT * FROM GameSessions where creator_id = ${creator_id}  AND session_status = 'pending' `);
+        
+            if(GameSessions.length>0){
+               return res.status(400).json({ message: 'You have an active match'});
+            }
+ 
              
              try {
      
