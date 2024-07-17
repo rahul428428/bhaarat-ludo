@@ -23,10 +23,10 @@ export default authMiddleware( async function handler(req, res) {
                 return res.status(400).json({ message: 'You do not have sufficient Balance' });
              } 
             
-            // check if the creator already created the match then dont allow to delete request
-            const {running_challenge_id} = await connection.execute(`SELECT running_challenge_id FROM UserSessions where user_id = ${creator_id} `);
+            // check if the creator has any running challenge
+            const [UserSessions] = await connection.execute(`SELECT running_challenge_id FROM UserSessions where user_id = ${creator_id} `);
         
-            if(!running_challenge_id){
+            if(UserSessions[0].running_challenge_id !== null){
                return res.status(400).json({ message: 'You have an active match'});
             }
  
