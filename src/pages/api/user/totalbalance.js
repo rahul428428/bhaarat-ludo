@@ -14,7 +14,9 @@ export default authMiddleware( async function handler(req, res) {
 
     const connection = await connectToDatabase();
     const user = await getUserByUserId(userId);
-    const totalbal = user.wallet_balance + user.withdrawal_balance;
+    const totalbal = user.wallet_balance < 0 ? user.withdrawal_balance : user.wallet_balance + user.withdrawal_balance;
+
+    
     try {
       
 
