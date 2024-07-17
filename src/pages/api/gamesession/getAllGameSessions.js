@@ -7,7 +7,6 @@ export default authMiddleware( async function handler(req, res) {
     if (req.method === 'GET') {
 
         const {userId} = req.query;
-
         const connection = await connectToDatabase();
 
         try {
