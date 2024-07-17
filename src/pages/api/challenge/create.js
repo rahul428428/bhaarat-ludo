@@ -24,7 +24,7 @@ export default authMiddleware( async function handler(req, res) {
              } 
             
             // check if the creator already created the match then dont allow to delete request
-            const [GameSessions] = await connection.execute(`SELECT * FROM GameSessions where creator_id = ${creator_id}  AND session_status = 'pending' `);
+            const [GameSessions] = await connection.execute(`SELECT * FROM GameSessions where creator_id = ${creator_id} OR opponent_id = '${creator_id}'  AND session_status = 'pending' `);
         
             if(GameSessions.length>0){
                return res.status(400).json({ message: 'You have an active match'});
