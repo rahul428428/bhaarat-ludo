@@ -247,7 +247,7 @@ const Page = () => {
           borntowin428428@gmail.com
           <p>
           If you have any questions or need assistance, you can reach us directly on WhatsApp:
-          <a href="https://wa.me/+911234567890" target="_blank" rel="noopener noreferrer">
+          <a href="https://wa.me/+919887164532" target="_blank" rel="noopener noreferrer">
           Contact us on WhatsApp
           </a>
           </p>
