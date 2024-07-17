@@ -1,5 +1,5 @@
 import styled from 'styled-components';
- 
+import RulesButton from './RulesButton';
 import { Box,Grid,Typography } from '@mui/material';
 
 
@@ -44,7 +44,7 @@ const OpenBattle = () =>{
             }}
           >OPEN BATTLES</Typography>
          
-          
+          <RulesButton/>
        </Box>
       </Grid>
     )

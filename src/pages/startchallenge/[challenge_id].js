@@ -726,9 +726,10 @@ const RunningChallenge = ({ creator_username, opponent_username, fee, prize }) =
           <SectionTitle>Game Rules</SectionTitle>
           <RulesList>
             <RuleItem>Record every game while playing.</RuleItem>
+            <RuleItem>Ensure Upload the Winning Screenshot with room code </RuleItem>
             <RuleItem>For cancellation of game, video proof is necessary.</RuleItem>
             <RuleItem>₹50 Penalty will be charged for updating wrong result.</RuleItem>
-            <RuleItem>₹25 Penalty will be charged for not updating result.</RuleItem>
+            <RuleItem>₹50 Penalty will be charged for not updating result.</RuleItem>
           </RulesList>
         </Section>
   
