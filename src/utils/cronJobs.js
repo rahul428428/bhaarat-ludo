@@ -4,6 +4,7 @@ const cron = require('node-cron');
 const mysql = require('mysql2');
 import fs from 'fs';
 const { randomInt } = require('crypto');
+const { Mutex } = require('async-mutex');
 
 // Database connection setup
 const connection = mysql.createConnection({
@@ -100,9 +101,9 @@ const avatars = [
 ];
 
 
-const entryFees = [500, 800, 1000, 500, 800, 1000,500, 800, 1000,500, 800, 1000,500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
-const createIntervals = [3, 2, 4, 6, 3, 3, 8, 5, 9, 5,4,3];
-const deleteIntervals = [4, 8, 5,9, 13,14, 11, 10, 8, 4,5, 6, 2, 32, 7,10, 6, 30, 20, 4];
+const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
+const createIntervals = [3, 2, 4, 6, 3, 3, 8, 5, 9, 5, 4, 3];
+const deleteIntervals = [4, 8, 5, 9, 13, 14, 11, 10, 8, 4, 5, 6, 2, 32, 7, 10, 6, 30, 20, 4];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
@@ -111,6 +112,9 @@ let currentDeleteIndex = 0;
 
 let createTask;
 let deleteTask;
+
+const createMutex = new Mutex();
+const deleteMutex = new Mutex();
 
 function getRandomElement(array) {
   return array[randomInt(0, array.length)];
@@ -122,75 +126,86 @@ function getNextCreatorID() {
   return creatorID;
 }
 
-function createChallenge(io) {
-  connection.query(`SELECT COUNT(*) AS count FROM Challenges WHERE status = 'active'`, (err, results) => {
-    if (err) throw err;
-    const count = results[0].count;
+async function createChallenge(io) {
+  await createMutex.runExclusive(() => {
+    return new Promise((resolve, reject) => {
+      connection.query(`SELECT COUNT(*) AS count FROM Challenges WHERE status = 'active'`, (err, results) => {
+        if (err) return reject(err);
+        const count = results[0].count;
 
-    if (count < 4) {
-      const creator_id = getNextCreatorID();
-      const creator_username = getRandomElement(names);
-      const avatar = getRandomElement(avatars);
-      const entry_fee = getRandomElement(entryFees);
-      const prize_money = 2*0.95 * entry_fee;
+        if (count < 4) {
+          const creator_id = getNextCreatorID();
+          const creator_username = getRandomElement(names);
+          const avatar = getRandomElement(avatars);
+          const entry_fee = getRandomElement(entryFees);
+          const prize_money = 2 * 0.95 * entry_fee;
 
-      const sql = `INSERT INTO Challenges (creator_id, creator_username, avatar, entry_fee, prize_money)
-                   VALUES (?, ?, ?, ?, ?)`;
+          const sql = `INSERT INTO Challenges (creator_id, creator_username, avatar, entry_fee, prize_money)
+                       VALUES (?, ?, ?, ?, ?)`;
 
-      connection.query(sql, [creator_id, creator_username, avatar, entry_fee, prize_money], (err, results) => {
-        if (err) throw err;
-        const challenge_id = results.insertId;
-        createdChallenges.push(challenge_id);
-        console.log('Challenge created with ID:', challenge_id);
+          connection.query(sql, [creator_id, creator_username, avatar, entry_fee, prize_money], (err, results) => {
+            if (err) return reject(err);
+            const challenge_id = results.insertId;
+            createdChallenges.push(challenge_id);
+            console.log('Challenge created with ID:', challenge_id);
 
-        const newChallenge = {
-          challenge_id,
-          creator_id,
-          creator_username,
-          entry_fee,
-          prize_money,
-          avatar
-        };
+            const newChallenge = {
+              challenge_id,
+              creator_id,
+              creator_username,
+              entry_fee,
+              prize_money,
+              avatar,
+            };
 
-        if (io) {
-          io.emit('newChallenge', newChallenge); // Emit event
+            if (io) {
+              io.emit('newChallenge', newChallenge); // Emit event
+            }
+            resolve();
+          });
+        } else {
+          resolve();
         }
       });
-    }
-  });
+    });
+  }).catch(err => console.error(err));
 }
 
-function deleteChallenge(io) {
-  if (createdChallenges.length > 0) {
-    const challenge_id = createdChallenges[currentDeleteIndex];
-    
-    // Create a new game session for the deleted challenge
-    createGameSession(challenge_id, io);
+async function deleteChallenge(io) {
+  await deleteMutex.runExclusive(() => {
+    return new Promise((resolve, reject) => {
+      if (createdChallenges.length > 0) {
+        const challenge_id = createdChallenges[currentDeleteIndex];
 
-    const sql = `DELETE FROM Challenges WHERE challenge_id = ?`;
+        // Create a new game session for the deleted challenge
+        createGameSession(challenge_id, io);
 
-    connection.query(sql, [challenge_id], (err, results) => {
-      if (err) throw err;
-      console.log('Challenge deleted with ID:', challenge_id);
-      currentDeleteIndex = (currentDeleteIndex + 1) % createdChallenges.length;
-      createdChallenges.splice(currentDeleteIndex, 1);
+        const sql = `DELETE FROM Challenges WHERE challenge_id = ?`;
 
-      const creator_id = creatorsID[(currentDeleteIndex - 1 + creatorsID.length) % creatorsID.length];
-      if (io) {
-        console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
-        io.emit('deleteChallenge', { creator_id }); // Emit delete event
+        connection.query(sql, [challenge_id], (err, results) => {
+          if (err) return reject(err);
+          console.log('Challenge deleted with ID:', challenge_id);
+          currentDeleteIndex = (currentDeleteIndex + 1) % createdChallenges.length;
+          createdChallenges.splice(currentDeleteIndex, 1);
+
+          const creator_id = creatorsID[(currentDeleteIndex - 1 + creatorsID.length) % creatorsID.length];
+          if (io) {
+            console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
+            io.emit('deleteChallenge', { creator_id }); // Emit delete event
+          }
+
+          resolve();
+        });
+      } else {
+        resolve();
       }
-      
-      
-
     });
-  }
+  }).catch(err => console.error(err));
 }
 
 function createGameSession(challenge_id, io) {
-  // Get challenge details
   const sql = `SELECT * FROM Challenges WHERE challenge_id = ?`;
-  console.log(`Gamesessin needs to be for : ${challenge_id}`);
+  console.log(`Gamesession needs to be for : ${challenge_id}`);
 
   connection.query(sql, [challenge_id], (err, results) => {
     if (err) throw err;
@@ -199,8 +214,8 @@ function createGameSession(challenge_id, io) {
       const opponent_username = getRandomElement(names);
       const opponent_avatar = getRandomElement(avatars);
 
-      const gameSessionSql = `INSERT INTO GameSessions ( creator_username, opponent_username, creator_avatar, opponent_avatar, fee, prize)
-                              VALUES ( ?, ?, ?, ?, ?, ?)`;
+      const gameSessionSql = `INSERT INTO GameSessions (creator_username, opponent_username, creator_avatar, opponent_avatar, fee, prize)
+                              VALUES (?, ?, ?, ?, ?, ?)`;
 
       connection.query(gameSessionSql, [
         challenge.creator_username,
@@ -208,19 +223,18 @@ function createGameSession(challenge_id, io) {
         challenge.avatar,
         opponent_avatar,
         challenge.entry_fee,
-        challenge.prize_money
+        challenge.prize_money,
       ], (err, results) => {
         if (err) throw err;
         console.log('GameSession created for challenge ID:', challenge_id);
-        
 
         const newRunningChallenge = {
           creator_username: challenge.creator_username,
           opponent_username,
-          creator_avatar : challenge.avatar,
-          opponent_avatar :opponent_avatar,
+          creator_avatar: challenge.avatar,
+          opponent_avatar,
           fee: challenge.entry_fee,
-          prize: challenge.prize_money
+          prize: challenge.prize_money,
         };
 
         if (io) {
@@ -232,17 +246,26 @@ function createGameSession(challenge_id, io) {
 }
 
 function startCronJobs(io) {
-  if (!createTask) {
-    createTask = cron.schedule(`*/${getRandomElement(createIntervals)} * * * * *`, () => {
+  function scheduleCreateJob() {
+    const interval = getRandomElement(createIntervals);
+    createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
+      createTask.stop();
+      scheduleCreateJob();
     });
   }
 
-  if (!deleteTask) {
-    deleteTask = cron.schedule(`*/${getRandomElement(deleteIntervals)} * * * * * *`, () => {
+  function scheduleDeleteJob() {
+    const interval = getRandomElement(deleteIntervals);
+    deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
+      deleteTask.stop();
+      scheduleDeleteJob();
     });
   }
+
+  if (!createTask) scheduleCreateJob();
+  if (!deleteTask) scheduleDeleteJob();
 }
 
 function stopCronJobs() {
@@ -259,5 +282,5 @@ function stopCronJobs() {
 
 module.exports = {
   startCronJobs,
-  stopCronJobs
+  stopCronJobs,
 };
