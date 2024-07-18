@@ -101,8 +101,9 @@ const avatars = [
 ];
 
 const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
-const createIntervals = [3, 2, 4, 6, 3, 3, 8, 5, 9, 5, 4, 3];
-const deleteIntervals = [4, 8, 5, 9, 13, 14, 11, 10, 8, 4, 5, 6, 2, 32, 7, 10, 6, 30, 20, 4];
+// Increase intervals to slow down the creation and deletion process
+const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
@@ -187,7 +188,7 @@ async function deleteChallenge(io) {
           const creator_id = creatorsID[(createdChallengesQueue.length - 1 + creatorsID.length) % creatorsID.length];
           if (io) {
             console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
-            io.emit('deleteChallenge', { creator_id }); // Emit delete event
+            io.emit('deleteChallenge', { creator_id, challenge_id }); // Emit delete event with challenge_id
           }
 
           resolve();
@@ -201,7 +202,7 @@ async function deleteChallenge(io) {
 
 function createGameSession(challenge_id, io) {
   const sql = `SELECT * FROM Challenges WHERE challenge_id = ?`;
-  console.log(`Gamesession needs to be for : ${challenge_id}`);
+  console.log(`Game session needs to be for : ${challenge_id}`);
 
   connection.query(sql, [challenge_id], (err, results) => {
     if (err) throw err;
@@ -224,7 +225,6 @@ function createGameSession(challenge_id, io) {
         if (err) throw err;
         console.log('GameSession created for challenge ID:', challenge_id);
 
-        
         const newRunningChallenge = {
           creator_username: challenge.creator_username,
           opponent_username,
@@ -235,7 +235,7 @@ function createGameSession(challenge_id, io) {
         };
 
         if (io) {
-          io.emit('newRunningGameSesions', newRunningChallenge); // Emit event
+          io.emit('newRunningGameSessions', newRunningChallenge); // Emit event
         }
       });
     }
