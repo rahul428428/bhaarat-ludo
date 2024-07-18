@@ -100,6 +100,8 @@ const ChallengesList = () => {
     
 
     return () => {
+      socket.off('newChallenge');
+      socket.off('deleteChallenge');
       socket.disconnect();
     };
   }, []);

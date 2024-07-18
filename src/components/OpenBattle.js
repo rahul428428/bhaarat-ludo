@@ -23,7 +23,7 @@ const OpenBattle = () =>{
          <Box
           sx={{
               height: '50px',
-              width : '40px',
+              width : '60px',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

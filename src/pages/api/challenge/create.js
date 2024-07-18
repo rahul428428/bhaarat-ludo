@@ -9,12 +9,18 @@ export default authMiddleware( async function handler(req, res) {
          if (req.method === 'POST') {
              const { creator_id, creator_username, entry_fee, prize_money  } = req.body;
 
+             if (!creator_id || !creator_username || !entry_fee || !prize_money  ) {
+                return res.status(400).json({ message: 'Missing required Feilds' });
+            }
+          
+
              const connection = await connectToDatabase();
 
              const user = await getUserByUserId(creator_id);
              const user_avatar = user.avatar;
 
              const [challengeRequest] = await connection.execute(`SELECT * FROM ChallengeRequest where requesting_user_id =  ${creator_id} AND status = 'pending' `);
+             
              
              if(challengeRequest.length>0){
                 return res.status(400).json({ message: 'Please cancel your challenge request' });
@@ -57,7 +63,7 @@ export default authMiddleware( async function handler(req, res) {
                     status: 'active',
                     avatar : user_avatar
                   };
-            
+                console.log("testing emmiting in socket",res.socket.server.io);
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
 
                  // Notify clients of the updated challenges
