@@ -100,15 +100,13 @@ const avatars = [
   '/assets/avatars/avatar-siegbert-gottfried.png'
 ];
 
-
 const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
 const createIntervals = [3, 2, 4, 6, 3, 3, 8, 5, 9, 5, 4, 3];
 const deleteIntervals = [4, 8, 5, 9, 13, 14, 11, 10, 8, 4, 5, 6, 2, 32, 7, 10, 6, 30, 20, 4];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
-let createdChallenges = [];
-let currentDeleteIndex = 0;
+const createdChallengesQueue = [];
 
 let createTask;
 let deleteTask;
@@ -146,7 +144,7 @@ async function createChallenge(io) {
           connection.query(sql, [creator_id, creator_username, avatar, entry_fee, prize_money], (err, results) => {
             if (err) return reject(err);
             const challenge_id = results.insertId;
-            createdChallenges.push(challenge_id);
+            createdChallengesQueue.push(challenge_id);
             console.log('Challenge created with ID:', challenge_id);
 
             const newChallenge = {
@@ -174,8 +172,8 @@ async function createChallenge(io) {
 async function deleteChallenge(io) {
   await deleteMutex.runExclusive(() => {
     return new Promise((resolve, reject) => {
-      if (createdChallenges.length > 0) {
-        const challenge_id = createdChallenges[currentDeleteIndex];
+      if (createdChallengesQueue.length > 0) {
+        const challenge_id = createdChallengesQueue.shift();
 
         // Create a new game session for the deleted challenge
         createGameSession(challenge_id, io);
@@ -185,10 +183,8 @@ async function deleteChallenge(io) {
         connection.query(sql, [challenge_id], (err, results) => {
           if (err) return reject(err);
           console.log('Challenge deleted with ID:', challenge_id);
-          currentDeleteIndex = (currentDeleteIndex + 1) % createdChallenges.length;
-          createdChallenges.splice(currentDeleteIndex, 1);
 
-          const creator_id = creatorsID[(currentDeleteIndex - 1 + creatorsID.length) % creatorsID.length];
+          const creator_id = creatorsID[(createdChallengesQueue.length - 1 + creatorsID.length) % creatorsID.length];
           if (io) {
             console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
             io.emit('deleteChallenge', { creator_id }); // Emit delete event
