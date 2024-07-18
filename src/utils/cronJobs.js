@@ -224,6 +224,7 @@ function createGameSession(challenge_id, io) {
         if (err) throw err;
         console.log('GameSession created for challenge ID:', challenge_id);
 
+        
         const newRunningChallenge = {
           creator_username: challenge.creator_username,
           opponent_username,
