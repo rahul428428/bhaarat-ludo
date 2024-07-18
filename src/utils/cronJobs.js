@@ -235,9 +235,9 @@ function createGameSession(challenge_id, io) {
         };
 
         if (io) {
-          io.emit('newRunningGameSessions', newRunningChallenge); // Emit event
+          io.emit('newRunningGameSesions', newRunningChallenge); // Emit event
         }
-      });
+      }); 
     }
   });
 }
