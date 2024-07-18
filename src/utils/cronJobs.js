@@ -105,9 +105,13 @@ const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 100
 // const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
 // const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
-// Increase intervals to slow  down the creation and deletion process
-const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
-const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70];
+// Increase intervals to medium slow  down the creation and deletion process
+// const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
+// const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70];
+
+// Increase intervals to super slow  down the creation and deletion process
+const createIntervals = [200, 320, 180, 250, 180, 110, 120, 310, 160,120,70,500,124,120];
+const deleteIntervals = [251, 137, 180, 295, 280 ,145, 150, 260, 410,480];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
