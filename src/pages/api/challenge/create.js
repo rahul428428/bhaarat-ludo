@@ -19,13 +19,15 @@ export default authMiddleware( async function handler(req, res) {
              const user = await getUserByUserId(creator_id);
              const user_avatar = user.avatar;
 
-             const [challengeRequest] = await connection.execute(`SELECT * FROM ChallengeRequest where requesting_user_id =  ${creator_id} AND status = 'pending' `);
-             
-             
-             if(challengeRequest.length>0){
-                return res.status(400).json({ message: 'Please cancel your challenge request' });
+             const [myExistingRequest] = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${creator_id} AND status = 'pending' `);
+    
+             const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'pending' `); 
+         
+             if ( ParentChallengeofRequset[0].length > 0) {
+               return res.status(409).json({ message: 'You already sent a request for a challenge' });
              }
 
+              
              if(user.wallet_balance + user.withdrawal_balance < entry_fee){
                 return res.status(400).json({ message: 'You do not have sufficient Balance' });
              } 

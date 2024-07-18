@@ -55,8 +55,8 @@ export default authMiddleware( async function handler(req, res) {
       return res.status(404).json({ message: 'Challenge not found' });
     }
 
-    const myExistingRequest = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${userId} AND status = 'pending' `);
-   
+    const [myExistingRequest] = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${userId} AND status = 'pending' `);
+    
     const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'pending' `); 
 
     if ( ParentChallengeofRequset[0].length > 0) {
