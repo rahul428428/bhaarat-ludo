@@ -31,7 +31,7 @@ export default authMiddleware( async function handler(req, res) {
                    
                    // Emit the deleteChallenge event
                    if (res.socket.server.io) {
-                    console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
+                    console.log(`Emitting deleteChallenge event for creator_id  :  ${creator_id} and challenge id : ${existingChallenge[0].challenge_id} `);
                     res.socket.server.io.emit('deleteChallenge', { creator_id , challenge_id : existingChallenge[0].challenge_id }); // Emit delete event
                    }
 
