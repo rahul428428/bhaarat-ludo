@@ -101,9 +101,13 @@ const avatars = [
 ];
 
 const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
-// Increase intervals to slow down the creation and deletion process
-const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
-const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
+// Increase intervals to fast  down the creation and deletion process
+// const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+// const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
+
+// Increase intervals to slow  down the creation and deletion process
+const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
+const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
