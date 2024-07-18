@@ -87,11 +87,11 @@ const ChallengesList = () => {
     });
     
 
-    socket.on('deleteChallenge', ({ creator_id }) => {
-      console.log('Received deleteChallenge event for creator_id:', creator_id);
+    socket.on('deleteChallenge', ({ challenge_id  }) => {
+      console.log('Received deleteChallenge event for challengeId:', challenge_id );
       setChallenges(prevChallenges => {
         return prevChallenges.filter(challenge => {
-          return challenge.creator_id != creator_id;
+          return challenge.challenge_id  != challenge_id ;
         });
        
       });
