@@ -56,8 +56,10 @@ export default authMiddleware( async function handler(req, res) {
     }
 
     const myExistingRequest = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${userId} AND status = 'pending' `);
+   
+    const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'pending' `); 
 
-    if ( myExistingRequest[0].length > 0) {
+    if ( ParentChallengeofRequset[0].length > 0) {
       return res.status(409).json({ message: 'You already sent a request for a challenge' });
     }
 
