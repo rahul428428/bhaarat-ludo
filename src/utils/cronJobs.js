@@ -195,7 +195,7 @@ function createChallenge(io) {
       if (err) return reject(err);
       const count = results[0].count;
 
-      if (count < 7) {
+      if (count < 5) {
         const creator_id = getNextCreatorID();
         const creator_username = getRandomElement(names);
         const avatar = getRandomElement(avatars);
@@ -342,14 +342,13 @@ function deleteChallenge(io) {
 
 function startCronJobs(io) {
   if (!createTask) {
-    createTask = cron.schedule('*/5 * * * * *', () => {
-      const interval = getRandomElement(createIntervals);
-      setTimeout(async () => {
-        const n = randomInt(3, 7); // Random number between 3 and 6
-        for (let i = 0; i < n; i++) {
-          await createChallenge(io);
-        }
-      }, interval);
+    createTask = cron.schedule('*/10 * * * * *', async () => {
+      const n = randomInt(3, 7); // Random number between 3 and 6
+      for (let i = 0; i < n; i++) {
+        const interval = getRandomElement(createIntervals);
+        await new Promise(resolve => setTimeout(resolve, interval));
+        await createChallenge(io);
+      }
     }, {
       scheduled: true
     });
@@ -357,14 +356,13 @@ function startCronJobs(io) {
   }
 
   if (!deleteTask) {
-    deleteTask = cron.schedule('*/5 * * * * *', () => {
-      const interval = getRandomElement(deleteIntervals);
-      setTimeout(async () => {
-        const n = randomInt(3, 7); // Random number between 3 and 6
-        for (let i = 0; i < n; i++) {
-          await deleteChallenge(io);
-        }
-      }, interval);
+    deleteTask = cron.schedule('*/10 * * * * *', async () => {
+      const n = randomInt(3, 7); // Random number between 3 and 6
+      for (let i = 0; i < n; i++) {
+        const interval = getRandomElement(deleteIntervals);
+        await new Promise(resolve => setTimeout(resolve, interval));
+        await deleteChallenge(io);
+      }
     }, {
       scheduled: true
     });
