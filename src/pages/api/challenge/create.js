@@ -34,7 +34,7 @@ export default authMiddleware( async function handler(req, res) {
              } 
             
             // check if the creator has any running challenge
-            const [UserSessions] = await connection.execute(`SELECT running_challenge_id FROM UserSessions where user_id = ${creator_id} `);
+            const [UserSessions] = await connection.execute(`SELECT active_challenge_id FROM UserSessions where user_id = ${creator_id} `);
         
             if(UserSessions[0].running_challenge_id !== null){
                return res.status(400).json({ message: 'You have an active match'});
