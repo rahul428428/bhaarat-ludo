@@ -38,7 +38,7 @@ export default authMiddleware( async function handler(req, res) {
     
     //set is Accept false in usersessions table for creator of challenge
     const[sessionResult] = await connection.execute(
-      'UPDATE UserSessions SET is_accepted = FALSE WHERE user_id = ?',
+      'UPDATE UserSessions SET is_accepted = NULL WHERE user_id = ?',
       [creatorId]
   );
 
