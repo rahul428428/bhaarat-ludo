@@ -191,7 +191,7 @@ function getNextCreatorID() {
 
 function createChallenge(io) {
   return new Promise((resolve, reject) => {
-    connection.query('SELECT COUNT(*) AS count FROM Challenges WHERE status = "active"', (err, results) => {
+    connection.query(`SELECT COUNT(*) AS count FROM Challenges WHERE status = 'active'`, (err, results) => {
       if (err) return reject(err);
       const count = results[0].count;
 
