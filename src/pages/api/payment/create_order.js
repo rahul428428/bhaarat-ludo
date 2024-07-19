@@ -19,7 +19,7 @@ export default authMiddleware ( async function handler(req, res) {
         const customer_mobile = phone_number.toString();
         const p_info = user.role.toString();
         const customer_name = phone_number.toString() ;
-        const customer_email = user.username.toString() + "@gmail.com";
+        const customer_email = phone_number.toString() + "@gmail.com";
         const key = "0d24914b-d616-48c3-ae92-7bb8788097d8";
         const amount = Amount.toString();
         const udf1 = user_id.toString();
@@ -29,13 +29,15 @@ export default authMiddleware ( async function handler(req, res) {
         const client_txn_id =  uniqid().toString(); ;
         const redirect_url = "https://bhaaratludo.com/wallet" ;
         
+        const connection = await connectToDatabase();
+
         try {
             // Validate request body
             if (!client_txn_id || !amount || !customer_mobile || !redirect_url) {
                 return res.status(400).json({ message: 'Missing required fields' });
             }
            
-            const connection = await connectToDatabase();
+            
             const orderData = {
                 key,
                 client_txn_id,
@@ -53,7 +55,7 @@ export default authMiddleware ( async function handler(req, res) {
             
             const response = await axios.post('https://api.ekqr.in/api/create_order', orderData);
             const { data } = response;
-             
+            console.log('Response from gateway',customer_email);
             if (data.status) {
                 
                 // Insert order into the database

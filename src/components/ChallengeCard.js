@@ -215,9 +215,9 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
       })
       .then(() => {
         setActiveChallengeId(challenge.challenge_id);
-        //isAccepted = false here,
+        //isAccepted = false here i.e null,
         axios.post(`/api/session/setActiveChallengeState?userId=${storedUser.user_id}`,
-          { challengeId: challenge.challenge_id, isAccepted: false },
+          { challengeId: challenge.challenge_id, isAccepted: null },
            {
           headers: {
             'Authorization': `${storedToken}`

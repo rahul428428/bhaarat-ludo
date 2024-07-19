@@ -11,7 +11,7 @@ export default authMiddleware(async function handler(req, res) {
  
     try {
       await connection.execute(
-        `UPDATE UserSessions SET active_challenge_id = NULL, is_accepted = FALSE WHERE user_id = ?`,
+        `UPDATE UserSessions SET active_challenge_id = NULL, is_accepted = NULL WHERE user_id = ?`,
         [userId]
       );
 
