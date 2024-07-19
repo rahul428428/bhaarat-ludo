@@ -625,6 +625,12 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
   
       const handlePostResult = async () => {
 
+        if (matchStatus === '') {
+          setErrorMessage('Please update win , lose or cancel');
+          setOpenDialog(true);
+          return;
+        }
+
         if (matchStatus === 'win' && !screenshot) {
             setErrorMessage('Please upload screenshot');
             setOpenDialog(true);
