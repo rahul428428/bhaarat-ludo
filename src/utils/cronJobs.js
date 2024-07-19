@@ -155,14 +155,14 @@ const avatars = [
   '/assets/avatars/avatar-siegbert-gottfried.png'
 ];
 
-const entryFees = [500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
+const entryFees = [500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
 // Increase intervals to fast  down the creation and deletion process
-const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
-const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
+// const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+// const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
 // Increase intervals to medium slow  down the creation and deletion process
-// const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
-// const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70];
+const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
+const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70,30,40,50,44,60];
 
 // Increase intervals to super slow  down the creation and deletion process
 // const createIntervals = [200, 320, 180, 250, 180, 110, 120, 310, 160,120,70,500,124,120];
