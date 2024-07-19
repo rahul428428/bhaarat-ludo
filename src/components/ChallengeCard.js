@@ -468,7 +468,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
                alignItems: 'center',
                justifyContent: 'center',
                borderColor: 'red',
-               width: '80%',
+               width: '100%',
              }}
            >
              {!isAccepted ? (
@@ -481,7 +481,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
                   fontWeight: '800',
                   alignItems: 'start',
                 }}>
-                {isActive ? 'Requested' : 'Play'}
+                {isActive ? 'Sent' : 'Play'}
               </Typography>
             </PlayButton>
           ) : (

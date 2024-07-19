@@ -76,6 +76,7 @@ export default authMiddleware(async function handler(req, res) {
       res.socket.server.io.emit('balanceUpdate', { userId : opponent_id , totalbal : opponentUpdatedWallet + opponentWithdrawBal});
       
       const newRunningChallenge = {
+                    challenge_id,
                     creator_username,
                     opponent_username,
                     creator_avatar,

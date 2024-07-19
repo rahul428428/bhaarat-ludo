@@ -60,10 +60,19 @@ const RunningChallengesList = () => {
       console.log('Received newRunningChallenge event:', newRunningChallenge);
       
       setChallenges(prevChallenges => {
-        const updatedChallenges = [...prevChallenges, newRunningChallenge];
-        if (updatedChallenges.length > 15) {
+        // Filter out the challenge if it already exists based on challenge_id
+        const updatedChallenges = prevChallenges.filter(
+          challenge => challenge.challenge_id !== newRunningChallenge.challenge_id
+        );
+
+        // Add the new challenge
+        updatedChallenges.push(newRunningChallenge);
+
+        // Ensure the list does not exceed 15 challenges
+        if (updatedChallenges.length > 10) {
           updatedChallenges.shift(); // Remove the oldest challenge
         }
+
         return updatedChallenges;
       });
     });

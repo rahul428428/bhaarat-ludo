@@ -183,7 +183,7 @@ const RunningChallenge = ({challenge}) => {
                flexDirection: 'column',
                alignItems: 'center',
                justifyContent: 'center',
-            //    border : '1px solid green',
+              //  border : '1px solid green',
              }}
             >
          
@@ -201,11 +201,12 @@ const RunningChallenge = ({challenge}) => {
                 
                <Box
                  sx={{
-                   width: '80px',
+                   width: '100%',
                    height: '30%',
                    display: 'flex',
                    alignItems: 'center',
                    justifyContent: 'center',
+                  //  border : '1px solid  red',
                  }}
                >
                     <Typography  variant="h9" 
@@ -251,7 +252,7 @@ const RunningChallenge = ({challenge}) => {
                flexDirection: 'column',
                alignItems: 'center',
                justifyContent: 'center',
-            //    border : '1px solid green',
+              //  border : '1px solid green',
              }}
             >
          
@@ -269,11 +270,13 @@ const RunningChallenge = ({challenge}) => {
                 
                <Box
                  sx={{
-                   width: '80px',
+                   width: '100%',
                    height: '30%',
                    display: 'flex',
                    alignItems: 'center',
                    justifyContent: 'center',
+                  //  border : '1px solid green',
+
                  }}
                >
                     <Typography  variant="h9" 
