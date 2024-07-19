@@ -238,9 +238,13 @@ async function deleteChallenge(io) {
     return new Promise((resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-
+        
         // Create a new game session for the deleted challenge
-        createGameSession(challenge_id, io);
+
+        if (Math.random() > 0.5) {
+          createGameSession(challenge_id, io);
+        }
+        
 
         const sql = `DELETE FROM Challenges WHERE challenge_id = ?`;
 
@@ -325,7 +329,7 @@ function startCronJobs(io) {
       scheduleDeleteJob();
     });
   }
-  
+
 
   if (!createTask) scheduleCreateJob();
   if (!deleteTask) scheduleDeleteJob();
