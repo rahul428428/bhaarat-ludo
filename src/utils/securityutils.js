@@ -76,7 +76,7 @@ export async function getPhoneNumberByUserId(userId) {
       const [rows] = await connection.execute('SELECT phone_number FROM Users WHERE  user_id = ?', [userId]);
       return rows.length ? rows[0].phone_number : null;
   } catch (error) {
-      console.error('Error retrieving phone number by user_id  :', error);
+      console.error('Error retrieving phone number by user_id  :', userId , error);
       throw error;
   } finally {
       connection.end();

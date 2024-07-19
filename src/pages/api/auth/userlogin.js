@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   try {
     let user = await getUserByPhoneNumber(phone_number);
 
-    console.log('Im here');
+    console.log('user  trying logging in by phone numbeer',phone_number);
 
     if (!user) {
       // Generate a secret key for new user

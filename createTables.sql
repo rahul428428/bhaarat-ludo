@@ -55,7 +55,7 @@ CREATE TABLE GameSessions (
     creator_cancel_reason TEXT,
     opponent_cancel_reason TEXT,
     match_disputed BOOLEAN DEFAULT FALSE,
-    room_code INT,
+    room_code VARCHAR(100),
     winner_id INT,
     cancelled_by INT,
     fee INT, -- Representing fee as an integer
