@@ -91,25 +91,25 @@ const names = [
     'puran', 'manav', 'shambhu', 'tauseek', 'sokin', 'kunal kumar', 'ramesh lal', 'amar singh', 'puneet', 'bablu',
     'pinki', 'jai', 'avid', 'buddha', 'monu', 'vinay kumar', 'ayush', 'anil kumar', 'vijay kumar', 'monupal', 'jarnail singh',
     'harsh', 'amrjeet', 'vishal', 'joginder', 'chhotu', 'dara singh', 'आशीष', 'sandeep', 'basibul',
-    'dharmender kumar', 'rameh chand', 'ravi', 'dhulin', 'banwari lal', 'parem varma', 'narender', 'ilyas', 'rafeddin',
+    'dharmender', 'rameh chand', 'ravi', 'dhulin', 'banwari lal', 'parem varma', 'narender', 'ilyas', 'rafeddin',
     'manjeet', 'dharampal', 'narayan lal', 'shital', 'umesh', 'jafar ali', 'vikas', 'bittu', 'deni', 'gopal lal',
     'naveen lal', 'lalu', 'maan singh', 'tarun', 'shiv prasad', 'dilvar', 'abhishek', 'parkash', 'pritam', 'mukesh kumar',
-    'mannu', 'nadeem', 'said ahmed', 'jeete', 'rinku', 'mo vahid', 'ashok agrrwal', 'prinsh', 'jai kishan', 'vinod kumar',
-    'sivam', 'sh lalchand', 'suraj pal', 'rahul', 'suresh','rinku', 'kalu lal', 'bunda ram', 'shjad ali', 'kauva', 'sethi', 'manoj', 'deepak', 'sukhbir', 'prem', 'babu lal',
-    'madan', 'kamal', 'abhisek', 'rajdev', 'rohtash', 'nitin', 'malkeet', 'poma ram', 'yasin', 'suresh', 'julfikaar',
+    'mannu', 'nadeem', 'said ahmed', 'jeetu', 'rinku', 'mo. vahid', 'ashok agrrwal', 'prinsh', 'jai kishan', 'vinod kumar',
+    'sivam', 'lalchand', 'suraj pal', 'rahul', 'suresh','rinku', 'kalu lal', 'bunda ram', 'shjad ali', 'kauva', 'sethi', 'manoj', 'deepak', 'sukhbir', 'prem', 'babu lal',
+    'madan', 'kamal', 'abhisek', 'rajdev', 'rohtash', 'nitin', 'malkeet', 'poma ram', 'yasin', 'suresh', 'julfikar',
     'kundan', 'jaibir', 'tilakraj', 'rahul', 'vipin', 'vicky', 'sahnaj', 'suwa lal', 'pintu', 'shahid', 'satish', 'tarun',
     'vivek', 'prince', 'amit', 'devesh', 'manoj', 'arun','chunaram', 'arjun', 'vikrant', 'rinku', 'rohit', 'suraj', 'umar', 'suresh', 'rajiv shah', 'rahul', 'javed',
     'karishan', 'rajkumar', 'adil', 'aman', 'yadvir', 'ganga ram', 'ramniwas', 'gulshan singh', 'unknown', 'sunil',
     'nadeem', 'salman', 'tariq', 'gopal', 'banti', 'satish', 'atif', 'shivam', 'महेश', 'sauhal', 'lokesh', 'sajid',
     'arun', 'adarsh', 'sanny', 'mukesh', 'virender','ghantoli', 'nitin', 'adil', 'subhash', 'sushil', 'muzmil', 'abhinav', 'shivraj',
     'riyajul', 'anoop roy', 'chandpreet', 'ved pal', 'leelu', 'sahnabaj', 'rahul singh',
-    'nabi hussain', 'ajay', 'ram kuamr', 'nanak chand', 'santram', 'karan gulyani',
-    'vijaypal', 'titu', 'kishan singh', 'aman bhatt', 'mayank pandey', 'sachin tomar',
+    'nabi hussain', 'ajay', 'ram kuamr', 'nanak chand', 'santram', 'karan',
+    'vijaypal', 'titu', 'kishan singh', 'aman bhatt', 'mayank' ,'pandey ji', 'sachin tomar',
     'ashwani', 'dev', 'satpal kaura', 'jaspreet', 'satendra', 'pintu', 'sabir', 'rajesh',
-    'vivek', 'laxman', 'subhan', 'manoj', 'asgar kamal', 'rahul', 'rohit', 'jatin',
+    'vivek', 'laxman', 'subhan', 'manoj', 'kamal', 'rahul', 'rohit', 'jatin',
     'raju', 'monu', 'raj kumar', 'nehda ka', 'sohal pal', 'ajay sadana', 'tulcharam',
-    'jitendra kumar', 'santosh kumar', 'punkaj', 'dashrath', 'adalat', 'ranjeet', 'sumnesh',
-    'ashok kumar','ram niwas', 'sonu', 'suraj', 'raju', 'rajesh', 'sumesh', 'sajjan', 'fahim', 
+    'jitendra', 'santosh ji', 'punkaj', 'dashrath', 'adalat', 'ranjeet', 'sumnesh',
+    'ashok kumar','ram niwas', 'sonu', 'suraj', 'raju', 'rajesh', 'sumesh', 'sajan', 'fahim', 
     'danish', 'menpal', 'vikash', 'hitlar', 'kala', 'faiyaaz', 'salim kha', 
     'aaftab', 'vinayak', 'dilshad', 'mohd. kaish', 'braj mohan', 'neeraj', 
     'netram', 'akram ali', 'hansraj', 'afjal', 'amir khan', 'pankaj', 'maisan', 
@@ -157,16 +157,16 @@ const avatars = [
 
 const entryFees = [500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
 // Increase intervals to fast  down the creation and deletion process
-const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
-const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
+// const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+// const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
 // Increase intervals to medium slow  down the creation and deletion process
 // const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
 // const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70,30,40,50,44,60];
 
 // Increase intervals to super slow  down the creation and deletion process
-// const createIntervals = [200, 320, 180, 250, 180, 110, 120, 310, 160,120,70,500,124,120];
-// const deleteIntervals = [251, 137, 180, 295, 280 ,145, 150, 260, 410,480];
+const createIntervals = [100, 150, 200, 250, 30, 35, 40, 450, 500];
+const deleteIntervals = [200, 250, 300, 350, 40, 450, 50, 600, 700];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;

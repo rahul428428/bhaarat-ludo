@@ -59,7 +59,13 @@ const RunningChallengesList = () => {
     socket.on('newRunningGameSesions', (newRunningChallenge) => {
       console.log('Received newRunningChallenge event:', newRunningChallenge);
       
-      setChallenges(prevChallenges => [...prevChallenges,newRunningChallenge ]);
+      setChallenges(prevChallenges => {
+        const updatedChallenges = [...prevChallenges, newRunningChallenge];
+        if (updatedChallenges.length > 15) {
+          updatedChallenges.shift(); // Remove the oldest challenge
+        }
+        return updatedChallenges;
+      });
     });
     
 
