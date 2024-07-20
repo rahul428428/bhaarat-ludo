@@ -243,13 +243,15 @@ async function createChallenge(io) {
 
 async function deleteChallenge(io) {
 
-  await delay(700);
+  
 
   await deleteMutex.runExclusive(() => {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
         
+        await delay(1200);
+
         // Create a new game session for the deleted challenge
 
         if (Math.random() > 0.5) {
