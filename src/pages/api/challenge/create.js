@@ -19,7 +19,7 @@ export default authMiddleware( async function handler(req, res) {
              const user = await getUserByUserId(creator_id);
              const user_avatar = user.avatar;
 
-             const [myExistingRequest] = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${creator_id} AND status = 'pending' `);
+             const [myExistingRequest] = await connection.execute(`SELECT *  FROM ChallengeRequest  WHERE requesting_user_id = ${creator_id} AND status = 'pending'  ORDER BY created_at DESC  LIMIT 1; `);
              
              if (myExistingRequest.length > 0) {
              const [GameSessionChallengeofRequset] = await connection.execute(`SELECT * FROM GameSessions WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND session_status = 'pending' `);
