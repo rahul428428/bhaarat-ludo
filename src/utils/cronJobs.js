@@ -340,7 +340,8 @@ function startCronJobs(io) {
   console.log('Cron Job Started Successfully' );
 
   function scheduleCreateJob() {
-    const interval = getRandomElement(createIntervals);
+    // const interval = getRandomElement(createIntervals);
+    const interval = 2500;
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
@@ -350,7 +351,8 @@ function startCronJobs(io) {
   }
 
   function scheduleDeleteJob() {
-    const interval = getRandomElement(deleteIntervals);
+    // const interval = getRandomElement(deleteIntervals);
+    const interval = 1500;
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
