@@ -66,7 +66,7 @@ export default authMiddleware( async function handler(req, res) {
                     status: 'active',
                     avatar : user_avatar
                   };
-                console.log("testing emmiting in socket",res.socket.server.io);
+                
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
 
                  // Notify clients of the updated challenges
