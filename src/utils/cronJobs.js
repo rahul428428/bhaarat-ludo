@@ -225,6 +225,7 @@ async function createChallenge(io) {
           avatar,
         };
 
+
         if (io) {
           io.emit('newChallenge', newChallenge); // Emit event
         }
@@ -345,8 +346,8 @@ function startCronJobs(io) {
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
-      createTask.stop();
-      scheduleCreateJob();
+      // createTask.stop();
+      // scheduleCreateJob();
     });
   }
 
@@ -355,8 +356,8 @@ function startCronJobs(io) {
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
-      deleteTask.stop();
-      scheduleDeleteJob();
+      // deleteTask.stop();
+      // scheduleDeleteJob();
     });
   }
 
