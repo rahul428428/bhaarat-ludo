@@ -22,6 +22,14 @@ export default authMiddleware( async function handler(req, res) {
              const [myExistingRequest] = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${creator_id} AND status = 'pending' `);
              
              if (myExistingRequest.length > 0) {
+             const [GameSessionChallengeofRequset] = await connection.execute(`SELECT * FROM GameSessions WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND session_status = 'pending' `);
+             console.log(" debugging in req challenge",GameSessionChallengeofRequset);
+             
+             if ( GameSessionChallengeofRequset.length === 0) {
+              //clear active_challenge_id
+               await connection.execute(`UPDATE UserSessions SET active_challenge_id = NULL WHERE user_id = ${creator_id}`);
+            }
+
              const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'active' `); 
          
                if ( ParentChallengeofRequset[0].length > 0) {
