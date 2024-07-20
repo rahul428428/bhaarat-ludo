@@ -116,8 +116,8 @@ DELIMITER ;
 CREATE TABLE UserSessions (
     user_id INT PRIMARY KEY NOT NULL,
     active_challenge_id INT,
-    is_accepted BOOLEAN DEFAULT FALSE,
-    running_challenge_id INT,
+    is_accepted BOOLEAN DEFAULT NULL,
+    is_running BOOLEAN DEFAULT NULL,
     is_running BOOLEAN DEFAULT FALSE,
     mychallenge JSON DEFAULT NULL ,
     myopponent JSON DEFAULT NULL,

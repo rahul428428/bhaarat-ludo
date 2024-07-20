@@ -18,6 +18,8 @@ const connection = mysql.createConnection({
    }
 });
 
+
+
 const names = [
   'barjraj', 'amit', 'kushal', 'kasid', 'sanjay', 'abhi', 'chanderpal', 
   'aman', 'khursid', 'rajeev', 'durgesh', 'nahar singh', 'ram kumar', 
@@ -83,7 +85,7 @@ const names = [
     'छोटू शाह', 'निर्मल', 'निरंजन', 'मंटू कुमार', 'फिराकत अली', 'आकाश', 
     'अंधव', 'अखिल कुमार', 'रणबीर', 'सिकंदर', 'अर्जुन सिंह', 'दलीप शाह', 
     'सतनोष', 'सोहन लाल', 'विनोद कुमार', 'लक्ष्मण', 'मिलन', 'श्री कांत', 
-    'मोहित', 'समीर', 'समाध', 'उमा शंकर', 'टिक्कू', 
+    'मोहित', 'समीर', 'समाध', 'उमा शंकर', 'टिक्कू', 'जाट साहब 💪', 'Ms Dhoni👊',
     'जनेश', 'अनूप सिंह','shazad', 'sanju', 'ram niwas', 'pappu', 'nand kishor', 'deepak', 'nandi', 'aryan', 'jasvir', 'vikarm singh',
     'sudhir singh', 'ram chander', 'abhishek', 'sahil', 'jagmohan', 'bharat', 'sachin', 'raeeyan', 'bijender', 'vinod',
     'rajesh', 'umesh', 'pintu', 'rahul', 'piyus', 'anshum', 'nadeem', 'aslam', 'aman', 'rohit', 'hemant', 'shivam',
@@ -176,6 +178,8 @@ const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
 const createdChallengesQueue = [];
 
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
 let createTask;
 let deleteTask;
 
@@ -238,6 +242,9 @@ async function createChallenge(io) {
 }
 
 async function deleteChallenge(io) {
+
+  await delay(700);
+
   await deleteMutex.runExclusive(() => {
     return new Promise((resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
@@ -248,6 +255,8 @@ async function deleteChallenge(io) {
         if (Math.random() > 0.5) {
           createGameSession(challenge_id, io);
         }
+
+        
         
 
         const sql = `DELETE FROM Challenges WHERE challenge_id = ?`;
