@@ -58,6 +58,7 @@ export default authMiddleware( async function handler(req, res) {
     const [myExistingRequest] = await connection.execute(`SELECT * FROM ChallengeRequest WHERE requesting_user_id = ${userId} AND status = 'pending' `);
     
     if (myExistingRequest.length > 0) {
+      console.log("debugging in challenge request",myExistingRequest[0].challenge_id);
       const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'pending' `); 
   
         if ( ParentChallengeofRequset[0].length > 0) {

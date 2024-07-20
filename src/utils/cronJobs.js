@@ -123,7 +123,7 @@ const names = [
     'हरदेव', 'विरेंद्र', 'रामनाथ', 'अनिल' , 'राकेश', 'सचिन', 'आदिल', 'शाहबाज', 'राहुल', 'उपेंद्र', 'बाबर', 
     'रवि', 'ओमकार', 'विकास', 'लतेश', 'आशीष', 'कृष्ण', 'राजू', 
     'सोनू', 'हंसराज', 'नासिर', 'कपिल', 'आदित्य',, 'परवीन', 
-    'राजू', 'पंकज', 'दीपक', 'उर्मिला', 'पंकज','दीपक ताक', 'जिशांत', 'रीहान', 'दलपत', 'दीपा राम', 'दीराज', 'बुधू', 
+    'राजू', 'पंकज', 'दीपक', 'पंकज','दीपक ताक', 'जिशांत', 'रीहान', 'दलपत', 'दीपा राम', 'दीराज', 'बुधू', 
     'मौशीद', 'नंद लाल', 'लव', 'दीपक', 'अनिल', 'विशाल', 'विनय', 
     'आशू', 'आसिफ', 'अंसार', 'जुबेर', 'दीपक', 'विष्णु', 'बीराम', 'कपिल', 
     'बीर सिंह', 'मीरा देवी', 'मोहित', 'विनोद', 'दाना राम', 'आहिम', 'इमरान', 
@@ -164,9 +164,13 @@ const entryFees = [500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 10
 // const createIntervals = [51, 137, 80, 95, 80, 110, 120, 30, 60,80,70,5,4,10];
 // const deleteIntervals = [51, 137, 80, 95, 80 ,45, 50, 60, 70,30,40,50,44,60];
 
-// Increase intervals to super slow  down the creation and deletion process
-const createIntervals = [100, 150, 200, 250, 30, 35, 40, 450, 500];
-const deleteIntervals = [200, 250, 300, 350, 40, 450, 50, 600, 700];
+// perfect intervals
+// const createIntervals = [100, 150, 200, 250, 30, 35, 40, 450, 500];
+// const deleteIntervals = [200, 250, 300, 350, 40, 450, 50, 600, 700];
+
+//  intervals in seconds
+const createIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+const deleteIntervals = [2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000];
 
 const creatorsID = [19, 20, 21, 22, 24, 25, 28];
 let currentCreatorIndex = 0;
@@ -312,6 +316,9 @@ function createGameSession(challenge_id, io) {
 }
 
 function startCronJobs(io) {
+
+  console.log('Cron Job Started Successfully' );
+
   function scheduleCreateJob() {
     const interval = getRandomElement(createIntervals);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
@@ -336,6 +343,9 @@ function startCronJobs(io) {
 }
 
 function stopCronJobs() {
+
+  console.log('Cron Job Stopped Successfully' );
+
   if (createTask) {
     createTask.stop();
     createTask = null;
