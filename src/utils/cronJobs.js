@@ -164,7 +164,7 @@ const entryFees = [500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 10
 const createIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
 const deleteIntervals = [2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000];
 
-const creatorsID = [19, 20, 21, 22, 24, 19, 20, 21, 22,19, 20, 21, 22, 24, 25, 28, 24, 25, 28,25, 28,19,19, 20, 21, 22, 24, 25, 28, 20, 21, 22,19, 20, 21, 22, 24, 25, 28, 24, 25, 28,19, 19, 20, 21, 22, 24, 25, 28 ,20, 21, 22, 24, 25, 28,];
+const creatorsID = [19, 20, 21, 22,23, 24, 25,26, 27, 28, 29];
 let currentCreatorIndex = 0;
 const createdChallengesQueue = [];
 
@@ -225,7 +225,7 @@ async function createChallenge(io) {
           avatar,
         };
 
-
+        
         if (io) {
           io.emit('newChallenge', newChallenge); // Emit event
         }
@@ -346,8 +346,8 @@ function startCronJobs(io) {
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
-      // createTask.stop();
-      // scheduleCreateJob();
+      createTask.stop();
+      scheduleCreateJob();
     });
   }
 
@@ -356,8 +356,8 @@ function startCronJobs(io) {
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
-      // deleteTask.stop();
-      // scheduleDeleteJob();
+      deleteTask.stop();
+      scheduleDeleteJob();
     });
   }
 
