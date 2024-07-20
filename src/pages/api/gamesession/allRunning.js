@@ -9,7 +9,7 @@ export default async function handler(req, res) {
 
         try {
             const [GameSessions] = await connection.execute(
-                `SELECT * FROM GameSessions WHERE created_at >= NOW() - INTERVAL 3 MINUTE`
+                `SELECT * FROM GameSessions WHERE created_at >= NOW() - INTERVAL 8 MINUTE`
             );
 
             res.status(200).json(GameSessions);
