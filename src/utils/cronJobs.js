@@ -200,7 +200,7 @@ async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
       
-      const randomDelay = randomInt(2000, 5000);
+      const randomDelay = randomInt(1000, 1500);
       await delay(randomDelay);
 
       connection.query(`SELECT COUNT(*) AS count FROM Challenges WHERE status = 'active'`, (err, results) => {
@@ -265,9 +265,6 @@ async function deleteChallenge(io) {
         if (Math.random() > 0.5) {
           createGameSession(challenge_id, io);
         }
-
-        
-        
 
         const sql = `DELETE FROM Challenges WHERE challenge_id = ?`;
 
