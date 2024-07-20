@@ -199,7 +199,7 @@ async function createChallenge(io) {
         if (err) return reject(err);
         const count = results[0].count;
 
-        if (count < 10) {
+        if (count < 5) {
           const creator_id = getNextCreatorID();
           const creator_username = getRandomElement(names);
           const avatar = getRandomElement(avatars);
