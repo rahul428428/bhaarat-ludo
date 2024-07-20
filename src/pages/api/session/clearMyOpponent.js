@@ -1,4 +1,4 @@
-// pages/api/session/clearMyChallenge.js
+// pages/api/session/clearMyOpponent.js
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";

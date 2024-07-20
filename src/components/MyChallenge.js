@@ -162,20 +162,20 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
         const newOpponent = { userId, username: requesting_username , user_avatar };
         setOpponent(newOpponent);
 
-        // setting myopponent state to userssion 
-        axios.post(`/api/session/setMyOpponent?userId=${storedUser.user_id}`,{
-          opponent : newOpponent
-        }, {
-          headers: {
-            'Authorization': `${storedToken}`
-          }
-        })
-        .then((response) => {
-          console.log(response.data);
-        })
-        .catch(error => {
-          console.error('Error setting  myopponent state:', error);
-        });
+        // setting myopponent state to userssion  did this on server side , no need here
+        // axios.post(`/api/session/setMyOpponent?userId=${storedUser.user_id}`,{
+        //   opponent : newOpponent
+        // }, {
+        //   headers: {
+        //     'Authorization': `${storedToken}`
+        //   }
+        // })
+        // .then((response) => {
+        //   console.log(response.data);
+        // })
+        // .catch(error => {
+        //   console.error('Error setting  myopponent state:', error);
+        // });
 
       }
     });

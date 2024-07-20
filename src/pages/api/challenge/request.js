@@ -75,11 +75,23 @@ export default authMiddleware( async function handler(req, res) {
 
     // Insert the new challenge request into the database
     const result = await connection.execute('INSERT INTO ChallengeRequest (challenge_id, requesting_user_id) VALUES (?, ?)', [challengeId, userId]);
+    const [Challenges] = await connection.execute('SELECT * FROM Challenges WHERE challenge_id = ?', [challengeId]);
+ 
+
+    const creator_id = Challenges[0].creator_id;
 
     if (result.affectedRows === 0) {
       return res.status(500).json({ message: 'Failed to create challenge request' });
     }
+
+    const opponent = { challengeId, userId, requesting_username, user_avatar };
     
+    //Stringify the Json and save myOpponent for Cretor in UserSessions
+    await connection.execute(
+      `UPDATE UserSessions SET myopponent = ? WHERE user_id = ?`,
+      [JSON.stringify(opponent), creator_id]
+    );
+
     if (res.socket.server.io) {
       console.log(`Emitting Challenge Request event for challengeId: ${challengeId}`);
       res.socket.server.io.emit('challengeRequestCreated', { challengeId, userId, requesting_username , user_avatar });

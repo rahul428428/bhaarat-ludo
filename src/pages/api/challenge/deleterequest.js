@@ -2,7 +2,7 @@
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";
-import { getUsernameByPhoneNumber } from "src/utils/securityutils";
+import { getUserByPhoneNumber, getUsernameByPhoneNumber } from "src/utils/securityutils";
 import { getCreatorIdByChallengeId } from "src/utils/securityutils";
 
 export default authMiddleware( async function handler(req, res) {
@@ -14,6 +14,9 @@ export default authMiddleware( async function handler(req, res) {
 
   const { challengeId, userId , phone_number } = req.body;
   const requesting_username = await getUsernameByPhoneNumber(phone_number);
+  const requesting_user = await getUserByPhoneNumber(phone_number);
+  console.log('Opponent is',requesting_user.user_id );
+  const requesting_userId  = requesting_user.user_id;
  
   if (!challengeId || !userId) {
     return res.status(400).json({ message: 'Missing challengeId or userId in request body' });
@@ -55,6 +58,10 @@ export default authMiddleware( async function handler(req, res) {
       console.log(`Emitting delete Challenge Request event for challengeId: ${challengeId}`);
       res.socket.server.io.emit('challengeRequestDeleted', { challengeId, userId, requesting_username });
     }
+    
+    // Clear State in UserSessions table for Creator
+    await connection.execute(
+      `UPDATE UserSessions SET active_challenge_id = NULL WHERE user_id = ${userId}` );
 
    // Commit the transaction
         await connection.commit();

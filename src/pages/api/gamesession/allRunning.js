@@ -8,9 +8,14 @@ export default async function handler(req, res) {
         const connection = await connectToDatabase();
 
         try {
-            const [GameSessions] = await connection.execute(
-                `SELECT * FROM GameSessions WHERE created_at >= NOW() - INTERVAL 8 MINUTE`
-            );
+            const [GameSessions] = await connection.execute
+               (`SELECT * 
+                  FROM GameSessions
+                    WHERE 
+                  (session_status = 'pending' AND creator_id IS NOT NULL AND opponent_id IS NOT NULL)
+                    OR 
+                  (created_at >= NOW() - INTERVAL 60 MINUTE AND creator_id IS NULL AND opponent_id IS NULL);
+                `);
 
             res.status(200).json(GameSessions);
         } catch (error) {
