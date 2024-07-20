@@ -198,10 +198,15 @@ function getNextCreatorID() {
 
 async function createChallenge(io) {
   await createMutex.runExclusive(() => {
-    return new Promise((resolve, reject) => {
+    return new Promise(async (resolve, reject) => {
+      
+      const randomDelay = randomInt(2000, 5000);
+      await delay(randomDelay);
+
       connection.query(`SELECT COUNT(*) AS count FROM Challenges WHERE status = 'active'`, (err, results) => {
         if (err) return reject(err);
         const count = results[0].count;
+        
 
         if (count < 5) {
           const creator_id = getNextCreatorID();
@@ -209,6 +214,9 @@ async function createChallenge(io) {
           const avatar = getRandomElement(avatars);
           const entry_fee = getRandomElement(entryFees);
           const prize_money = 2 * 0.95 * entry_fee;
+          
+          
+          
 
           const sql = `INSERT INTO Challenges (creator_id, creator_username, avatar, entry_fee, prize_money)
                        VALUES (?, ?, ?, ?, ?)`;
