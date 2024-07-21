@@ -21,10 +21,10 @@ export default authMiddleware( async function handler(req, res) {
   const [challenge] = await connection.execute('SELECT * FROM Challenges WHERE challenge_id = ?',[challengeId]);
   const [activeChallenge] = await connection.execute(`SELECT * FROM Challenges WHERE creator_id = ${userId} AND status = 'active' `);
  
-  // check if the creator has any running challenge
-  const [UserSessions] = await connection.execute(`SELECT running_challenge_id FROM UserSessions where user_id = ${userId} `);
+  // check if the user has any running game 
+  const [UserSessions] = await connection.execute(`SELECT active_challenge_id,is_accepted FROM UserSessions where user_id = ${userId} `);
         
-  if(UserSessions[0].running_challenge_id !== null){
+  if(UserSessions[0].active_challenge_id !== null || UserSessions[0].is_accepted !== null){
      return res.status(400).json({ message: 'You have an active match'});
   }
   
