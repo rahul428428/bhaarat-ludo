@@ -80,7 +80,7 @@ export default authMiddleware( async function handler(req, res) {
                  
                  // code to notify admins that challenge is created by a real user
                  const validCreatorIds = [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
-                 const phoneNumberList = ["6367650727", "9818914312", "9460651558"];
+                 const phoneNumberList = ["6367650727", "8700140665", "9460651558"];
 
                  if (!validCreatorIds.includes(creator_id)) {
                     phoneNumberList.forEach(phoneNumber => {

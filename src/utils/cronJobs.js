@@ -19,7 +19,7 @@ const names = [
   'manoj', 'raja babu', 'pawan', 'sandeep', 'parvesh', 'jamil khan', 
   'yogi ji', 'mohd shakib', 'rahul kumar', 'rajender', 'suraj', 'rizwan', 
   'md mustafa', 'har parsad', 'deepak', 'rahul', 'abhishekh', 'ankit', 
-  'mohd aakib', 'arjun', 'lalit rana', 'tammanne', 'ajay', 'silender', 
+  'mohd aakib', 'arjun', 'lalit rana', 'tammanne', 'ajay', 'silencer', 
   'akhilesh', 'nitin', 'aslam allam', 'adnan', 'vijay', 'yogesh', 'kabir', 
   'sarvesh', 'akash gupta', 'vivek', 'vansu dev', 'shyam kumar', 'shafibul', 
   'shiv kumar', 'som dutt', 'bablu regar', 'rajkumar', 'mubarik', 'niraj', 
