@@ -78,15 +78,19 @@ export default authMiddleware( async function handler(req, res) {
                 
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
                  
-                 // code to notify admins that challenge is created by a real user
-                 const validCreatorIds = [5,6,7,8,9,11,18,30,19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
-                 const phoneNumberList = ["6367650727", "8700140665", "9460651558"];
+                  // Code to notify admins that a challenge is created by a real user
+                 const validCreatorIds = new Set([5, 6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43]);
+                 const phoneNumberList = ["6367650727", "8700140665","9460651558",""];
 
-                 if (!validCreatorIds.includes(creator_id)) {
-                    phoneNumberList.forEach(phoneNumber => {
-                        sendTextSMS(phoneNumber);
-                    });
-                }
+                 // Convert creator_id to a number if it's not already
+                  const creatorId = Number(creator_id);
+                 
+                 // Check if the creator_id is not in the validCreatorIds set
+                 if (!validCreatorIds.has(creatorId)) {
+                     phoneNumberList.forEach(phoneNumber => {
+                         sendTextSMS(phoneNumber);
+                     });
+                 }
 
                  // Notify clients of the updated challenges
                  if (res.socket.server.notifyChallengeUpdate) {

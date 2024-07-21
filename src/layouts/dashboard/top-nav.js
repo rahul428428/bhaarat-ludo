@@ -46,7 +46,20 @@ export const TopNav = (props) => {
             'Authorization': `${storedToken}`
           }
         });
-        setCash(response.data.totalbal);
+
+        console.log("here in startchallenge",response.data.totalbal);
+
+        if (response.data.totalbal < 0) {
+          const respns = await axios.get(`/api/user/withdrawal?userId=${storedUser.user_id}`, {
+            headers: {
+              'Authorization': `${storedToken}`
+            }
+          });
+          setCash(respns.data.withdrawal);
+        } else {
+          setCash(response.data.totalbal)
+        }   
+        
       } catch (error) {
         console.error('Error fetching balance:', error);
       }
@@ -66,7 +79,7 @@ export const TopNav = (props) => {
     return () => {
       socket.disconnect();
     };
-  }, []);
+  }, [cash]);
 
 
    const handleCash =()=>{

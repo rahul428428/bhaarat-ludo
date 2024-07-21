@@ -159,7 +159,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
  
     newSocket.on('challengeRequestCreated', ({ challengeId, userId, requesting_username , user_avatar }) => {
       if (challengeId == challenge_id) {
-        const newOpponent = { userId, username: requesting_username , user_avatar };
+        const newOpponent = { userId, requesting_username: requesting_username , user_avatar };
         setOpponent(newOpponent);
 
         // setting myopponent state to userssion  did this on server side , no need here
@@ -224,13 +224,15 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
     
     await delay(200); // Pause for 1 seconds (if opponent delete request and creator tries to start then to handle that case need to give some delay )
     
+    console.log("opponent is", opponent);
+
     axios.post('/api/gamesession/create', {
       phone_number: storedUser.phone_number, // Replace with actual phone number if needed
       challenge_id: challenge_id,
       creator_id : creator_id,
       opponent_id : opponent.userId,
       creator_username : creator_username,
-      opponent_username : opponent.username,
+      opponent_username : opponent.requesting_username,
       fee : entry_fee,
       prize : prize_money
     }, {
@@ -589,7 +591,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
                     sx={{ fontFamily: 'Metropolis, sens-serif', fontSize: '0.8rem', fontWeight: '600', marginTop: '5px', overflow: 'hidden',
                         textOverflow: 'ellipsis',
                         whiteSpace: 'nowrap',}}>
-                    {opponent.username}
+                    {opponent.requesting_username}
                   </Typography>
                 </Box>
               </Box>
