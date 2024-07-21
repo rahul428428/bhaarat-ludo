@@ -21,8 +21,7 @@ export default authMiddleware( async function handler(req, res) {
   if (!challengeId || !userId) {
     return res.status(400).json({ message: 'Missing challengeId or userId in request body' });
   }
-  // Start a transaction
-  await connection.beginTransaction();
+   
 
   try {
     // check if the creator already created the match then dont allow to delete request
@@ -35,6 +34,9 @@ export default authMiddleware( async function handler(req, res) {
     // Check if the challenge request exists
     const existingRequest = await connection.execute('SELECT * FROM ChallengeRequest WHERE challenge_id = ? AND requesting_user_id = ?', [challengeId, userId]);
     if (existingRequest[0].length === 0) {
+
+     const result = await connection.execute(`UPDATE UserSessions SET myopponent = NULL WHERE user_id = ${requesting_userId}`);
+      
       return res.status(404).json({ message: 'Challenge request not found' });
     }
     const creatorId = await getCreatorIdByChallengeId(challengeId);
@@ -58,16 +60,18 @@ export default authMiddleware( async function handler(req, res) {
       console.log(`Emitting delete Challenge Request event for challengeId: ${challengeId}`);
       res.socket.server.io.emit('challengeRequestDeleted', { challengeId, userId, requesting_username });
     }
+
+    
     
     // Clear State in UserSessions table for Creator
     await connection.execute(
-      `UPDATE UserSessions SET active_challenge_id = NULL WHERE user_id = ${userId}` );
+      `UPDATE UserSessions SET active_challenge_id = NULL , myopponent = NULL WHERE user_id = ${userId}` );
 
-   // Commit the transaction
-        await connection.commit();
+    
     // Respond with success message
     return res.status(200).json({challengeId,userId,requesting_username});
   } catch (error) {
+    
     console.error('Error deleting challenge request:', error);
     return res.status(500).json({ message: 'Internal server error' });
   }    

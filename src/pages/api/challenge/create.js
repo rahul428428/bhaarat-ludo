@@ -3,6 +3,7 @@
 import { connectToDatabase } from "src/database/db";  
 import authMiddleware from "src/utils/authMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
+import { sendTextSMS } from "src/utils/otp";
 
 
 export default authMiddleware( async function handler(req, res) {
@@ -76,6 +77,16 @@ export default authMiddleware( async function handler(req, res) {
                   };
                 
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
+                 
+                 // code to notify admins that challenge is created by a real user
+                 const validCreatorIds = [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
+                 const phoneNumberList = ["6367650727", "9818914312", "9460651558"];
+
+                 if (!validCreatorIds.includes(creator_id)) {
+                    phoneNumberList.forEach(phoneNumber => {
+                        sendTextSMS(phoneNumber);
+                    });
+                }
 
                  // Notify clients of the updated challenges
                  if (res.socket.server.notifyChallengeUpdate) {

@@ -276,8 +276,14 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
         'Authorization': `${storedToken}`
       }
     })
-    .then(() => {
+    .then((response) => {
       setOpponent(null);
+
+      // if (response.status === 400)(
+
+      // )
+      
+
       // clearing myopponent state to userssion 
       axios.post(`/api/session/clearMyOpponent?userId=${storedUser.user_id}`,{},{
         headers: {
@@ -285,14 +291,17 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
         }
       })
       .then((response) => {
+        
         console.log(response.data);
       })
       .catch(error => {
+        window.location.reload();
         console.error('Error clearing  myopponent state:', error);
       });
       
     })
     .catch(error => {
+      window.location.reload();
       console.error('Error rejecting challenge request:', error.response.data.message);
     });
   };
