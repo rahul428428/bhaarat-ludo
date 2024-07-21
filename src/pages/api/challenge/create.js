@@ -79,7 +79,7 @@ export default authMiddleware( async function handler(req, res) {
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
                  
                  // code to notify admins that challenge is created by a real user
-                 const validCreatorIds = [19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
+                 const validCreatorIds = [5,6,7,8,9,11,18,30,19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29];
                  const phoneNumberList = ["6367650727", "8700140665", "9460651558"];
 
                  if (!validCreatorIds.includes(creator_id)) {
