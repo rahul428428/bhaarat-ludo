@@ -10,6 +10,8 @@ import SupportIcon from '@heroicons/react/24/solid/QuestionMarkCircleIcon';
 import DisputeIcon from '@heroicons/react/24/solid/PuzzlePieceIcon';
 import RupeeIcon from '@heroicons/react/24/solid/CurrencyRupeeIcon';
 import DocIcon from '@heroicons/react/24/solid/DocumentCheckIcon'
+import PlayIcn from '@heroicons/react/24/solid/PlayIcon'
+
 import { SvgIcon } from '@mui/material';
 import Cookies from 'js-cookie';
  
@@ -68,6 +70,15 @@ let  items = [
     icon: (
       <SvgIcon fontSize="small">
         <RupeeIcon />
+      </SvgIcon>
+    )
+  },
+  {
+    title: 'How to Play',
+    path: '/playInstructions',
+    icon: (
+      <SvgIcon fontSize="small">
+        <PlayIcn />
       </SvgIcon>
     )
   },

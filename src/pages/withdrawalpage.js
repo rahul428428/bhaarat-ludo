@@ -117,6 +117,11 @@ const Page = () => {
     
     try {
       // Call API to update UPI ID
+
+      if (amount<200) {
+        setSnackbarMessage("Minimum Withdrawal amount is 200");
+        setOpenSnackbar(true);
+      }
       
      const response =  await axios.post(`/api/payment/create-withdrawal?userId=${storedUser.user_id}`, 
         { upi_id: storedUser.upi_id,
