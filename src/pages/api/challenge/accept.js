@@ -46,7 +46,7 @@ export default authMiddleware(async function handler(req, res) {
             
 
             // Emit event to notify the user
-            res.socket.server.io.emit('challengeAccepted', { challengeId });
+            res.socket.server.io.emit('challengeAccepted', { challengeId , opponentId });
 
             res.status(200).json(acceptedChallenge);
         } catch (error) {
