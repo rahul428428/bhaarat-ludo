@@ -55,32 +55,26 @@ const RunningChallengesList = () => {
     fetchRunningGameSessions();
 
     const socket = io(); // Ensure you are connecting correctly
-    
-    // bug in this code dont do no use this commented code
-    // socket.on('newRunningGameSesions', (newRunningChallenge) => {
-    //   console.log('Received newRunningChallenge event:', newRunningChallenge);
-      
-    //   setChallenges(prevChallenges => {
-    //     // Filter out the challenge if it already exists based on challenge_id
-    //     const updatedChallenges = prevChallenges.filter(
-    //       challenge => challenge.challenge_id !== newRunningChallenge.challenge_id
-    //     );
 
-    //     // Add the new challenge
-    //     updatedChallenges.push(newRunningChallenge);
-
-    //     // Ensure the list does not exceed 15 challenges
-    //     if (updatedChallenges.length > 10) {
-    //       updatedChallenges.shift(); // Remove the oldest challenge
-    //     }
-
-    //     return updatedChallenges;
-    //   });
-    // });
     socket.on('newRunningGameSesions', (newRunningChallenge) => {
       console.log('Received newRunningChallenge event:', newRunningChallenge);
       
-      setChallenges(prevChallenges => [...prevChallenges,newRunningChallenge ]);
+      setChallenges(prevChallenges => {
+        // Filter out the challenge if it already exists based on challenge_id
+        const updatedChallenges = prevChallenges.filter(
+          challenge => challenge.challenge_id !== newRunningChallenge.challenge_id
+        );
+
+        // Add the new challenge
+        updatedChallenges.push(newRunningChallenge);
+
+        // Ensure the list does not exceed 15 challenges
+        if (updatedChallenges.length > 10) {
+          updatedChallenges.shift(); // Remove the oldest challenge
+        }
+
+        return updatedChallenges;
+      });
     });
     
 
