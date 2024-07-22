@@ -23,19 +23,18 @@ export default authMiddleware( async function handler(req, res) {
              const [myExistingRequest] = await connection.execute(`SELECT *  FROM ChallengeRequest  WHERE requesting_user_id = ${creator_id} AND status = 'pending'  ORDER BY created_at DESC  LIMIT 1; `);
              
              if (myExistingRequest.length > 0) {
-             const [GameSessionChallengeofRequset] = await connection.execute(`SELECT * FROM GameSessions WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND session_status = 'pending' `);
-             console.log(" debugging in req challenge",GameSessionChallengeofRequset);
-             
-             if ( GameSessionChallengeofRequset.length === 0) {
-              //clear active_challenge_id
-               await connection.execute(`UPDATE UserSessions SET active_challenge_id = NULL WHERE user_id = ${creator_id}`);
-            }
+               const [GameSessionChallengeofRequset] = await connection.execute(`SELECT * FROM GameSessions WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND session_status = 'pending' `);
+              
+               const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'active' `); 
+          
+                if ( ParentChallengeofRequset[0].length > 0) {
+                  return res.status(409).json({ message: 'You already sent a request for a challenge' });
+                }
 
-             const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'active' `); 
-         
-               if ( ParentChallengeofRequset[0].length > 0) {
-                 return res.status(409).json({ message: 'You already sent a request for a challenge' });
-               }
+                if ( GameSessionChallengeofRequset.length === 0) {
+                 //clear active_challenge_id
+                  await connection.execute(`UPDATE UserSessions SET active_challenge_id = NULL WHERE user_id = ${creator_id}`);
+                }
              }
               
              if(user.wallet_balance + user.withdrawal_balance < entry_fee){
