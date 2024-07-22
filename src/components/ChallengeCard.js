@@ -149,7 +149,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
     socket.on('challengeAccepted', (data) => {
       console.log('Challenge accepted: dfggdfgdf', data);
       if (data.challengeId === challenge.challenge_id) {
-        console.log('accepted challenge now inside',data);
+        console.log('accepted challenge now inside',data , challenge);
         setIsAccepted(true);
         //Wrote this logic on server side now not required here
         // axios.post(`/api/session/setActiveChallengeState?userId=${storedUser.user_id}`,
