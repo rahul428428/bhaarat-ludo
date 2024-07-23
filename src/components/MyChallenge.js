@@ -183,19 +183,23 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
     newSocket.on('challengeRequestDeleted', ({ challengeId }) => {
       if (challengeId == challenge_id) {
         setOpponent(null);
+
+
+         // wrote this on backend server
         // clearing myopponent state to userssion 
-        axios.post(`/api/session/clearMyOpponent?userId=${storedUser.user_id}`,{},{
-          headers: {
-            'Authorization': `${storedToken}`
-          }
-        })
-        .then((response) => {
-          console.log(response.data);
-        })
-        .catch(error => {
-          console.error('Error clearing  myopponent state:', error);
-        });
+        // axios.post(`/api/session/clearMyOpponent?userId=${storedUser.user_id}`,{},{
+        //   headers: {
+        //     'Authorization': `${storedToken}`
+        //   }
+        // })
+        // .then((response) => {
+        //   console.log(response.data);
+        // })
+        // .catch(error => {
+        //   console.error('Error clearing  myopponent state:', error);
+        // });
     
+
       }
     });
 
@@ -241,24 +245,27 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
       }
     })
     .then(response => {
+
       console.log('Game Session Created:', response.data);
+      router.push(`/startchallenge/${challenge_id}`);
          
+      // wrote this on backend server
          // accept the request and set isAccept = True in Usersessions table
-         axios.post('/api/challenge/accept', {
-           phone_number: storedUser.phone_number, // Replace with actual phone number if needed
-           challengeId: challenge_id
-         }, {
-           headers: {
-             'Authorization': `${storedToken}`
-           }
-         })
-         .then(response => {
-           console.log('Challenge accepted:', response.data);
-           router.push(`/startchallenge/${challenge_id}`);
-         })
-         .catch(error => {
-           console.error('Error creating challenge:', error.response.data.message);
-         });
+        //  axios.post('/api/challenge/accept', {
+        //    phone_number: storedUser.phone_number, // Replace with actual phone number if needed
+        //    challengeId: challenge_id
+        //  }, {
+        //    headers: {
+        //      'Authorization': `${storedToken}`
+        //    }
+        //  })
+        //  .then(response => {
+        //    console.log('Challenge accepted:', response.data);
+        //    router.push(`/startchallenge/${challenge_id}`);
+        //  })
+        //  .catch(error => {
+        //    console.error('Error creating challenge:', error.response.data.message);
+        //  });
        
     })
     .catch(error => {

@@ -92,6 +92,8 @@ export default authMiddleware( async function handler(req, res) {
       [JSON.stringify(opponent), creator_id]
     );
 
+    await connection.execute(`UPDATE UserSessions SET active_challenge_id = ${challengeId}, is_accepted = NULL WHERE user_id = ${userId}` );
+
     if (res.socket.server.io) {
       console.log(`Emitting Challenge Request event for challengeId: ${challengeId}`);
       res.socket.server.io.emit('challengeRequestCreated', { challengeId, userId, requesting_username , user_avatar });

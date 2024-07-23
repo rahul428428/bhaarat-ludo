@@ -71,6 +71,25 @@ export default authMiddleware(async function handler(req, res) {
         [opponentUpdatedWallet,opponentWithdrawBal,opponent_id] 
       );
 
+
+
+       // Update the challenge status to 'accepted'
+       const [resultNew] = await connection.execute(`UPDATE ChallengeRequest SET status = 'accepted' WHERE challenge_id = ${challenge_id}`);
+    
+       const[sessionResult] = await connection.execute(`UPDATE UserSessions SET is_accepted = TRUE WHERE user_id = ${creator_id} `);
+   
+       if (resultNew.affectedRows === 0 && sessionResult.affectedRows===0) {
+           return res.status(404).json({ message: 'Challenge not found' });
+       }
+   
+    
+   
+       // update isAccepted true for oppponent user
+      await connection.execute( `UPDATE UserSessions SET active_challenge_id = ${challenge_id}, is_accepted = TRUE WHERE user_id = ${opponent_id}` );
+      
+       // Emit event to notify the user
+       res.socket.server.io.emit('challengeAccepted', { challengeId : challenge_id , opponentId: opponent_id });
+       
       // Emit event to notify the user for balance update
       res.socket.server.io.emit('balanceUpdate', { userId : creator_id , totalbal : creatorUpdatedWallet + creatorWithdrawBal});
       res.socket.server.io.emit('balanceUpdate', { userId : opponent_id , totalbal : opponentUpdatedWallet + opponentWithdrawBal});

@@ -24,6 +24,9 @@ export default authMiddleware( async function handler(req, res) {
    
 
   try {
+
+    // Start transaction
+    await connection.beginTransaction();
     // check if the creator already created the match then dont allow to delete request
     const [GameSessions] = await connection.execute(`SELECT * FROM GameSessions where challenge_id = ${challengeId}  AND session_status = 'pending' `);
 
@@ -63,16 +66,19 @@ export default authMiddleware( async function handler(req, res) {
 
     
     
-    // Clear State in UserSessions table for Creator
-    await connection.execute(
-      `UPDATE UserSessions SET active_challenge_id = NULL , myopponent = NULL WHERE user_id = ${userId}` );
-
+    // Clear State in UserSessions table for Creator or opponent
+    await connection.execute( `UPDATE UserSessions SET active_challenge_id = NULL ,is_accepted = NULL , myopponent = NULL WHERE user_id = ${userId} OR user_id =${creatorId} `);
+   
+    // Commit transaction
+    await connection.commit();     
     
     // Respond with success message
     return res.status(200).json({challengeId,userId,requesting_username});
   } catch (error) {
-    
+    await connection.rollback();
     console.error('Error deleting challenge request:', error);
     return res.status(500).json({ message: 'Internal server error' });
-  }    
+  } finally {
+    connection.end(); // Close the connection after executing the query
+  }  
 });

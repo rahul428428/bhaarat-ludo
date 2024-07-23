@@ -133,21 +133,25 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
       if (data.challengeId === challenge.challenge_id) {
         setActiveChallengeId(null);
         setIsAccepted(false);
-        axios.post(`/api/session/clearActiveChallengeState?userId=${storedUser.user_id}`, 
-          { challengeId: challenge.challenge_id },
-          {
-            headers: {
-              'Authorization': `${storedToken}`
-            }
-          } 
-        )
-       .catch(error => console.error('Error clearing active challenge :', error));
+
+      // wrote this on backend
+      //   axios.post(`/api/session/clearActiveChallengeState?userId=${storedUser.user_id}`, 
+      //     { challengeId: challenge.challenge_id },
+      //     {
+      //       headers: {
+      //         'Authorization': `${storedToken}`
+      //       }
+      //     } 
+      //   )
+      //  .catch(error => console.error('Error clearing active challenge :', error));
+
+
       } 
     });
 
     // Listen for challenge acceptance
-    socket.on('challengeAccepted', (data) => {
-      console.log('accepted challenge  ',data , challenge);
+    socket.on('challengeAccepted', (data) => { 
+       
       if (data.challengeId === challenge.challenge_id && data.opponentId === storedUser.user_id) {
         console.log('accepted challenge now inside');
         setIsAccepted(true);
@@ -188,16 +192,20 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
       .then(() => {
         setActiveChallengeId(null);
         setIsAccepted(false);
-        axios.post(`/api/session/clearActiveChallengeState?userId=${storedUser.user_id}`,
-          {challengeId: challenge.challenge_id},
-          {
-            headers: {
-              'Authorization': `${storedToken}`
-            }
-          }
-         )
-        .catch(error => {
-          console.error('Error setting active state challenge :', error)});
+
+        // wrote this logic on backend server
+        // axios.post(`/api/session/clearActiveChallengeState?userId=${storedUser.user_id}`,
+        //   {challengeId: challenge.challenge_id},
+        //   {
+        //     headers: {
+        //       'Authorization': `${storedToken}`
+        //     }
+        //   }
+        //  )
+        // .catch(error => {
+        //   console.error('Error setting active state challenge :', error)}
+        // );
+
       })
       .catch(error => {
         if(  (error.response.status == 401) ){
@@ -217,15 +225,20 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
       })
       .then(() => {
         setActiveChallengeId(challenge.challenge_id);
+
+        
+        //  wrote thid on backend server
         //isAccepted = false here i.e null,
-        axios.post(`/api/session/setActiveChallengeState?userId=${storedUser.user_id}`,
-          { challengeId: challenge.challenge_id, isAccepted: null },
-           {
-          headers: {
-            'Authorization': `${storedToken}`
-          }
-        })
-        .catch(error =>  console.error('Error seeting active challenge state  :', error));
+        // axios.post(`/api/session/setActiveChallengeState?userId=${storedUser.user_id}`,
+        //   { challengeId: challenge.challenge_id, isAccepted: null },
+        //    {
+        //   headers: {
+        //     'Authorization': `${storedToken}`
+        //   }
+        // })
+        // .catch(error =>  console.error('Error seeting active challenge state  :', error));
+
+
       })
       .catch(error => { 
         
@@ -261,29 +274,30 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
         }         
       });
     
+      // wrote this on backend server
     //mark challenge as completed by opponent
-    axios.post('/api/challenge/complete', {
-      phone_number: storedUser.phone_number, // Replace with actual phone number if needed
-      challengeId: challenge.challenge_id
-    }, {
-      headers: {
-        'Authorization': `${storedToken}`
-      }
-    })
-    .then(response => {
+    // axios.post('/api/challenge/complete', {
+    //   phone_number: storedUser.phone_number, // Replace with actual phone number if needed
+    //   challengeId: challenge.challenge_id
+    // }, {
+    //   headers: {
+    //     'Authorization': `${storedToken}`
+    //   }
+    // })
+    // .then(response => {
       
-      console.log('Challenge marked completed:', response.data);
-    })
-    .catch(error => {
-      if(  (error.response.status == 401) ){
-        router.push('/auth/login');
-      }   
-      setDialogMessage(error.response.data.message);
-      setDialogOpen(true);
-    });
+    //   console.log('Challenge marked completed:', response.data);
+    // })
+    // .catch(error => {
+    //   if(  (error.response.status == 401) ){
+    //     router.push('/auth/login');
+    //   }   
+    //   setDialogMessage(error.response.data.message);
+    //   setDialogOpen(true);
+    // });
    
-    //finally redirect to startchallenge Page
-    router.push(`/startchallenge/${challenge.challenge_id}`);
+    
+    router.push(`/startchallenge/${challenge.challenge_id}`);  //finally redirect to startchallenge Page
   };
    
   const handleCloseDialog = () => {
