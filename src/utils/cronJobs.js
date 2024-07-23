@@ -142,7 +142,17 @@ const avatars = [
   '/assets/avatars/avatar-nasimiyu-danai.png',
   '/assets/avatars/avatar-omar-darboe.png',
   '/assets/avatars/avatar-penjani-inyene.png',
-  '/assets/avatars/avatar-siegbert-gottfried.png'
+  '/assets/avatars/avatar-siegbert-gottfried.png',
+  '/assets/avatars/avatar-harni-cretas.png',
+  '/assets/avatars/avatar-vegas-antolo.png',
+  '/assets/avatars/avatar-oska-turky.png',
+  '/assets/avatars/avatar-crinte-pelize.png',
+  '/assets/avatars/avatar-vigkos-fonmel.png',
+  '/assets/avatars/avatar-wetern-recesa.png',
+  '/assets/avatars/avatar-yernio-essera.png',
+  '/assets/avatars/avatar-mutto-decsan.png',
+  '/assets/avatars/avatar-klyto-prioza.png',
+  '/assets/avatars/avatar-leklos-olohen.png'
 ];
 
 const entryFees = [500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];

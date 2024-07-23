@@ -38,7 +38,19 @@ const avatars = [
   'avatar-omar-darboe.png',
   'avatar-penjani-inyene.png',
   'avatar-seo-hyeon-ji.png',
-  'avatar-siegbert-gottfried.png'
+  'avatar-siegbert-gottfried.png',
+ 'avatar-harni-cretas.png',
+  'avatar-vegas-antolo.png',
+  'avatar-oska-turky.png',
+  'avatar-crinte-pelize.png',
+  'avatar-vigkos-fonmel.png',
+  'avatar-gymos-pelpo.png',
+  'avatar-wetern-recesa.png',
+  'avatar-yernio-essera.png',
+  'avatar-mutto-decsan.png',
+  'avatar-klyto-prioza.png',
+  'avatar-leklos-olohen.png',
+  'avatar-zerbom-triosa.png',
 ];
 
 const user = {
