@@ -56,7 +56,7 @@ export const SideNav = (props) => {
 
            <Box sx={{marginLeft:'25%' , marginTop : '-15%'}}>
             <Typography variant="h6" fontFamily="Kaushan Script, sens-serif" fontWeight="1000">
-             BHARAT LUDO
+             BHAARAT LUDO
              </Typography>
 
            </Box>
