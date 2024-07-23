@@ -198,7 +198,7 @@ async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
       
-      const randomDelay = randomInt(1000, 1500);
+      const randomDelay =  getRandomElement(createIntervals);
       await delay(randomDelay);
 
      
@@ -210,7 +210,7 @@ async function createChallenge(io) {
 
      const count = results.length;
    
-       if (count < 5) {
+       if (count < 4) {
         const creator_id = getNextCreatorID();
         const creator_username = getRandomElement(names);
         const avatar = getRandomElement(avatars);
@@ -259,7 +259,9 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay = randomInt(1400, 5000);
+        const randomDelay = getRandomElement(deleteIntervals);
+
+        
         await delay(randomDelay);
 
         // Create a new game session for the deleted challenge
