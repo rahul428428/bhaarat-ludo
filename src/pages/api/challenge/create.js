@@ -12,7 +12,11 @@ export default authMiddleware( async function handler(req, res) {
 
              if (!creator_id || !creator_username || !entry_fee || !prize_money  ) {
                 return res.status(400).json({ message: 'Missing required Feilds' });
-            }
+             }
+
+             if (entry_fee < 10  ) {
+                return res.status(400).json({ message: 'Minimum Challenge Amount is 10 Rs' });
+             }
           
 
              const connection = await connectToDatabase();

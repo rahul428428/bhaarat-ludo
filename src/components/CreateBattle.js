@@ -163,8 +163,8 @@ const CreateBattle = () => {
       return;
     }
 
-    if (entryFee < 50 || entryFee > 10000) {
-      setDialogMessage('Game Amount should be Greater than 50 and less than 10000');
+    if (entryFee < 10 || entryFee > 10000) {
+      setDialogMessage('Game Amount should be Greater than 10 and less than 10000');
       setDialogOpen(true);
       return;
     }
