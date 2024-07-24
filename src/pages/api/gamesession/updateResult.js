@@ -156,6 +156,8 @@ export default authMiddleware( async function handler(req, res){
             await connection.execute(
                 `UPDATE GameSessions SET match_disputed = TRUE ,  session_status = 'dispute' WHERE challenge_id = ${challengeId}`
             );
+            // Emit the event to all connected clients
+            res.socket.server.io.emit('disputeGameCreated');
            
         } else if (updatedSession.creator_status && updatedSession.opponent_status) {
             if (updatedSession.creator_status === 'win' && updatedSession.opponent_status === 'lose') {
@@ -258,12 +260,19 @@ export default authMiddleware( async function handler(req, res){
 
             } else if (updatedSession.creator_status === 'win' && updatedSession.opponent_status === 'cancel') {
               await connection.execute(
-               `UPDATE GameSessions SET SET match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ${challengeId}`
+               `UPDATE GameSessions SET  match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ${challengeId}`
                );
+
+               // Emit the event to all connected clients
+               res.socket.server.io.emit('disputeGameCreated');
+
             } else if (updatedSession.creator_status === 'cancel' && updatedSession.opponent_status === 'win') {
               await connection.execute(
                `UPDATE GameSessions SET match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ${challengeId}`
                );    
+
+               // Emit the event to all connected clients
+               res.socket.server.io.emit('disputeGameCreated');
             }  
              else if (updatedSession.creator_status === 'lose' && updatedSession.opponent_status === 'lose') {
                 await connection.execute(

@@ -20,6 +20,7 @@ export const SideNav = (props) => {
   const { open, onClose } = props;
   const pathname = usePathname();
   const lgUp = useMediaQuery((theme) => theme.breakpoints.up('lg'));
+  const sidebarItems = items();
 
   const content = (
     <Scrollbar
@@ -81,7 +82,7 @@ export const SideNav = (props) => {
               m: 0
             }}
           >
-            {items.map((item) => {
+            {sidebarItems.map((item) => {
               const active = item.path ? (pathname === item.path) : false;
 
               return (

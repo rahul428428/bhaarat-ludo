@@ -10,13 +10,13 @@ export default authAdminMiddleware( async function handler(req, res) {
         const connection = await connectToDatabase();
 
         try {
-            const [GameSessions] = await connection.execute(
+            const [Transactions] = await connection.execute(
                 `SELECT ts.*, Users.name , Users.phone_number   FROM Transactions ts
                  JOIN Users  ON ts.user_id = Users.user_id
                  WHERE ts.status = 'pending' `
             );
            
-            res.status(200).json(GameSessions);
+            res.status(200).json(Transactions);
         } catch (error) {
             res.status(500).json({ message: error.message });
         } finally {

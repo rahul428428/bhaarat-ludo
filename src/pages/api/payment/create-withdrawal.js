@@ -61,6 +61,8 @@ export default authMiddleware( async function handler(req, res) {
                  const [rest]  = await connection.execute(`Update Users set withdrawal_balance = withdrawal_balance - ${amount} WHERE user_id = ${userId}  `)
                  // Commit transaction
                  await connection.commit();  
+                 // Emit the event to all connected clients
+                res.socket.server.io.emit('withdrawReqCreated');
                  res.status(201).json( "Withdrawal Request Sent Successfully" );
              } catch (error) {
                await connection.rollback();
