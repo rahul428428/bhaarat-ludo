@@ -209,6 +209,8 @@ async function createChallenge(io) {
      const results =  await connection.execute(`SELECT * FROM Challenges WHERE status = 'active'`);
 
      const count = results.length;
+
+     console.log("debug create challenge in cronJOb",results,count);
    
        if (count < 4) {
         const creator_id = getNextCreatorID();
