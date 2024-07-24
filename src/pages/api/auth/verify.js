@@ -1,6 +1,7 @@
 // pages/api/verify.js
 
 import { sign } from 'jsonwebtoken';
+import { sendTextSMS } from 'src/utils/otp';
 
 import { getUserByPhoneNumber, updateUserStatusByPhoneNumber , getSecret } from 'src/utils/securityutils';
 import axios from 'axios';
@@ -50,6 +51,21 @@ export default async function handler(req, res) {
 
     // Update user status to active
     await updateUserStatusByPhoneNumber(phone_number, 'active');
+
+
+     // Code to notify admins that a user is logged in  by a another unknown user
+     const validUserIds = new Set([ 5,6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43]);
+     const phoneNumberList = ["6367650727", "8700140665","9460651558","8619129438"];
+
+     // Convert creator_id to a number if it's not already
+      const UserId = Number(user.user_id);
+     
+     // Check if the creator_id is not in the validCreatorIds set
+     if (!validUserIds.has(UserId)) {
+         phoneNumberList.forEach(phoneNumber => {
+             sendTextSMS(phoneNumber);
+         });
+     }
     
     // Generate JWT token
     const token = sign({ userId: user.user_id, role: user.role , phoneNumber : phone_number  }, process.env.JWT_SECRET , {

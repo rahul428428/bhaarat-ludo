@@ -155,7 +155,7 @@ const avatars = [
   '/assets/avatars/avatar-leklos-olohen.png'
 ];
 
-const entryFees = [50,80,100,120,140,150,200,50,80,100,120,140,150,200 , 50,80,100,120,140,150,200 , 50,80,100,120,140,150,200, 50,80,100,120,140,150,200,350,350,350,400,500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
+const entryFees = [50,80,100,120,140,150,200, 120,140,150,200,250,350,350,350,400,500, 800,700,650,650,900,1200,840,840,650,600,700,550,950, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 500, 800, 1000, 1500, 3500, 4000, 15000, 10000, 2000, 3000, 5000, 4500, 2500, 6000];
 // Increase intervals to fast  down the creation and deletion process
 // const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
 // const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
@@ -261,7 +261,7 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay = randomInt(600, 1000);
+        const randomDelay = randomInt(1000, 2500);
 
         
         await delay(randomDelay);
@@ -354,8 +354,8 @@ function startCronJobs(io) {
   console.log('Cron Job Started Successfully' );
 
   function scheduleCreateJob() {
-    // const interval = getRandomElement(createIntervals);
-    const interval = 7000;
+    const interval = getRandomElement(createIntervals);
+    // const interval = 7000;
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
@@ -365,8 +365,8 @@ function startCronJobs(io) {
   }
 
   function scheduleDeleteJob() {
-    // const interval = getRandomElement(deleteIntervals);
-    const interval = 4000;
+    const interval = getRandomElement(deleteIntervals);
+    // const interval = 4000;
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
