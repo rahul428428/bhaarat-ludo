@@ -34,21 +34,17 @@ const App = (props) => {
 
   return (
     <CacheProvider value={emotionCache}>
-      <Head>
-        <title>
-          Bhaarat Ludo
-        </title>
-        <meta
-          name="viewport"
-          content="initial-scale=1, width=device-width"
-        />
+       <Head>
+        <title>Bhaarat Ludo</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+        <meta name="description" content="Play Ludo and earn real cash with Bhaarat Ludo. Enjoy the classic game of Ludo with exciting cash prizes!" />
         <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
-        <meta property="og:description" content="Play Ludo and Earn Money Real Cash With Bhaarat Ludo" />
+        <meta property="og:description" content="Play Ludo and earn real cash with Bhaarat Ludo. Enjoy the classic game of Ludo with exciting cash prizes!" />
         <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
         <meta property="og:url" content="https://bhaaratludo.com/" />
-
-
- 
+        <link rel="canonical" href="https://bhaaratludo.com/" />
+        {/* Additional meta tags for SEO */}
+        <meta name="robots" content="index, follow" />
       </Head>
 
       
