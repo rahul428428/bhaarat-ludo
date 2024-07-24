@@ -206,7 +206,7 @@ async function createChallenge(io) {
      const connection = await connectToDatabase();
      try {
      
-     const results =  await connection.execute(`SELECT * FROM Challenges WHERE status = 'active'`);
+     const [results] =  await connection.execute(`SELECT * FROM Challenges WHERE status = 'active'`);
 
      const count = results.length;
 
