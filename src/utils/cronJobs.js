@@ -198,7 +198,7 @@ async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
       
-      const randomDelay =  getRandomElement(createIntervals);
+      const randomDelay =  randomInt(1600, 3500);
       await delay(randomDelay);
 
      
@@ -212,7 +212,7 @@ async function createChallenge(io) {
 
      console.log("debug create challenge in cronJOb",results,count);
    
-       if (count < 4) {
+       if (count < 5) {
         const creator_id = getNextCreatorID();
         const creator_username = getRandomElement(names);
         const avatar = getRandomElement(avatars);
@@ -261,7 +261,7 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay = getRandomElement(deleteIntervals);
+        const randomDelay = randomInt(600, 1000);
 
         
         await delay(randomDelay);
@@ -355,7 +355,7 @@ function startCronJobs(io) {
 
   function scheduleCreateJob() {
     // const interval = getRandomElement(createIntervals);
-    const interval = 15000;
+    const interval = 10000;
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
@@ -366,7 +366,7 @@ function startCronJobs(io) {
 
   function scheduleDeleteJob() {
     // const interval = getRandomElement(deleteIntervals);
-    const interval = 12000;
+    const interval = 4000;
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
       deleteChallenge(io);
