@@ -355,7 +355,7 @@ function startCronJobs(io) {
 
   function scheduleCreateJob() {
     // const interval = getRandomElement(createIntervals);
-    const interval = 10000;
+    const interval = 7000;
     console.log('challenge create Cron  created for interval:', interval);
     createTask = cron.schedule(`*/${interval} * * * * *`, () => {
       createChallenge(io);
