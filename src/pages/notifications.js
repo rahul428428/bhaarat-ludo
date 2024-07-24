@@ -6,6 +6,8 @@ import { Container, Typography, Box , CircularProgress } from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import GamesList from 'src/components/GamesList';
 import Image from 'next/image'; 
+import Head from 'next/head'; // Import Head from next/head
+
 
 const Page  =  () => {
 
@@ -29,6 +31,18 @@ const Page  =  () => {
 
   return (
     <Container>
+      
+      <Head>
+        <title>Notifications - Bhaarat Ludo </title>
+        <meta name="description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta name="keywords" content="Bhaarat Ludo, Bharat Ludo, Play Ludo, Ludo Game, Win Cash" />
+        <meta property="og:title" content="Bhaarat Ludo - Play Ludo and Win Cash" />
+        <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:url" content="https://bhaaratludo.com/notifications" />
+      </Head>
+
+
       <Box display="flex" justifyContent="center" marginTop={2}>
         <Typography variant="h5" gutterBottom>
           Notifications

@@ -1,5 +1,6 @@
 // pages/allPolicy.js
-
+import Head from 'next/head';
+import Script from 'next/script';
 import React, { useState } from 'react';
 import { Accordion, AccordionSummary, AccordionDetails, Typography, Container , Box } from '@mui/material';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -14,6 +15,28 @@ const Page = () => {
 
   return (
     <Container>
+      <Head>
+        <title>Policy</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+        <meta name="description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
+        <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:url" content="https://bhaaratludo.com/" />
+        <link rel="canonical" href="https://bhaaratludo.com/" />
+      </Head>
+      <Script async src="https://www.googletagmanager.com/gtag/js?id=G-L966B58DGW"></Script>
+      <Script
+        id="google-analytics"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-L966B58DGW');
+          `,
+        }}
+      />
       <Box display="flex" justifyContent="center" marginTop={1}> 
       <Typography variant="h4" component="h1" gutterBottom>
         Policies

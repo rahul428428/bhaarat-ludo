@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import axios from 'axios';
 import Head from 'next/head';
+import Script from 'next/script';
 import Cookies from 'js-cookie';
 import {Container, TextField, Button, Grid, Typography, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions} from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
@@ -88,6 +89,29 @@ const Page = () => {
           marginTop: 4,
         }}
       >
+
+        <Head>
+        <title>Add Cash</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+        <meta name="description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
+        <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:url" content="https://bhaaratludo.com/" />
+        <link rel="canonical" href="https://bhaaratludo.com/" />
+      </Head>
+      <Script async src="https://www.googletagmanager.com/gtag/js?id=G-L966B58DGW"></Script>
+      <Script
+        id="google-analytics"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-L966B58DGW');
+          `,
+        }}
+      />
         <Typography variant="h6" gutterBottom>
           Choose amount to add
         </Typography>

@@ -5,6 +5,8 @@ import { Container, Typography, Box , CircularProgress } from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import GamesList from 'src/components/GamesList';
 import Image from 'next/image'; 
+import Head from 'next/head';
+import Script from 'next/script';
 
 const Page = () => {
 
@@ -42,6 +44,28 @@ const Page = () => {
 
   return (
     <Container>
+      <Head>
+        <title>Game History</title>
+        <meta name="viewport" content="initial-scale=1, width=device-width" />
+        <meta name="description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
+        <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
+        <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:url" content="https://bhaaratludo.com/" />
+        <link rel="canonical" href="https://bhaaratludo.com/" />
+      </Head>
+      <Script async src="https://www.googletagmanager.com/gtag/js?id=G-L966B58DGW"></Script>
+      <Script
+        id="google-analytics"
+        dangerouslySetInnerHTML={{
+          __html: `
+            window.dataLayer = window.dataLayer || [];
+            function gtag(){dataLayer.push(arguments);}
+            gtag('js', new Date());
+            gtag('config', 'G-L966B58DGW');
+          `,
+        }}
+      />
       <Box display="flex" justifyContent="center" marginTop={2}>
         <Typography variant="h5" gutterBottom>
           Game History
