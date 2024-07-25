@@ -185,8 +185,8 @@ export const AuthProvider = (props) => {
         window.sessionStorage.setItem('authenticated', 'true');
 
        //use this for localhost for local development otherwise you will be logout on each page refresh
-        Cookies.set('authToken', token);
-        Cookies.set('authUser', JSON.stringify(user));
+        Cookies.set('authToken', token,{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(user),{ secure: true,  sameSite: 'Lax'});
 
      // Replace the below for production for https protocol
      // Cookies.set('authToken', token, { httpOnly: true, secure: true });
