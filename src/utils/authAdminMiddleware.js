@@ -18,6 +18,7 @@ export default function authAdminMiddleware(handler) {
     }
 
     const user = await getUserByPhoneNumber(phoneNumber);
+    const tokenVersion = user.tokenVersion;
 
     if(user.role !== "admin"){
         return res.status(401).json({message : 'You dont have admin access'});
@@ -35,9 +36,10 @@ export default function authAdminMiddleware(handler) {
    const decodedUserId = userData.userId;
    const decodedRole = userData.role;
    const decodedPhoneNumber = userData.phoneNumber;
+   const decodedTokenVersion = userData.tokenVersion;
     
 
-    if (decodedUserId !== userId && decodedRole === 'admin' && decodedPhoneNumber !== phoneNumber) {
+    if (decodedUserId !== userId && decodedRole === 'admin' && decodedPhoneNumber !== phoneNumber  && decodedTokenVersion !== tokenVersion) {
       return res.status(401).json({ message: 'Unauthorized: Invalid token' });
     }
 
