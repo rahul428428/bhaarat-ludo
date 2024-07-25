@@ -123,21 +123,25 @@ const Page = () => {
       if (amount<200) {
         setSnackbarMessage("Minimum Withdrawal amount is 200");
         setOpenSnackbar(true);
+      } else {
+
+        const response =  await axios.post(`/api/payment/create-withdrawal?userId=${storedUser.user_id}`, 
+          { upi_id: storedUser.upi_id,
+            amount : amount
+          },
+          {
+            headers: {
+              'Authorization': `${storedToken}`
+            }
+          }
+        );
+        
+        setSnackbarMessage(response.data);
+        setOpenSnackbar(true);
+
       }
       
-     const response =  await axios.post(`/api/payment/create-withdrawal?userId=${storedUser.user_id}`, 
-        { upi_id: storedUser.upi_id,
-          amount : amount
-        },
-        {
-          headers: {
-            'Authorization': `${storedToken}`
-          }
-        }
-      );
-      
-      setSnackbarMessage(response.data);
-      setOpenSnackbar(true);
+     
     } catch (error) {
       console.error('Error creating  withdrawal request :', error.response.data.message);
       setSnackbarMessage(error.response.data.message);
@@ -263,7 +267,7 @@ const Page = () => {
          InputProps={{
           startAdornment: <Typography variant="h6" marginRight={1}>₹</Typography>,
         }}
-        helperText="Min: 50, Max: 20000"
+        helperText="Min: 200, Max: 20000"
          value= {amount}
          onChange={(e) => setAmount(e.target.value)}
          margin="normal"
