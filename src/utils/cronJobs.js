@@ -261,14 +261,14 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay = randomInt(3000, 5500);
+        // const randomDelay = randomInt(3000, 5500);
 
         
-        await delay(randomDelay);
+        // await delay(randomDelay);
 
         // Create a new game session for the deleted challenge
 
-        if (Math.random() > 0.5) {
+        if (Math.random() > 0.5) {++
           createGameSession(challenge_id, io);
         }
 
