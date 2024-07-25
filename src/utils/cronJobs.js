@@ -172,6 +172,9 @@ const deleteIntervals = [100, 150, 200, 250, 30, 35, 50, 600, 700];
 // const createIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
 // const deleteIntervals = [2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000];
 
+const delaycIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+
+
 const creatorsID = [19, 20, 21, 22,23, 24, 25,26, 27, 28, 29];
 let currentCreatorIndex = 0;
 const createdChallengesQueue = [];
@@ -198,7 +201,7 @@ async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
       
-      const randomDelay =  randomInt(1600, 3500);
+      const randomDelay = getRandomElement(delaycIntervals);
       await delay(randomDelay);
 
      
@@ -261,14 +264,13 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        // const randomDelay = randomInt(3000, 5500);
-
+        const randomDelay =  getRandomElement(delaycIntervals);
         
-        // await delay(randomDelay);
+        await delay(randomDelay);
 
         // Create a new game session for the deleted challenge
 
-        if (Math.random() > 0.5) {++
+        if (Math.random() > 0.5) {
           createGameSession(challenge_id, io);
         }
 
