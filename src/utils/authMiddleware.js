@@ -16,12 +16,13 @@ export default function authMiddleware(handler) {
     if(phoneNumber==null){
       phoneNumber = req.body.phone_number;
     }
+    const user = await getUserByPhoneNumber(phoneNumber);
     
     if(!userId){
-       const user = await getUserByPhoneNumber(phoneNumber);
        userId = user.user_id;
     }
 
+    const tokenVersion = user.tokenVersion;
     // console.log('print token ',token);
     
     if (!token) {
@@ -34,9 +35,10 @@ export default function authMiddleware(handler) {
    const decodedUserId = userData.userId;
    const decodedRole = userData.role;
    const decodedPhoneNumber = userData.phoneNumber;
-  
-
-    if (decodedUserId !== userId && decodedRole === 'user' && decodedPhoneNumber !== phoneNumber ) {
+   const decodedTokenVersion = userData.tokenVersion;
+   
+   if (decodedUserId !== userId && decodedRole === 'user' && decodedPhoneNumber === phoneNumber , decodedTokenVersion !== tokenVersion) {
+     
       return res.status(401).json({ message: 'Unauthorized: Invalid token' });
     }
 

@@ -619,6 +619,9 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
             setIsRoomCodeSet(true);
           })
           .catch((error) => {
+            if(  (error.response.status == 401) ){
+              router.push('/auth/login');
+            } 
             console.error('Error:', error);
           });
       };
@@ -656,6 +659,9 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
             setIsMatchStatusOptionsDisabled(true);
             console.log(response.data);
         } catch (error) {
+          if(  (error.response.status == 401) ){
+            router.push('/auth/login');
+          } 
             console.error('Error:', error.response?.data?.message || error.message);
         }
 

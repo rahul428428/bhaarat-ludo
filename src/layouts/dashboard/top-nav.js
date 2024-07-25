@@ -61,6 +61,10 @@ export const TopNav = (props) => {
         }   
         
       } catch (error) {
+        if (error.response.status === 401) {
+          // Update the cookie with the new avatar
+          router.push('/auth/login');
+        }
         console.error('Error fetching balance:', error);
       }
     };

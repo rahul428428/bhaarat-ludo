@@ -86,6 +86,9 @@ const CreateBattle = () => {
         });
         setWalletBalance(response.data.totalbal);
       } catch (error) {
+        if(  (error.response.status == 401) ){
+          router.push('/auth/login');
+        } 
         console.error('Error fetching balance:', error);
       }
     };
@@ -247,6 +250,9 @@ const CreateBattle = () => {
      console.log(response.data);
     })
     .catch(error => {
+      if(  (error.response.status == 401) ){
+        router.push('/auth/login');
+      } 
       console.error('Error clearing mychallenge state:', error);
       setDialogMessage(error.response.data.message);
       setDialogOpen(true);

@@ -109,11 +109,11 @@ export async function updateUserSecretKey(phoneNumber, newSecretKey) {
     }
 }
 
-export async function updateUserStatusByPhoneNumber(phoneNumber, newStatus) {
+export async function updateUserStatusAndTokenVersionByPhoneNumber(phoneNumber, newStatus) {
     const connection = await connectToDatabase();
     try {
       // Update the user status in the database based on phone number
-      await connection.execute('UPDATE Users SET status = ? WHERE phone_number = ?', [newStatus, phoneNumber]);
+      await connection.execute(`UPDATE Users SET status = '${newStatus}' , tokenVersion = tokenVersion + 1 WHERE phone_number = ${phoneNumber}`);
       return { success: true, message: 'User status updated successfully' };
     } catch (error) {
       console.error('Error updating user status:', error);

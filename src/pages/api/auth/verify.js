@@ -3,7 +3,7 @@
 import { sign } from 'jsonwebtoken';
 import { sendTextSMS } from 'src/utils/otp';
 
-import { getUserByPhoneNumber, updateUserStatusByPhoneNumber , getSecret } from 'src/utils/securityutils';
+import { getUserByPhoneNumber, updateUserStatusAndTokenVersionByPhoneNumber , getSecret } from 'src/utils/securityutils';
 import axios from 'axios';
 
 
@@ -50,7 +50,7 @@ export default async function handler(req, res) {
 
 
     // Update user status to active
-    await updateUserStatusByPhoneNumber(phone_number, 'active');
+    await updateUserStatusAndTokenVersionByPhoneNumber(phone_number, 'active');
 
 
      // Code to notify admins that a user is logged in  by a another unknown user
@@ -66,9 +66,12 @@ export default async function handler(req, res) {
              sendTextSMS(phoneNumber);
          });
      }
+
+     // Get the updated user from the database
+    const updatedUser = await getUserByPhoneNumber(phone_number);
     
     // Generate JWT token
-    const token = sign({ userId: user.user_id, role: user.role , phoneNumber : phone_number  }, process.env.JWT_SECRET , {
+    const token = sign({ userId: user.user_id, role: user.role , phoneNumber : phone_number  ,tokenVersion: updatedUser.tokenVersion }, process.env.JWT_SECRET , {
       expiresIn: '24h', // Token expires after 24 hours
     });
 
