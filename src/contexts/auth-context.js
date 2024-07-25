@@ -87,7 +87,6 @@ export const AuthProvider = (props) => {
       console.error(err);
     }
 
-
     if (isAuthenticated && storedToken && storedUser) {
        
       dispatch({
