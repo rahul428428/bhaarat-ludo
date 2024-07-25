@@ -14,7 +14,7 @@ export default async function handler(req, res) {
                     WHERE 
                   (session_status = 'pending' AND creator_id IS NOT NULL AND opponent_id IS NOT NULL)
                     OR 
-                  (created_at >= NOW() - INTERVAL 12 MINUTE AND creator_id IS NULL AND opponent_id IS NULL);
+                  (created_at >= NOW() - INTERVAL 7 MINUTE AND creator_id IS NULL AND opponent_id IS NULL);
                 `);
 
             res.status(200).json(GameSessions);
