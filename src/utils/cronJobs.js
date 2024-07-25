@@ -261,7 +261,7 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay = randomInt(1000, 2500);
+        const randomDelay = randomInt(3000, 5500);
 
         
         await delay(randomDelay);
