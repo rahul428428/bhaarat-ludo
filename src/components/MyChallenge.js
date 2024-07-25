@@ -9,7 +9,6 @@ import io from 'socket.io-client';
 import { useRouter } from 'next/router'; 
 import Cookies from 'js-cookie';
 
-
  
 const fadeIn = keyframes`
   from {
@@ -138,7 +137,15 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
   const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
   useEffect(() => {
-    
+
+    // Function to play the notification sound
+    const playNotificationSound = () => {
+      const audio = new Audio('/sound/matchFoundSound.mp3');
+      audio.play().catch((error) => {
+        console.error('Failed to play sound:', error);
+      });
+    };
+
     // fetching mychallenge state from userssion api
     axios.get(`/api/session/getMyOpponent?userId=${storedUser.user_id}`, {
       headers: {
@@ -161,6 +168,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
       if (challengeId == challenge_id) {
         const newOpponent = { userId, requesting_username: requesting_username , user_avatar };
         setOpponent(newOpponent);
+        playNotificationSound(); // Play the notification sound
 
         // setting myopponent state to userssion  did this on server side , no need here
         // axios.post(`/api/session/setMyOpponent?userId=${storedUser.user_id}`,{

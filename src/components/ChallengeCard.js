@@ -81,6 +81,15 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
   const [walletBalance,setWalletBakance] = useState(0);
   const isActive = activeChallengeId === challenge.challenge_id;
   const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+  // Function to play the notification sound
+  const playNotificationSound = () => {
+    const audio = new Audio('/sound/matchFoundSound.mp3');
+    audio.play().catch((error) => {
+      console.error('Failed to play sound:', error);
+    });
+  };
+
   useEffect(() => {
 
     //fetching Total balance of user
@@ -103,6 +112,8 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
   }, [challenge.challenge_id, setActiveChallengeId, storedToken]);
   
   useEffect(()=>{
+
+    
 
     const fetchActiveChallengeState = async () => {
       
@@ -155,6 +166,7 @@ const ChallengeCard = ({ challenge , activeChallengeId, setActiveChallengeId }) 
       if (data.challengeId === challenge.challenge_id && data.opponentId === storedUser.user_id) {
         console.log('accepted challenge now inside');
         setIsAccepted(true);
+        playNotificationSound(); // Play the notification sound
         //Wrote this logic on server side now not required here
         // axios.post(`/api/session/setActiveChallengeState?userId=${storedUser.user_id}`,
         //   { challengeId: challenge.challenge_id, isAccepted: true },

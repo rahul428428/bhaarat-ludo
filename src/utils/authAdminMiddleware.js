@@ -37,6 +37,8 @@ export default function authAdminMiddleware(handler) {
    const decodedRole = userData.role;
    const decodedPhoneNumber = userData.phoneNumber;
    const decodedTokenVersion = userData.tokenVersion;
+
+   console.log("debug authadminware",decodedTokenVersion,tokenVersion)
     
 
     if (decodedUserId !== userId && decodedRole === 'admin' && decodedPhoneNumber !== phoneNumber  && decodedTokenVersion !== tokenVersion) {

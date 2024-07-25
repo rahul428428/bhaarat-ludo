@@ -105,33 +105,7 @@ export const Layout = (props) => {
 
             </Typography>
             
-            <Typography
-              align="center"
-              color="inherit"
-              sx={{
-                fontSize: '10px',
-                lineHeight: '8px',
-                mb: 1
-              }}
-              variant="h1"
-            >
              
-              <Box
-                component="a"
-                sx={{ color: 'yellow' }}
-                target="_blank"
-              >
-                Win Real Cash ,
-              </Box>
-              <Box
-                component="a"
-                sx={{ color: 'yellow' }}
-                target="_blank"
-              >
-                  Earn Money
-              </Box>
-
-            </Typography>
 
 
             <Box sx={{marginTop: '50px' , marginLeft : '-80px' }}>

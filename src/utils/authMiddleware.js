@@ -36,8 +36,9 @@ export default function authMiddleware(handler) {
    const decodedRole = userData.role;
    const decodedPhoneNumber = userData.phoneNumber;
    const decodedTokenVersion = userData.tokenVersion;
+   const userROle = user.role;
    
-   if (decodedUserId !== userId && decodedRole === 'user' && decodedPhoneNumber === phoneNumber  && decodedTokenVersion !== tokenVersion) {
+   if (decodedUserId !== userId && decodedRole === userROle && decodedPhoneNumber === phoneNumber  && decodedTokenVersion !== tokenVersion) {
      
       return res.status(401).json({ message: 'Unauthorized: Invalid token' });
     }
