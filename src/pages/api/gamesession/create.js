@@ -19,6 +19,8 @@ export default authMiddleware(async function handler(req, res) {
     var  creatorWithdrawBal = creator.withdrawal_balance;
     var  opponentWithdrawBal = opponent.withdrawal_balance;
 
+    console.log("debug create game session",opponent_id);
+
     if(creator.wallet_balance < fee) {
       creatorWithdrawBal = creatorWithdrawBal + creatorUpdatedWallet;
     }

@@ -318,7 +318,7 @@ export default authMiddleware( async function handler(req, res){
                 [cancelReason[0],challengeId[0]]
               );
                
-              if(creator_wallet > 0) {
+              if(creator_wallet >= 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
                   `UPDATE Users SET  wallet_balance = ? + ?  WHERE user_id = ?`,
@@ -337,7 +337,7 @@ export default authMiddleware( async function handler(req, res){
                 creator_wallet = creator_wallet + refund;
               }
 
-              if(opponent_wallet  > 0) {
+              if(opponent_wallet  >= 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
                   `UPDATE Users SET  wallet_balance = ? + ?  WHERE user_id = ?`,
