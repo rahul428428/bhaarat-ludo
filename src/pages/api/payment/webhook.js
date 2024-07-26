@@ -51,7 +51,7 @@ export default async function handler(req, res) {
                       [amount,udf1]
                    );
                    await connection.execute(
-                      `INSERT INTO Transactions (user_id, upi_transaction_id, amount, status, transaction_type) VALUES ( ? , ? , ? , ?)`,
+                      `INSERT INTO Transactions (user_id, upi_transaction_id, amount, status, transaction_type) VALUES ( ? , ? , ? , ? ,?)`,
                       [udf1,upi_txn_id,amount, 'completed','deposit']
                    );
                } else if (status == "failure") {

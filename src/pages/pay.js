@@ -26,7 +26,7 @@ const Page = () => {
 
     const handlePayClick  =  async () => {
       const numericAmount = parseFloat(amount);
-      if (numericAmount < 10 || numericAmount > 15000) {
+      if (numericAmount < 0 || numericAmount > 15000) {
         setErrorMessage('Amount must be between ₹10 and ₹15,000');
         setDialogOpen(true);
       } else {
