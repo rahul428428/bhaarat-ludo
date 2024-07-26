@@ -23,7 +23,9 @@ export default authMiddleware( async function handler(req, res) {
 
              const user = await getUserByUserId(userId);
 
-             const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id =  ${userId} AND status = 'pending' `);
+             const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id = ? AND status = 'pending' `,
+                [userId]
+             );
              
              console.log("withdrawal transaction of the user :",user.user_id ,WithdrawTransaction)
             
@@ -57,8 +59,12 @@ export default authMiddleware( async function handler(req, res) {
              try {
      
                  // Insert the new withdrawal transaction
-                 const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (${userId}, '${upi_id}', 'withdrawal', ${amount})`);
-                 const [rest]  = await connection.execute(`Update Users set withdrawal_balance = withdrawal_balance - ${amount} WHERE user_id = ${userId}  `)
+                 const [result] = await connection.execute(`INSERT INTO Transactions (user_id, upi_transaction_id, transaction_type, amount) VALUES (?, ?, ?, ?)`,
+                    [userId,upi_id,'withdrawal',amount]
+                 );
+                 const [rest]  = await connection.execute(`Update Users set withdrawal_balance = withdrawal_balance - ? WHERE user_id = ? `,
+                    [amount,userId]
+                 )
                  // Commit transaction
                  await connection.commit();  
                  // Emit the event to all connected clients

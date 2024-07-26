@@ -12,7 +12,8 @@ export default authMiddleware( async function handler(req, res) {
 
         try {
             const [Transactions] = await connection.execute(
-                `SELECT * FROM Transactions  WHERE user_id = ${userId} ORDER BY timestamp DESC;`
+                `SELECT * FROM Transactions  WHERE user_id = ? ORDER BY timestamp DESC`,
+                [userId]
             );
 
             res.status(200).json(Transactions);

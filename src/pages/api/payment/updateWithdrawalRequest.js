@@ -17,7 +17,9 @@ export default authAdminMiddleware ( async function handler(req, res) {
 
              const connection = await connectToDatabase();
 
-             const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where id =  ${transactionId} AND status = 'completed' `);
+             const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where id =  ?  AND status = 'completed' ` ,
+                [transactionId]
+             );
              
               
 
@@ -33,7 +35,9 @@ export default authAdminMiddleware ( async function handler(req, res) {
              try {
      
                  // Insert the new withdrawal transaction
-                 const [result] = await connection.execute(`Update  Transactions  set upi_transaction_id = ${UTRID} , status ='completed' WHERE id = ${transactionId} `);
+                 const [result] = await connection.execute(`Update  Transactions  set upi_transaction_id = ? , status ='completed' WHERE id = ? ` ,
+                 [UTRID,transactionId]
+                 );
                  
                  res.status(201).json( "Withdrawal Request Updated Successfully" );
              } catch (error) {
