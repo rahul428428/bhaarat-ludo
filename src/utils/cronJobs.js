@@ -172,7 +172,7 @@ const entryFees = [50,80,100,120,140,150,200, 180,120,140,150,200,250,350,350,35
 const createIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
 const deleteIntervals = [2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000, 2000, 2500, 3000, 3500, 4000, 4500, 5000, 6000, 7000];
 
-const delaycIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
+const delayIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
 
 
 const creatorsID = [19, 20, 21, 22,23, 24, 25,26, 27, 28, 29];
@@ -200,60 +200,54 @@ function getNextCreatorID() {
 async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
-      
-      const randomDelay = getRandomElement(delaycIntervals);
+      const randomDelay = getRandomElement(delayIntervals);
       await delay(randomDelay);
 
-     
+      const connection = await connectToDatabase();
+      try {
+        const [results] = await connection.execute(`SELECT * FROM Challenges WHERE status = ?`, ['active']);
+        const count = results.length;
 
-     const connection = await connectToDatabase();
-     try {
-     
-     const [results] =  await connection.execute(`SELECT * FROM Challenges WHERE status = 'active'`);
+        console.log("debug create challenge in cronJOb", results, count);
 
-     const count = results.length;
+        if (count < 4) {
+          const creator_id = getNextCreatorID();
+          const creator_username = getRandomElement(names);
+          const avatar = getRandomElement(avatars);
+          const entry_fee = getRandomElement(entryFees);
+          const prize_money = 2 * 0.95 * entry_fee;
 
-     console.log("debug create challenge in cronJOb",results,count);
-   
-       if (count < 4 ) {
-        const creator_id = getNextCreatorID();
-        const creator_username = getRandomElement(names);
-        const avatar = getRandomElement(avatars);
-        const entry_fee = getRandomElement(entryFees);
-        const prize_money = 2 * 0.95 * entry_fee;
-        
-        
-        const [result] =  await connection.execute(`INSERT INTO Challenges (creator_id, creator_username, avatar, entry_fee, prize_money) VALUES (${creator_id}, '${creator_username}', '${avatar}', ${entry_fee}, ${prize_money})`);
-  
-        const challenge_id = result.insertId;
-        createdChallengesQueue.push(challenge_id);
-        console.log('Challenge created with ID:', challenge_id);
-  
-        const newChallenge = {
-          challenge_id,
-          creator_id,
-          creator_username,
-          entry_fee,
-          prize_money,
-          avatar,
-        };
+          const [result] = await connection.execute(
+            `INSERT INTO Challenges (creator_id, creator_username, avatar, entry_fee, prize_money) VALUES (?, ?, ?, ?, ?)`,
+            [creator_id, creator_username, avatar, entry_fee, prize_money]
+          );
 
-        
-        if (io) {
-          io.emit('newChallenge', newChallenge); // Emit event
+          const challenge_id = result.insertId;
+          createdChallengesQueue.push(challenge_id);
+          console.log('Challenge created with ID:', challenge_id);
+
+          const newChallenge = {
+            challenge_id,
+            creator_id,
+            creator_username,
+            entry_fee,
+            prize_money,
+            avatar,
+          };
+
+          if (io) {
+            io.emit('newChallenge', newChallenge); // Emit event
+          }
+          resolve();
+        } else {
+          resolve();
         }
-        resolve();
-       
-       } else {
-        resolve();
-     }
-
-     } catch (error) {
+      } catch (error) {
         console.error('Error creating challenge:', error);
         reject(error);
-     } finally {
+      } finally {
         await connection.end();
-     }
+      }
     });
   }).catch(err => console.error(err));
 }
@@ -264,7 +258,7 @@ async function deleteChallenge(io) {
     return new Promise(async (resolve, reject) => {
       if (createdChallengesQueue.length > 0) {
         const challenge_id = createdChallengesQueue.shift();
-        const randomDelay =  getRandomElement(delaycIntervals);
+        const randomDelay =  getRandomElement(delayIntervals);
         
         await delay(randomDelay);
 

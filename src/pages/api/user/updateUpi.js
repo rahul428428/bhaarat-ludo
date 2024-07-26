@@ -14,14 +14,14 @@ export default authMiddleware( async function handler(req, res) {
       return res.status(400).json({ message: 'Missing required Feilds' });
     }
 
-    const user = await getUserByUserId(userId);
+    // const user = await getUserByUserId(userId);
    
-    const name1 =  FullName.replace(/\s+/g, '').toLowerCase();
-    const name2 = user.name.replace(/\s+/g, '').toLowerCase();
+    // const name1 =  FullName.replace(/\s+/g, '').toLowerCase();
+    // const name2 = user.name.replace(/\s+/g, '').toLowerCase();
    
-    if(!name1.includes(name2)){
-        return res.status(400).json({message: 'UPI Id Bank Name Does not match With your KYC Name'})
-    }
+    // if(!name1.includes(name2)){
+    //     return res.status(400).json({message: 'UPI Id Bank Name Does not match With your KYC Name'})
+    // }
   
     const connection = await connectToDatabase();
     
