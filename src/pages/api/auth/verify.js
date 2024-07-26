@@ -16,7 +16,7 @@ export default async function handler(req, res) {
   const { phone_number, otp } = req.body;
   const customer_id = process.env.C_ID;
   const auth_token =  process.env.AUTH_TOKEN;
-
+   
   try {
     const user = await getUserByPhoneNumber(phone_number);
 
@@ -26,7 +26,6 @@ export default async function handler(req, res) {
      
     const verificationId = user.secret_key;
 
-    console.log(" print secretKey of user",verificationId);
 
     // validate otp api call
     axios.get(`https://cpaas.messagecentral.com/verification/v2/verification/validateOtp?countryCode=91&mobileNumber=${phone_number}&verificationId=${verificationId}&customerId=${customer_id}&code=${otp}`,
@@ -75,7 +74,10 @@ export default async function handler(req, res) {
       expiresIn: '24h', // Token expires after 24 hours
     });
 
-    res.status(200).json({ token,user });
+    // Remove the "Address" and "image_base64" fields from the user object
+const { address,secret_key, image_base64,created_at,updated_at, ...userWithoutSensitiveFields } = user;
+
+    res.status(200).json({ token, user: userWithoutSensitiveFields });
   } catch (error) {
     console.error('Verification error:', error);
     res.status(500).json({ message: 'Internal Server Error' });

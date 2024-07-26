@@ -7,9 +7,9 @@ import authMiddleware from "src/utils/authMiddleware";
 export default authMiddleware( async function handler(req, res) {
   if (req.method === 'POST') {
     const { userId } = req.query;
-    const {FullName , adhaar_no } = req.body
+    const {FullName , adhaar_no , imageBase64 ,Address } = req.body
 
-    if (!userId || !FullName || !adhaar_no ) {
+    if (!userId || !FullName || !adhaar_no || !Address || !imageBase64) {
       return res.status(400).json({ message: 'Missing required Feilds' });
     }
 
@@ -17,7 +17,7 @@ export default authMiddleware( async function handler(req, res) {
     
     try {
       
-     const result =   await connection.execute(`UPDATE Users SET aadhar = ${adhaar_no} , name = '${FullName}' , is_Verified = TRUE  WHERE user_id =${userId} `);
+     const result =   await connection.execute(`UPDATE Users SET aadhar = ${adhaar_no} , name = '${FullName}' , address ='${Address}' , image_base64 = '${imageBase64}' , is_Verified = TRUE  WHERE user_id =${userId} `);
 
       res.status(200).json("user kyc updated" ,result);
     } catch (error) {

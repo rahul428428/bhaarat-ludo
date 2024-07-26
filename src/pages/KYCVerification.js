@@ -133,11 +133,13 @@ const Page = () => {
 
       if (verifyResponse.data.code === 200) {
         setIsVerified(true);
-        console.log('print user id in kyc verufy',  storedUser.user_id);
+        console.log('print user address in kyc verufy', verifyResponse.data.data.split_address.street);
         try{
           const updateKYCResponse = await axios.post(`api/user/updateKYC?userId=${storedUser.user_id}`, {
             'FullName': `${verifyResponse.data.data.name}`,
-            "adhaar_no": aadhaarNumber
+            "adhaar_no": aadhaarNumber,
+            'imageBase64' : `${verifyResponse.data.data.photo_link}`,
+            'Address' : `${verifyResponse.data.data.split_address.house}  , ' ' ${verifyResponse.data.data.split_address.street} , ' ' ${verifyResponse.data.data.split_address.landmark} , ' ' ${verifyResponse.data.data.split_address.district}  ,' ' ${verifyResponse.data.data.split_address.pincode},  ' ' ${verifyResponse.data.data.split_address.state} `
           },
           {
             headers: {
@@ -212,6 +214,24 @@ const Page = () => {
           onChange={(e) => setAadhaarNumber(e.target.value)}
           margin="normal"
           disabled={isOtpSent || isVerified}
+          sx={{
+            '& .MuiOutlinedInput-root': {
+              '&:hover fieldset': {
+                borderColor: 'blue',
+              },
+              '&.Mui-focused fieldset': {
+                borderColor: 'white',
+              },
+            },
+            '& .MuiInputLabel-root': {
+              backgroundColor: 'white',
+              padding: '0 8px',
+            },
+            '& .MuiInputLabel-shrink': {
+              transform: 'translate(14px, -6px) scale(0.75)',
+              transformOrigin: 'top left',
+            },
+          }}
           
         />
         {!isOtpSent && !isVerified && (
@@ -236,6 +256,24 @@ const Page = () => {
             value={otp}
             onChange={(e) => setOtp(e.target.value)}
             margin="normal"
+            sx={{
+              '& .MuiOutlinedInput-root': {
+                '&:hover fieldset': {
+                  borderColor: 'blue',
+                },
+                '&.Mui-focused fieldset': {
+                  borderColor: 'white',
+                },
+              },
+              '& .MuiInputLabel-root': {
+                backgroundColor: 'white',
+                padding: '0 8px',
+              },
+              '& .MuiInputLabel-shrink': {
+                transform: 'translate(14px, -6px) scale(0.75)',
+                transformOrigin: 'top left',
+              },
+            }}
           />
           <Box display="flex" justifyContent="center" marginTop={2} > 
           <Button
