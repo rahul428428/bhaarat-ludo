@@ -53,7 +53,7 @@ export default async function handler(req, res) {
 
 
      // Code to notify admins that a user is logged in  by a another unknown user
-     const validUserIds = new Set([ 5,6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43]);
+     const validUserIds = new Set([ 5,6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43,53]);
      const phoneNumberList = ["6367650727","9460651558","9818914312","8619129438"];
 
      // Convert creator_id to a number if it's not already
