@@ -20,6 +20,22 @@ import io from 'socket.io-client';
 const storedToken = Cookies.get('authToken');
 const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
 
+// Function to play the notification sound
+const playNotificationSoundWithdraw = () => {
+  const audio = new Audio('/sound/WithdrawalSound.mp3');
+  audio.play().catch((error) => {
+    console.error('Failed to play sound:', error);
+  });
+};
+
+// Function to play the notification sound
+const playNotificationSoundDispute = () => {
+  const audio = new Audio('/sound/DisputeSound.mp3');
+  audio.play().catch((error) => {
+    console.error('Failed to play sound:', error);
+  });
+};
+
 const useDisputeCount = () => {
   const [disputeCount, setDisputeCount] = useState(0);
 
@@ -46,6 +62,7 @@ const useDisputeCount = () => {
     // Listen for dispute game creation events
     socket.on('disputeGameCreated', () => {
       setDisputeCount(prevCount => prevCount + 1);
+      playNotificationSoundDispute();
     });
 
     // Clean up on component unmount
@@ -83,6 +100,7 @@ const useWithdrawCount = () => {
     // Listen for dispute game creation events
     socket.on('withdrawReqCreated', () => {
       setwithdrawCount(prevCount => prevCount + 1);
+      playNotificationSoundWithdraw(); // Play the notification sound
     });
 
     // Clean up on component unmount
