@@ -17,7 +17,8 @@ export default authAdminMiddleware( async function handler(req, res) {
                  FROM GameSessions gs
                  JOIN Users u1 ON gs.creator_id = u1.user_id
                  JOIN Users u2 ON gs.opponent_id = u2.user_id
-                 WHERE gs.session_status = 'dispute'`
+                 WHERE gs.session_status = ?`,
+                ['dispute']
             );
            const count = GameSessions.length;
             res.status(200).json(count);

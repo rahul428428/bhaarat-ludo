@@ -2,9 +2,8 @@
 
 import { connectToDatabase } from "src/database/db";
 import authAdminMiddleware from "src/utils/authAdminMiddleware";
- 
 
-export default authAdminMiddleware( async function handler(req, res) {
+export default authAdminMiddleware(async function handler(req, res) {
     if (req.method === 'GET') {
 
         const connection = await connectToDatabase();
@@ -17,9 +16,10 @@ export default authAdminMiddleware( async function handler(req, res) {
                  FROM GameSessions gs
                  JOIN Users u1 ON gs.creator_id = u1.user_id
                  JOIN Users u2 ON gs.opponent_id = u2.user_id
-                 WHERE gs.session_status = 'dispute'`
+                 WHERE gs.session_status = ?`,
+                ['dispute']
             );
-           
+
             res.status(200).json(GameSessions);
         } catch (error) {
             res.status(500).json({ message: error.message });

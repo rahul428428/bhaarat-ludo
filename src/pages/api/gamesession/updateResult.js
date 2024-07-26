@@ -93,7 +93,8 @@ export default authMiddleware( async function handler(req, res){
        
         // Get the game session by challenge_id
       const [gamesessionResults] = await connection.execute(
-        `SELECT * FROM GameSessions WHERE challenge_id = ${challengeId}`
+        `SELECT * FROM GameSessions WHERE challenge_id = ?`,
+        [challengeId[0]]
       );
  
     
@@ -117,19 +118,17 @@ export default authMiddleware( async function handler(req, res){
               res.status(403).json({ message: 'You Already Updated results' });
              }
             await connection.execute(
-              `UPDATE GameSessions SET creator_status = '${matchStatus}',
-               creator_screenshot_path = '${newScreenshotPath}' ,
-               creator_cancel_reason = '${cancelReason}'  WHERE challenge_id = ${challengeId}`       
-          );
+              `UPDATE GameSessions SET creator_status = ?,creator_screenshot_path = ? ,creator_cancel_reason = ?  WHERE challenge_id = ?`,
+               [matchStatus[0],newScreenshotPath,cancelReason[0] ,challengeId[0]]       
+            );
 
         } else if (userId == gamesession.opponent_id) {
             if(gamesession.opponent_status != null){
             res.status(403).json({ message: 'You Already Updated results' });
             }
             await connection.execute(
-              `UPDATE GameSessions SET opponent_status = '${matchStatus}',
-               opponent_screenshot_path = '${newScreenshotPath}' ,
-               opponent_cancel_reason = '${cancelReason}'  WHERE challenge_id = ${challengeId}`
+              `UPDATE GameSessions SET opponent_status = ?, opponent_screenshot_path = ? , opponent_cancel_reason = ?  WHERE challenge_id = ?`,
+            [matchStatus[0],newScreenshotPath,cancelReason[0],challengeId[0]]
           );
 
         } else {
@@ -138,23 +137,24 @@ export default authMiddleware( async function handler(req, res){
     
         // Fetch the updated session data
         const [updatedSessionResults] = await connection.execute(
-            `SELECT * FROM GameSessions WHERE challenge_id = ${challengeId}`
+            `SELECT * FROM GameSessions WHERE challenge_id = ?`,
+            [challengeId[0]]
         );
     
         const updatedSession = updatedSessionResults[0];
 
-        const [temp1] = await connection.execute(`SELECT * from Users WHERE user_id = '${updatedSession.creator_id}'`);
+        const [temp1] = await connection.execute(`SELECT * from Users WHERE user_id = ?`,[updatedSession.creator_id]);
         creator_wallet = temp1[0].wallet_balance;
         creator_withdrawal = temp1[0].withdrawal_balance;
     
-        const [temp2] = await connection.execute(`SELECT * from Users WHERE user_id = '${updatedSession.opponent_id}'`);
+        const [temp2] = await connection.execute(`SELECT * from Users WHERE user_id = ? `,[updatedSession.opponent_id]);
         opponent_wallet = temp2[0].wallet_balance;
         opponent_withdrawal = temp2[0].withdrawal_balance;
 
         // Handle the logic based on the new match status
         if (updatedSession.creator_status === 'win' && updatedSession.opponent_status === 'win') {
             await connection.execute(
-                `UPDATE GameSessions SET match_disputed = TRUE ,  session_status = 'dispute' WHERE challenge_id = ${challengeId}`
+                `UPDATE GameSessions SET match_disputed = TRUE ,  session_status = 'dispute' WHERE challenge_id = ?`,[challengeId[0]]
             );
             // Emit the event to all connected clients
             res.socket.server.io.emit('disputeGameCreated');
@@ -163,23 +163,25 @@ export default authMiddleware( async function handler(req, res){
             if (updatedSession.creator_status === 'win' && updatedSession.opponent_status === 'lose') {
             
               await connection.execute(
-                    `UPDATE GameSessions SET winner_id = ${updatedSession.creator_id} , session_status = 'completed' WHERE challenge_id = ${challengeId}`
+                    `UPDATE GameSessions SET winner_id = ? , session_status = 'completed' WHERE challenge_id = ?`,
+                    [updatedSession.creator_id,challengeId[0]]
                 );
                  
                 await connection.execute(
-                  `UPDATE Users SET withdrawal_balance = withdrawal_balance + ${updatedSession.prize} WHERE user_id = ${updatedSession.creator_id}` 
+                  `UPDATE Users SET withdrawal_balance = withdrawal_balance + ? WHERE user_id = ?`,
+                [updatedSession.prize,updatedSession.creator_id] 
                 );
                   
                 if(creator_wallet < 0) {
                   await connection.execute(
-                    `UPDATE Users SET wallet_balance = 0   WHERE user_id = ${updatedSession.creator_id}` 
+                    `UPDATE Users SET wallet_balance = 0   WHERE user_id = ?`,[updatedSession.creator_id] 
                   );
                   creator_wallet = 0;
                 }  
 
                 if(opponent_wallet<0) {
                   await connection.execute(
-                    `UPDATE Users SET wallet_balance = 0   WHERE user_id = ${updatedSession.opponent_id}` 
+                    `UPDATE Users SET wallet_balance = 0   WHERE user_id = ?`,[updatedSession.opponent_id] 
                   );
                   opponent_wallet =0;
                 }
@@ -188,11 +190,13 @@ export default authMiddleware( async function handler(req, res){
 
                 // sync with usersession table
                 await connection.execute(
-                  `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ${updatedSession.creator_id}` 
+                  `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ?`,
+                  [updatedSession.creator_id] 
                 );
 
                 await connection.execute(
-                  `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ${updatedSession.opponent_id}` 
+                  `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ?`,
+                  [updatedSession.opponent_id] 
                 );
                 
                 creator_withdrawal = creator_withdrawal + updatedSession.prize;
@@ -214,33 +218,37 @@ export default authMiddleware( async function handler(req, res){
   
               
                await connection.execute(
-                `UPDATE GameSessions SET winner_id = ${updatedSession.opponent_id} , session_status = 'completed' WHERE challenge_id = ${challengeId}`
+                `UPDATE GameSessions SET winner_id = ? , session_status = 'completed' WHERE challenge_id = ?`,
+                [updatedSession.opponent_id,challengeId[0]]
                 );
                await connection.execute(
-                `UPDATE Users SET withdrawal_balance = withdrawal_balance + ${updatedSession.prize} WHERE user_id = ${updatedSession.opponent_id}` 
+                `UPDATE Users SET withdrawal_balance = withdrawal_balance + ? WHERE user_id = ?`,
+                [updatedSession.prize,updatedSession.opponent_id] 
                );
 
                if(creator_wallet < 0) {
                 await connection.execute(
-                  `UPDATE Users SET wallet_balance = 0   WHERE user_id = ${updatedSession.creator_id}` 
+                  `UPDATE Users SET wallet_balance = 0   WHERE user_id = ?`,[updatedSession.creator_id] 
                 );
                 creator_wallet=0;
               }  
 
               if(opponent_wallet<0) {
                 await connection.execute(
-                  `UPDATE Users SET wallet_balance = 0   WHERE user_id = ${updatedSession.opponent_id}` 
+                  `UPDATE Users SET wallet_balance = 0   WHERE user_id = ?`,[updatedSession.opponent_id] 
                 );
                 creator_wallet=0;
               }
 
               // sync with usersessions table
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ${updatedSession.creator_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ?`,
+                [updatedSession.creator_id] 
               );
 
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ${updatedSession.opponent_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ?`,
+                [updatedSession.opponent_id] 
               );
 
                opponent_withdrawal = opponent_withdrawal + updatedSession.prize;
@@ -260,7 +268,8 @@ export default authMiddleware( async function handler(req, res){
 
             } else if (updatedSession.creator_status === 'win' && updatedSession.opponent_status === 'cancel') {
               await connection.execute(
-               `UPDATE GameSessions SET  match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ${challengeId}`
+               `UPDATE GameSessions SET  match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ?`,
+               [challengeId[0]]
                );
 
                // Emit the event to all connected clients
@@ -268,7 +277,8 @@ export default authMiddleware( async function handler(req, res){
 
             } else if (updatedSession.creator_status === 'cancel' && updatedSession.opponent_status === 'win') {
               await connection.execute(
-               `UPDATE GameSessions SET match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ${challengeId}`
+               `UPDATE GameSessions SET match_disputed = TRUE , session_status = 'dispute' WHERE challenge_id = ?`,
+               [challengeId[0]]
                );    
 
                // Emit the event to all connected clients
@@ -276,15 +286,18 @@ export default authMiddleware( async function handler(req, res){
             }  
              else if (updatedSession.creator_status === 'lose' && updatedSession.opponent_status === 'lose') {
                 await connection.execute(
-                    `UPDATE GameSessions SET session_status = 'completed'  WHERE challenge_id = ${challengeId}`
+                    `UPDATE GameSessions SET session_status = 'completed'  WHERE challenge_id = ?`,
+                    [challengeId[0]]
                 );
                 // sync with usersessions table
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ${updatedSession.creator_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ?`,
+                [updatedSession.creator_id] 
               );
 
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ${updatedSession.opponent_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ?`,
+                [updatedSession.opponent_id] 
               );
 
               // First emit
@@ -301,13 +314,15 @@ export default authMiddleware( async function handler(req, res){
                        (updatedSession.creator_status === 'cancel' && updatedSession.opponent_status === 'lose') ){
 
               await connection.execute(
-                `UPDATE GameSessions SET   session_status = 'cancelled' , opponent_cancel_reason = '${cancelReason}' WHERE challenge_id = ${challengeId}`
+                `UPDATE GameSessions SET   session_status = 'cancelled' , opponent_cancel_reason = ? WHERE challenge_id = ?`,
+                [cancelReason[0],challengeId[0]]
               );
                
               if(creator_wallet > 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
-                  `UPDATE Users SET  wallet_balance = ${creator_wallet} + ${refund}  WHERE user_id = ${gamesession.creator_id}`
+                  `UPDATE Users SET  wallet_balance = ? + ?  WHERE user_id = ?`,
+                  [creator_wallet,refund,gamesession.creator_id]
                 );
                 creator_wallet = creator_wallet + refund;  // for emmiting on socket for real time update of balance
               }
@@ -315,7 +330,8 @@ export default authMiddleware( async function handler(req, res){
               if(creator_wallet < 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
-                  `UPDATE Users SET  wallet_balance = ${creator_wallet} + ${refund} , withdrawal_balance = withdrawal_balance - ${creator_wallet}   WHERE user_id = ${gamesession.creator_id}`
+                  `UPDATE Users SET  wallet_balance = ? + ? , withdrawal_balance = withdrawal_balance - ?   WHERE user_id = ?`,
+                  [creator_wallet,refund,creator_wallet,gamesession.creator_id]
                 );
                 creator_withdrawal = creator_withdrawal - creator_wallet;
                 creator_wallet = creator_wallet + refund;
@@ -324,7 +340,9 @@ export default authMiddleware( async function handler(req, res){
               if(opponent_wallet  > 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
-                  `UPDATE Users SET  wallet_balance = ${opponent_wallet} + ${refund}   WHERE user_id = ${gamesession.opponent_id}`
+                  `UPDATE Users SET  wallet_balance = ? + ?  WHERE user_id = ?`,
+                  [opponent_wallet,refund,gamesession.opponent_id]
+
                 );
                 opponent_wallet = opponent_wallet + refund;
               }  
@@ -332,7 +350,8 @@ export default authMiddleware( async function handler(req, res){
               if(opponent_wallet  < 0) {
                 const refund = gamesession.fee;
                 await connection.execute(
-                  `UPDATE Users SET  wallet_balance = ${opponent_wallet} + ${refund} , withdrawal_balance = withdrawal_balance - ${opponent_wallet}   WHERE user_id = ${gamesession.opponent_id}`
+                  `UPDATE Users SET  wallet_balance = ? + ? , withdrawal_balance = withdrawal_balance - ?   WHERE user_id = ?`,
+                  [opponent_wallet,refund,opponent_wallet,gamesession.opponent_id]
                 );
                 opponent_withdrawal = opponent_withdrawal - opponent_wallet;
                 opponent_wallet = opponent_wallet + refund;
@@ -347,11 +366,13 @@ export default authMiddleware( async function handler(req, res){
 
               // sync with usersessions table
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id = ${updatedSession.creator_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id = NULL , is_accepted =NULL  WHERE user_id =?`,
+                [updatedSession.creator_id] 
               );
 
               await connection.execute(
-                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ${updatedSession.opponent_id}` 
+                `UPDATE UserSessions SET mychallenge = NULL, myopponent = NULL, running_challenge_id = NULL , active_challenge_id =NULL , is_accepted = NULL  WHERE user_id = ?`,
+                [updatedSession.opponent_id] 
               );
               
              // First emit

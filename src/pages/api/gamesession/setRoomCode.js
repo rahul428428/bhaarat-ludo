@@ -41,19 +41,25 @@ export default authMiddleware(async function handler(req, res) {
         return res.status(403).json({ message: 'User is not the creator of the game session' });
       }
 
-      const [rows] = await connection.execute('SELECT room_code FROM GameSessions WHERE challenge_id = ?', [challengeId]);
-     
-      if(rows[0].room_code){
-        return res.status(403).json({message :'Room Code already updated'});
+      // Check if the room code has already been updated
+      const [rows] = await connection.execute(
+        'SELECT room_code FROM GameSessions WHERE challenge_id = ?',
+        [challengeId]
+      );
+
+      if (rows[0].room_code) {
+        return res.status(403).json({ message: 'Room code already updated' });
       }
 
       // Update the room code
       await connection.execute(
-        `UPDATE GameSessions SET room_code = '${roomcode}' WHERE challenge_id = ${challengeId} `);
+        'UPDATE GameSessions SET room_code = ? WHERE challenge_id = ?',
+        [roomcode, challengeId]
+      );
 
       // Emit event using socket.io
       res.socket.server.io.emit('roomCodeUpdated', { challengeId, roomcode });
-    
+
       res.status(200).json({ message: 'Room code updated successfully' });
     } catch (error) {
       res.status(500).json({ message: error.message });

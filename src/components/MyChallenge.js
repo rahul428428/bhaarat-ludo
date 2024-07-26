@@ -140,7 +140,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
 
     // Function to play the notification sound
     const playNotificationSound = () => {
-      const audio = new Audio('/sound/matchFoundSound.mp3');
+      const audio = new Audio('/sound/roomCodeSound.mp3');
       audio.play().catch((error) => {
         console.error('Failed to play sound:', error);
       });

@@ -29,85 +29,94 @@ export default authMiddleware(async function handler(req, res) {
     
   
     try {
-      
       // Start transaction
       await connection.beginTransaction();
-
+    
       // Validate request body
       if (!challenge_id || !creator_id || !opponent_id || !creator_username || !opponent_username || fee == null || prize == null) {
         return res.status(400).json({ message: 'Missing required fields' });
       }
-
-       // check if the requesting user deleted the challenge request then dont allow further this api to create game session
-     const [chRequest] = await connection.execute(`SELECT * FROM ChallengeRequest where challenge_id = ${challenge_id}   AND status='pending' `);
-
-      if(chRequest.length == 0){
-        return res.status(400).json({ message: 'challenge request deleted' });
+    
+      // Check if the requesting user deleted the challenge request then don't allow further this API to create game session
+      const [chRequest] = await connection.execute(
+        `SELECT * FROM ChallengeRequest WHERE challenge_id = ? AND status = 'pending'`,
+        [challenge_id]
+      );
+    
+      if (chRequest.length === 0) {
+        return res.status(400).json({ message: 'Challenge request deleted' });
       }
-         
+    
       const [sessions] = await connection.execute(
         `SELECT creator_id FROM GameSessions WHERE challenge_id = ?`,
         [challenge_id]
       );
-
+    
       if (sessions.length !== 0) {
-        return res.status(400).json({ message: 'Game session Already created for this challenge' });
+        return res.status(400).json({ message: 'Game session already created for this challenge' });
       }
-
+    
       // Insert the new game session
       const [result] = await connection.execute(
         `INSERT INTO GameSessions 
-        (challenge_id, creator_id, opponent_id, creator_username, opponent_username, creator_avatar ,opponent_avatar, fee, prize) 
-        VALUES (${challenge_id}, ${creator_id}, ${opponent_id}, '${creator_username}' , '${opponent_username}' , '${creator_avatar}' , '${opponent_avatar}', ${fee} , ${prize})`);
-   
-       // deduct fee for match and update wallet
-      await connection.execute(
-        `UPDATE Users SET wallet_balance = ? , withdrawal_balance = ?  WHERE user_id = ?`,
-        [creatorUpdatedWallet,creatorWithdrawBal,creator_id] 
+        (challenge_id, creator_id, opponent_id, creator_username, opponent_username, creator_avatar, opponent_avatar, fee, prize) 
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [challenge_id, creator_id, opponent_id, creator_username, opponent_username, creator_avatar, opponent_avatar, fee, prize]
       );
-
+    
+      // Deduct fee for match and update wallet
       await connection.execute(
-        `UPDATE Users SET wallet_balance = ? , withdrawal_balance = ?  WHERE user_id = ?`,
-        [opponentUpdatedWallet,opponentWithdrawBal,opponent_id] 
+        `UPDATE Users SET wallet_balance = ?, withdrawal_balance = ? WHERE user_id = ?`,
+        [creatorUpdatedWallet, creatorWithdrawBal, creator_id]
       );
-
-
-
-       // Update the challenge status to 'accepted'
-       const [resultNew] = await connection.execute(`UPDATE ChallengeRequest SET status = 'accepted' WHERE challenge_id = ${challenge_id}`);
     
-       const[sessionResult] = await connection.execute(`UPDATE UserSessions SET is_accepted = TRUE WHERE user_id = ${creator_id} `);
-   
-       if (resultNew.affectedRows === 0 && sessionResult.affectedRows===0) {
-           return res.status(404).json({ message: 'Challenge not found' });
-       }
-   
+      await connection.execute(
+        `UPDATE Users SET wallet_balance = ?, withdrawal_balance = ? WHERE user_id = ?`,
+        [opponentUpdatedWallet, opponentWithdrawBal, opponent_id]
+      );
     
-   
-       // update isAccepted true for oppponent user
-      await connection.execute( `UPDATE UserSessions SET active_challenge_id = ${challenge_id}, is_accepted = TRUE WHERE user_id = ${opponent_id}` );
-      
-       // Emit event to notify the user
-       res.socket.server.io.emit('challengeAccepted', { challengeId : challenge_id , opponentId: opponent_id });
-       
-      // Emit event to notify the user for balance update
-      res.socket.server.io.emit('balanceUpdate', { userId : creator_id , totalbal : creatorUpdatedWallet + creatorWithdrawBal});
-      res.socket.server.io.emit('balanceUpdate', { userId : opponent_id , totalbal : opponentUpdatedWallet + opponentWithdrawBal});
-      
-      const newRunningChallenge = {
-                    challenge_id,
-                    creator_username,
-                    opponent_username,
-                    creator_avatar,
-                    opponent_avatar,
-                    fee,
-                    prize,    
-                  };
-
+      // Update the challenge status to 'accepted'
+      const [resultNew] = await connection.execute(
+        `UPDATE ChallengeRequest SET status = 'accepted' WHERE challenge_id = ?`,
+        [challenge_id]
+      );
+    
+      const [sessionResult] = await connection.execute(
+        `UPDATE UserSessions SET is_accepted = TRUE WHERE user_id = ?`,
+        [creator_id]
+      );
+    
+      if (resultNew.affectedRows === 0 || sessionResult.affectedRows === 0) {
+        return res.status(404).json({ message: 'Challenge not found' });
+      }
+    
+      // Update isAccepted to true for opponent user
+      await connection.execute(
+        `UPDATE UserSessions SET active_challenge_id = ?, is_accepted = TRUE WHERE user_id = ?`,
+        [challenge_id, opponent_id]
+      );
+    
       // Commit transaction
-      await connection.commit();             
-
-      res.socket.server.io.emit('newRunningGameSesions' ,newRunningChallenge);
+      await connection.commit();
+    
+      // Emit event to notify the user
+      res.socket.server.io.emit('challengeAccepted', { challengeId: challenge_id, opponentId: opponent_id });
+    
+      // Emit event to notify the user for balance update
+      res.socket.server.io.emit('balanceUpdate', { userId: creator_id, totalbal: creatorUpdatedWallet + creatorWithdrawBal });
+      res.socket.server.io.emit('balanceUpdate', { userId: opponent_id, totalbal: opponentUpdatedWallet + opponentWithdrawBal });
+    
+      const newRunningChallenge = {
+        challenge_id,
+        creator_username,
+        opponent_username,
+        creator_avatar,
+        opponent_avatar,
+        fee,
+        prize,
+      };
+    
+      res.socket.server.io.emit('newRunningGameSesions', newRunningChallenge);
       res.status(201).json({ message: 'Game session created successfully', session_id: result.insertId });
     } catch (error) {
       await connection.rollback();

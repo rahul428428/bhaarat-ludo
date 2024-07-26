@@ -505,6 +505,13 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
     const [isPostResultDisabled, setIsPostResultDisabled] = useState(false);
     const [isMatchStatusOptionsDisabled, setIsMatchStatusOptionsDisabled] = useState(false);
     
+    // Function to play the notification sound
+    const playNotificationSound = () => {
+      const audio = new Audio('/sound/matchFoundSound.mp3');
+      audio.play().catch((error) => {
+        console.error('Failed to play sound:', error);
+      });
+    };
 
   
     const storedToken = Cookies.get('authToken');
@@ -591,6 +598,7 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
           if (challenge_id == challengeId) {
             setRoomCode(roomcode);
             setIsRoomCodeSet(true);
+            playNotificationSound(); // Play the notification sound
           }
         });
     
