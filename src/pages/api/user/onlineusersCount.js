@@ -16,7 +16,7 @@ export default authAdminMiddleware( async function handler(req, res) {
          
         try {
             const [rows] = await connection.query('SELECT * FROM Users WHERE isOnline  = TRUE ');
-            const count = rows.length;
+            const count = rows.length-1;
             res.status(200).json(count);
         } catch (error) {
             res.status(500).json({ message: error.message });
