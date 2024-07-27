@@ -27,7 +27,9 @@ export default authMiddleware( async function handler(req, res) {
     
     try {
       
-     const result =   await connection.execute(`UPDATE Users SET upi_id = '${upiID}'   WHERE user_id =${userId} `);
+     const result =   await connection.execute(`UPDATE Users SET upi_id = ?   WHERE user_id = ? `,
+      [upiID,userId]
+     );
 
       res.status(200).json("UPI ID updated" );
     } catch (error) {

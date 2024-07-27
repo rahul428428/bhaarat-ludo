@@ -17,7 +17,9 @@ export default authMiddleware( async function handler(req, res) {
     
     try {
       
-     const result =   await connection.execute(`SELECT aadhar FROM Users  WHERE    aadhar = ${adhaar_no} `);
+     const result =   await connection.execute(`SELECT aadhar FROM Users  WHERE    aadhar = ? `,
+      [adhaar_no]
+     );
       if(result[0].length === 1){
         res.status(200).json({data: true});
       }

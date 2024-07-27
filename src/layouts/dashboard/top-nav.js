@@ -20,6 +20,7 @@ import axios from 'axios';
 import Cookies from 'js-cookie';
 import {useRouter} from 'next/router';
 import { Logo } from 'src/components/logo';
+import useUserStatus from 'src/hooks/useUserStatus';
 
 
 const SIDE_NAV_WIDTH = 280;
@@ -38,6 +39,7 @@ export const TopNav = (props) => {
   const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
   const [cash, setCash] = useState(0);
   const router = useRouter();
+  useUserStatus(storedUser.user_id,storedToken);
   useEffect(() => {
     const fetchBalance = async () => {
       try {

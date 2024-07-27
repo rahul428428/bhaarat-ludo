@@ -17,7 +17,9 @@ export default authMiddleware( async function handler(req, res) {
     
     try {
       
-     const result =   await connection.execute(`UPDATE Users SET aadhar = ${adhaar_no} , name = '${FullName}' , address ='${Address}' , image_base64 = '${imageBase64}' , is_Verified = TRUE  WHERE user_id =${userId} `);
+     const result =   await connection.execute(`UPDATE Users SET aadhar = ? , name = ? , address = ? , image_base64 = ? , is_Verified = TRUE  WHERE user_id = ? `,
+      [adhaar_no,FullName,Address,imageBase64,userId]
+     );
 
       res.status(200).json("user kyc updated" ,result);
     } catch (error) {

@@ -77,7 +77,8 @@ ADD COLUMN avatar VARCHAR(100),
 ADD COLUMN aadhar BIGINT(12),
 ADD COLUMN is_Verified BOOLEAN DEFAULT FALSE,
 ADD COLUMN upi_id VARCHAR(50)
-ADD COLUMN tokenVersion INT;
+ADD COLUMN tokenVersion INT,
+ADD COLUMN isOnline BOOLEAN default false;
 
 
 ALTER TABLE Challenges

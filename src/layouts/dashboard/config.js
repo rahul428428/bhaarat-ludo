@@ -12,6 +12,7 @@ import DisputeIcon from '@heroicons/react/24/solid/PuzzlePieceIcon';
 import RupeeIcon from '@heroicons/react/24/solid/CurrencyRupeeIcon';
 import DocIcon from '@heroicons/react/24/solid/DocumentCheckIcon';
 import PlayIcn from '@heroicons/react/24/solid/PlayIcon';
+import UsersIcon from '@heroicons/react/24/solid/UsersIcon';
 import { SvgIcon } from '@mui/material';
 import Cookies from 'js-cookie';
 import axios from 'axios';
@@ -112,9 +113,59 @@ const useWithdrawCount = () => {
   return withdrawCount;
 };
 
+const useOnlineUsersCount = () => {
+  const [usersCount, setusersCount] = useState(0);
+
+  useEffect(() => {
+    // Fetch initial count of disputed games
+    const fetchUsersCount = async () => {
+      try {
+        const response = await axios.get(`api/user/onlineusersCount?userId=${storedUser.user_id}`, {
+          headers: {
+            Authorization: `Bearer ${storedToken}`,
+          },
+        });
+        
+        setusersCount(response.data);
+      } catch (error) {
+        console.error('Error fetching dispute games count:', error);
+      }
+    };
+     
+    fetchUsersCount();
+
+    // Set up socket connection
+    const socket = io();
+   
+    socket.on('user-active', ({user}) => {
+      
+      if (user.user_id !== storedUser.user_id) {
+       
+        setusersCount(prevCount => prevCount + 1);
+        playNotificationSoundWithdraw(); // Play the notification sound
+      }
+    });
+
+    socket.on('user-inactive', ({userId}) => {
+      
+      if (userId!== storedUser.user_id) {
+        setusersCount(prevCount => prevCount - 1);
+      }
+    });
+
+    // Clean up on component unmount
+    return () => {
+      socket.disconnect();
+    };
+  }, [usersCount]);
+
+  return usersCount;
+};
+
 const items = () => {
   const disputeCount = useDisputeCount();
   const withdrawCount = useWithdrawCount();
+  const usersCount = useOnlineUsersCount();
   console.log('  dispute games count:',disputeCount);
   let itemsList = [
     {
@@ -214,6 +265,36 @@ const items = () => {
             )}
         </div>   
       )
+    },{
+      title: 'Online Users',
+      path: '/active-users',
+      icon: (
+        <div style={{ position: 'relative', display: 'inline-flex', alignItems: 'center' }}>
+          <SvgIcon fontSize="small" style={{ width: '24px', height: '24px' }}>
+            <UsersIcon style={{ width: '100%', height: '100%' }} />
+          </SvgIcon>
+          {usersCount > 0 && (
+            <span style={{
+              position: 'absolute',
+              top: '-4px', // Adjust as needed
+              right: '-4px', // Adjust as needed
+              fontSize: '0.75rem', // Adjust font size as needed
+              color: 'white', // Optional: Change color if needed
+              backgroundColor: 'green', // Optional: Ensure background for visibility
+              borderRadius: '50%',
+              width: '16px', // Adjust width as needed
+              height: '16px', // Adjust height as needed
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              textAlign: 'center',
+              lineHeight: '16px' // Align text vertically
+            }}>
+              {usersCount}
+            </span>
+            )}
+        </div>   
+      )
     },
     {
       title: 'How to Play',
@@ -273,7 +354,7 @@ const items = () => {
 
   // Remove the "Dispute Games" and "Withdrawals" items if not admin
   if (storedUser.role !== 'admin') {
-    itemsList = itemsList.filter(item => item.title !== 'Dispute Games' && item.title !== 'Withdrawals');
+    itemsList = itemsList.filter(item => item.title !== 'Dispute Games' && item.title !== 'Withdrawals' &&  item.title !=='Online Users' );
   }
 
   return itemsList;

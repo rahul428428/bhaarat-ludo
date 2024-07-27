@@ -12,13 +12,22 @@ import { createEmotionCache } from 'src/utils/create-emotion-cache';
 import 'simplebar-react/dist/simplebar.min.css';
 import { useEffect } from 'react';
 import { useRouter } from 'next/router';
+import io from 'socket.io-client';
+import Cookies from 'js-cookie';
+
+  
 
 const clientSideEmotionCache = createEmotionCache();
-
 const SplashScreen = () => null;
 
 const App = (props) => {
+
   const { Component, emotionCache = clientSideEmotionCache, pageProps } = props;
+
+  const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
+  const storedToken = Cookies.get('authToken');
+ 
+  
 
   useNProgress();
 
@@ -46,6 +55,37 @@ const App = (props) => {
     };
     fetchData();
   }, [router]);
+
+
+  // useEffect(() => {
+  //   const socket = io();
+
+  //   // Retrieve stored user data from cookies
+  //   const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
+
+  //   if (storedUser && storedUser.user_id) {
+  //     // Emit user-active event with storedUser data
+  //     socket.emit('user-active', storedUser);
+
+  //     const handleVisibilityChange = () => {
+  //       if (document.hidden) {
+  //         socket.emit('user-inactive', storedUser.user_id);
+  //       } else {
+  //         socket.emit('user-active', storedUser);
+  //       }
+  //     };
+
+  //     document.addEventListener('visibilitychange', handleVisibilityChange);
+
+  //     return () => {
+  //       socket.emit('user-inactive', storedUser.user_id);
+  //       document.removeEventListener('visibilitychange', handleVisibilityChange);
+  //       socket.disconnect();
+  //     };
+  //   }
+  // }, []);
+
+
 
   return (
     <CacheProvider value={emotionCache}>

@@ -20,7 +20,9 @@ export default authMiddleware( async function handler(req, res) {
     
     try {
       
-     const result =   await connection.execute(`UPDATE Users SET avatar = '${avatarPath}'   WHERE user_id =${userId} `);
+     const result =   await connection.execute(`UPDATE Users SET avatar = ?   WHERE user_id = ? `,
+      [avatarPath,userId]
+     );
 
       res.status(200).json("Avatar updated" );
     } catch (error) {
