@@ -142,8 +142,8 @@ const useOnlineUsersCount = () => {
       if (user.user_id !== storedUser.user_id) {
        
         setusersCount(prevCount => prevCount + 1);
-        playNotificationSoundWithdraw(); // Play the notification sound
       }
+      playNotificationSoundWithdraw(); // Play the notification sound
     });
 
     socket.on('user-inactive', ({userId}) => {
