@@ -133,13 +133,30 @@ const Page = () => {
 
       if (verifyResponse.data.code === 200) {
         setIsVerified(true);
-        console.log('print user address in kyc verufy', verifyResponse.data.data.split_address.street);
+        
+        const { split_address } = verifyResponse.data.data;
+        const { house, street, landmark, dist,subdist,po, pincode, state ,vtc} = split_address;
+      
+        let addressParts = [];
+      
+        if (house) addressParts.push(house);
+        if (street) addressParts.push(street);
+        if (landmark) addressParts.push(landmark);
+        if (vtc) addressParts.push(vtc);
+        if (po) addressParts.push(po);
+        if (dist) addressParts.push(dist);
+        if (subdist) addressParts.push(subdist);
+        if (state) addressParts.push(state);
+        if (pincode) addressParts.push(pincode);
+      
+        const address = addressParts.join(', ');
+
         try{
           const updateKYCResponse = await axios.post(`api/user/updateKYC?userId=${storedUser.user_id}`, {
             'FullName': `${verifyResponse.data.data.name}`,
             "adhaar_no": aadhaarNumber,
             'imageBase64' : `${verifyResponse.data.data.photo_link}`,
-            'Address' : `${verifyResponse.data.data.split_address.house}  , ' ' ${verifyResponse.data.data.split_address.street} , ' ' ${verifyResponse.data.data.split_address.landmark} , ' ' ${verifyResponse.data.data.split_address.district}  ,' ' ${verifyResponse.data.data.split_address.pincode},  ' ' ${verifyResponse.data.data.split_address.state} `
+            'Address' : address
           },
           {
             headers: {
