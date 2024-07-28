@@ -82,7 +82,7 @@ export const AuthProvider = (props) => {
    
 
     try {
-      isAuthenticated = window.sessionStorage.getItem('authenticated') === 'true';
+      isAuthenticated =  Cookies.get('authenticated') === 'true';
     } catch (err) {
       console.error(err);
     }
@@ -158,7 +158,7 @@ export const AuthProvider = (props) => {
 
   const signOut = () => {
     try {
-      window.sessionStorage.removeItem('authenticated');
+      Cookies.remove('authenticated');
       Cookies.remove('authToken');
       Cookies.remove('authUser');
     } catch (err) {
@@ -182,11 +182,13 @@ export const AuthProvider = (props) => {
 
       if (response.ok) {
         const { token ,user} = await response.json();
-        window.sessionStorage.setItem('authenticated', 'true');
+         
+
+        Cookies.set('authenticated', 'true',{ expires: 1, secure: true,  sameSite: 'Lax'});
 
        //use this for localhost for local development otherwise you will be logout on each page refresh
-        Cookies.set('authToken', token,{ secure: true,  sameSite: 'Lax'});
-        Cookies.set('authUser', JSON.stringify(user),{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authToken', token,{ expires: 1,  secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(user),{ expires: 1, secure: true,  sameSite: 'Lax'});
 
      // Replace the below for production for https protocol
      // Cookies.set('authToken', token, { httpOnly: true, secure: true });

@@ -96,7 +96,7 @@ const Page = () => {
          
         console.log("responde is",response);
         storedUser.upi_id = upiID;
-        Cookies.set('authUser', JSON.stringify(storedUser),{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(storedUser),{ expires: 1, secure: true,  sameSite: 'Lax'});
         setDialogMessage(response.data);
         setDialogOpen(true);
         setIsEditingUpi(false);

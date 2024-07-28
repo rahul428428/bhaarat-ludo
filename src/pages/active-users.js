@@ -33,6 +33,7 @@ const Page = () => {
         setLoading(false);
       } catch (error) {
         if(  (error.response.status == 401) ){
+          Cookies.remove('authenticated');
           Cookies.remove('authToken');
           Cookies.remove('authUser');
           router.push('/auth/login');

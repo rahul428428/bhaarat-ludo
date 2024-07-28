@@ -150,7 +150,7 @@ const Page = () => {
         storedUser.name = verifyResponse.data.data.name;
         storedUser.is_Verified = 1;
         storedUser.aadhar = aadhaarNumber;
-        Cookies.set('authUser', JSON.stringify(storedUser),{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(storedUser),{ expires: 1, secure: true,  sameSite: 'Lax'});
         router.push(`/`);
         }
         catch (error) {

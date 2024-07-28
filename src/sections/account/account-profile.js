@@ -105,7 +105,7 @@ export const AccountProfile = () => {
       if (response.status === 200) {
         // Update the cookie with the new avatar
         const updatedUser = { ...storedUser, avatar: `/assets/avatars/${avatar}` };
-        Cookies.set('authUser', JSON.stringify(updatedUser),{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(updatedUser),{ expires: 1, secure: true,  sameSite: 'Lax'});
       }
     } catch (error) {
       console.error('Error updating avatar:', error);
@@ -134,7 +134,7 @@ export const AccountProfile = () => {
       if (response.status === 200) {
         // Update the cookie with the new username
         const updatedUser = { ...storedUser, username: newUsername };
-        Cookies.set('authUser', JSON.stringify(updatedUser),{ secure: true,  sameSite: 'Lax'});
+        Cookies.set('authUser', JSON.stringify(updatedUser),{ expires: 1,secure: true,  sameSite: 'Lax'});
         // Update the displayed username
         setCurrentUsername(newUsername);
       }
