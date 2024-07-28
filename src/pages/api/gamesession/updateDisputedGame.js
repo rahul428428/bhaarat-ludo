@@ -73,10 +73,10 @@ export default authAdminMiddleware(async function handler(req, res) {
       }
 
       // Penalty to opponent for updating wrong result
-      await connection.execute(
-        `UPDATE Users SET wallet_balance = wallet_balance - 50 WHERE user_id = ?`, 
-        [opponent_id]
-      );
+      // await connection.execute(
+      //   `UPDATE Users SET wallet_balance = wallet_balance - 50 WHERE user_id = ?`, 
+      //   [opponent_id]
+      // );
 
     } else if (winnerId === opponent_id) {
       creator_status = 'lose';
@@ -102,10 +102,10 @@ export default authAdminMiddleware(async function handler(req, res) {
       }
 
       // Penalty to creator for updating wrong result
-      await connection.execute(
-        `UPDATE Users SET wallet_balance = wallet_balance - 50 WHERE user_id = ?`, 
-        [creator_id]
-      );
+      // await connection.execute(
+      //   `UPDATE Users SET wallet_balance = wallet_balance - 50 WHERE user_id = ?`, 
+      //   [creator_id]
+      // );
     } else {
       return res.status(400).json({ message: 'Winner ID does not match any participant.' });
     }
