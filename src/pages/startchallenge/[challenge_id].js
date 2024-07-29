@@ -241,6 +241,21 @@ const CancelReasonInput = styled.textarea`
   border-radius: 5px;
 `;
  
+// Custom styled components for the notification dialog
+const NotificationDialog = styled(Dialog)`
+  .MuiPaper-root {
+    background: linear-gradient(to bottom, #f7f7f7, #fff);
+  }
+`;
+
+const NotificationDialogTitle = styled(DialogTitle)`
+  color: BLUE;
+`;
+
+const NotificationDialogContentText = styled(DialogContentText)`
+  color: red;
+`;
+
 
 const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,opponent_avatar,fee, prize }) => {
     return (
@@ -505,6 +520,9 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
     const [isPostResultDisabled, setIsPostResultDisabled] = useState(false);
     const [isMatchStatusOptionsDisabled, setIsMatchStatusOptionsDisabled] = useState(false);
     
+    // Notification dialog state
+    const [openNotification, setOpenNotification] = useState(true);
+
     // Function to play the notification sound
     const playNotificationSound = () => {
       const audio = new Audio('/sound/matchFoundSound.mp3');
@@ -750,8 +768,8 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
             <RuleItem>Record every game while playing.</RuleItem>
             <RuleItem>Ensure Upload the Winning Screenshot with room code </RuleItem>
             <RuleItem>For cancellation of game, video proof is necessary.</RuleItem>
-            <RuleItem>₹50 Penalty will be charged for updating wrong result.</RuleItem>
-            <RuleItem>₹50 Penalty will be charged for not updating result.</RuleItem>
+            <RuleItem>₹25 Penalty will be charged for updating wrong result.</RuleItem>
+            <RuleItem>₹25 Penalty will be charged for not updating result.</RuleItem>
           </RulesList>
         </Section>
   
@@ -821,6 +839,26 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
               <Button onClick={() => setOpenDialog(false)}>Close</Button>
           </DialogActions>
         </Dialog>
+
+        <NotificationDialog
+        open={openNotification}
+        onClose={() => setOpenNotification(false)}
+        aria-labelledby="notification-dialog-title"
+        aria-describedby="notification-dialog-description"
+       >
+         <NotificationDialogTitle id="notification-dialog-title">Important Rules</NotificationDialogTitle>
+        <DialogContent>
+          <NotificationDialogContentText id="notification-dialog-description">
+          <p>1. हर खेल का स्क्रीन वीडियो रिकॉर्ड करें ताकि बाद में आवश्यकता होने पर प्रमाण के रूप में उपयोग किया जा सके।</p>
+          <p>2. यदि आप जीतते या हारते हैं, तो परिणाम को सही ढंग से अपडेट करें, अन्यथा परिणाम को अपडेट न करने पर ₹25 रुपये का जुर्माना लगाया जाएगा।</p>
+          </NotificationDialogContentText>
+        </DialogContent>
+        <DialogActions>
+          <Button onClick={() => setOpenNotification(false)} autoFocus>
+            OK
+          </Button>
+        </DialogActions>
+      </NotificationDialog>
 
       </Container>
     );
