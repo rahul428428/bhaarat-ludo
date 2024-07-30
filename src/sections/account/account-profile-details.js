@@ -56,8 +56,8 @@ export const AccountProfileDetails = () => {
             'Authorization': `${storedToken}`
           }
         });
-        setTotalGames(response.data.totalPrize);
-        setCashWon(response.data.totalGamesPlayed);
+        setTotalGames(response.data.totalGamesPlayed);
+        setCashWon(response.data.totalPrize);
       } catch (error) {
         console.error('Error fetching balance:', error);
       }
@@ -175,7 +175,7 @@ export const AccountProfileDetails = () => {
                 <Image src={battleIcon} alt="Battle Played" width={45} height={45} />
                 <Typography fontWeight={800}  sx={{ ml: 1 ,color : 'grey' }}>Battle Played</Typography>
               </Box>
-              <Box display="flex" alignItems="center" mt={1}>
+              <Box display="flex" alignItems="center" mt={1} sx={{marginTop : "8%"}}>
                 <Typography fontWeight={800} sx={{ ml: 1 }}>{totalGames}</Typography>
               </Box>
             </Grid>
