@@ -120,7 +120,7 @@ const Page = () => {
     try {
       // Call API to update UPI ID
 
-      if (amount<200) {
+      if (amount<100) {
         setSnackbarMessage("Minimum Withdrawal amount is 200");
         setOpenSnackbar(true);
       } else {
@@ -267,7 +267,7 @@ const Page = () => {
          InputProps={{
           startAdornment: <Typography variant="h6" marginRight={1}>₹</Typography>,
         }}
-        helperText="Min: 200, Max: 20000"
+        helperText="Min: 100, Max: 20000"
          value= {amount}
          onChange={(e) => setAmount(e.target.value)}
          margin="normal"
