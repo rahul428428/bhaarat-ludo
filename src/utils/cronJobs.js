@@ -164,8 +164,8 @@ const entryFees = [5200, 890,700,650,650,950,640,840,650,600,700,550,950, 1000, 
 // const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
 // Increase intervals to medium slow  down the creation and deletion process
-const createIntervals = [240000, 120000, 80000, 60000, 90000, 370000, 339000, 120000, 220000,140000,180000];
-const deleteIntervals =  [240000, 120000, 80000, 60000, 90000, 370000, 339000, 120000, 220000,140000,180000];
+const createIntervals = [240000,480000,370000,339000,220000,180000,350000,310000];
+const deleteIntervals =  [240000,480000,370000, 339000,220000,180000,350000,310000];
 
 // perfect intervals
 // const createIntervals = [200, 250, 300, 350, 40, 450, 30, 450, 500];
