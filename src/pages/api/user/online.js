@@ -14,7 +14,7 @@ export default authMiddleware( async function handler(req, res) {
     const connection = await connectToDatabase();
     try {
      
-          const result =   await connection.execute(`UPDATE Users SET isOnline = TRUE   WHERE user_id = ? `,
+          const result =   await connection.execute(`UPDATE Users SET isOnline = TRUE   WHERE user_id = ?  ORDER BY updated_at DESC ` ,
               [userId]
              );
           
