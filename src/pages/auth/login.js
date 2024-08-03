@@ -37,7 +37,7 @@ const Page = () => {
         .string()
         .matches(/^[0-9]+$/, "Must be only digits")
         .min(10, 'Must be at least 10 digits')
-        .max(15, 'Must be at most 15 digits')
+        .max(10, 'Must be at most 10 digits')
         .required('Mobile number is required'),
       otp: otpSent
         ? Yup.string()
