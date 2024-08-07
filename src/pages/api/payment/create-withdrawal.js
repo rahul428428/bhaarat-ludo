@@ -22,6 +22,27 @@ export default authMiddleware( async function handler(req, res) {
              await connection.beginTransaction();
 
              const user = await getUserByUserId(userId);
+             
+             // Check if the user has an active challenge
+             const [existingChallenge] = await connection.execute(
+               `SELECT * FROM Challenges WHERE creator_id = ${userId} AND status = 'active' `
+           );
+
+           if (existingChallenge.length > 0) {
+               return res.status(400).json({ message: 'Please Cancel your challenge first' });
+           }
+
+           const [myExistingRequest] = await connection.execute(`SELECT *  FROM ChallengeRequest  WHERE requesting_user_id = ${userId} AND status = 'pending'  ORDER BY created_at DESC  LIMIT 1; `);
+             
+             if (myExistingRequest.length > 0) {
+               
+               const ParentChallengeofRequset = await connection.execute(`SELECT * FROM Challenges WHERE challenge_id = ${myExistingRequest[0].challenge_id} AND status = 'active' `); 
+          
+                if ( ParentChallengeofRequset[0].length > 0) {
+                  return res.status(409).json({ message: 'Please Cancel your challenge Request first' });
+                }
+ 
+             }
 
              const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id = ? AND status = 'pending' `,
                 [userId]
