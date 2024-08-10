@@ -48,6 +48,8 @@ export default async function handler(req, res) {
 
         
         if (response.data.data == null) {
+          console.log('Check the otp 4', typeof(isValidOTP) , typeof(response.data.responseCode) );
+
           return res.status(401).json({ message: 'Invalid OTP' });
         }
         
