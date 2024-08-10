@@ -38,8 +38,15 @@ export default async function handler(req, res) {
       .then(response => {
         const isValidOTP = response.data.message;
         
+       
+        console.log('Check the otp 1',response.data.responseCode !== 200);
+
+        console.log('Check the otp 2',isValidOTP !== "SUCCESS");
+       
+
+        
         if ( response.data.responseCode !== 200 && isValidOTP !== "SUCCESS" ) {
-         
+          console.log('Check the otp 3');
           return res.status(401).json({ message: 'Invalid OTP' });
         }
         
