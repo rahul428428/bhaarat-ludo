@@ -121,7 +121,7 @@ const Page = () => {
       // Call API to update UPI ID
 
       if (amount<100) {
-        setSnackbarMessage("Minimum Withdrawal amount is 200");
+        setSnackbarMessage("Minimum Withdrawal amount is 100");
         setOpenSnackbar(true);
       } else {
 
