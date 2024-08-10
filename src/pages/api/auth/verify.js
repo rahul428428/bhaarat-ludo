@@ -25,44 +25,25 @@ export default async function handler(req, res) {
     }
      
     const verificationId = user.secret_key;
- 
 
-    // validate otp api call
-    axios.get(`https://cpaas.messagecentral.com/verification/v2/verification/validateOtp?countryCode=91&mobileNumber=${phone_number}&verificationId=${verificationId}&customerId=${customer_id}&code=${otp}`,
-      {
-        headers: {
-          'authToken': `${auth_token}`
+   // validate otp api call
+    try {
+      const response = await axios.get(`https://cpaas.messagecentral.com/verification/v2/verification/validateOtp?countryCode=91&mobileNumber=${phone_number}&verificationId=${verificationId}&customerId=${customer_id}&code=${otp}`,
+        {
+          headers: {
+            'authToken': `${auth_token}`
+          }
         }
-      }
-    )
-      .then(response => {
+      );
         const isValidOTP = response.data.message;
-        
-       
-        console.log('Check the otp 1',response.data.responseCode !== 200);
-
-        console.log('Check the otp 2',isValidOTP !== "SUCCESS");
-       
-
-        
-        if ( response.data.responseCode !== 200 && isValidOTP !== "SUCCESS" ) {
-          console.log('Check the otp 3');
+         
+        if (isValidOTP !== 'SUCCESS' || response.data.data == null ) {
           return res.status(401).json({ message: 'Invalid OTP' });
         }
-        
-      })
-      .catch(error => {
-        console.error('Error in authentication otp ', error);
-        return res.status(401).json({ message: 'Invalid OTP' });
-      });
-      
-
-      // console.log('Check the otp 5 is', isOTPVerified );
-     
-      // if (isOTPVerified === false) {
-      //   return res.status(401).json({ message: 'Invalid OTP' });
-      // }
-        
+    } catch (error) {
+      console.error('Error While Verification of OTP:', error);
+      return res.status(401).json({ message: 'Error While Verification of OTP' });
+    }
 
 
     // Update user status to active
@@ -92,7 +73,7 @@ export default async function handler(req, res) {
     });
 
     // Remove the "Address" and "image_base64" fields from the user object
-   const { address,secret_key, image_base64,created_at,updated_at, ...userWithoutSensitiveFields } = user;
+const { address,secret_key, image_base64,created_at,updated_at, ...userWithoutSensitiveFields } = user;
 
     res.status(200).json({ token, user: userWithoutSensitiveFields });
   } catch (error) {
