@@ -37,6 +37,10 @@ export default async function handler(req, res) {
     )
       .then(response => {
         const isValidOTP = response.data.message;
+        
+        console.log('Check the otp',response.data );
+
+        console.log('Check the otp',isValidOTP );
          
         if (isValidOTP !== 'SUCCESS') {
           return res.status(401).json({ message: 'Invalid OTP' });
@@ -44,7 +48,7 @@ export default async function handler(req, res) {
         
       })
       .catch(error => {
-        console.error('Error fetching active challenge:', error);
+        console.error('Error in authentication otp ', error);
       });
 
 
@@ -75,7 +79,7 @@ export default async function handler(req, res) {
     });
 
     // Remove the "Address" and "image_base64" fields from the user object
-const { address,secret_key, image_base64,created_at,updated_at, ...userWithoutSensitiveFields } = user;
+   const { address,secret_key, image_base64,created_at,updated_at, ...userWithoutSensitiveFields } = user;
 
     res.status(200).json({ token, user: userWithoutSensitiveFields });
   } catch (error) {

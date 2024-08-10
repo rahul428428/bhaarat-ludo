@@ -281,10 +281,10 @@ async function deleteChallenge(io) {
 
         try {
             await connection.execute(`DELETE FROM Challenges WHERE challenge_id =${challenge_id}`);
-            console.log('Challenge deleted with ID:', challenge_id);
+            // console.log('Challenge deleted with ID:', challenge_id);
             const creator_id = creatorsID[(createdChallengesQueue.length - 1 + creatorsID.length) % creatorsID.length];
             if (io) {
-              console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
+              // console.log(`Emitting deleteChallenge event for creator_id: ${creator_id}`);
               io.emit('deleteChallenge', { creator_id, challenge_id }); // Emit delete event with challenge_id
             }
   
@@ -327,7 +327,7 @@ async function createGameSession(challenge_id, io) {
 
         await connection.execute(`INSERT INTO GameSessions (creator_username, opponent_username, creator_avatar, opponent_avatar, fee, prize) VALUES ('${creator_username}', '${opponent_username}','${creator_avatar}' , '${opponent_avatar}', ${fee}, ${prize})`);
   
-          console.log('GameSession created for challenge ID:', challenge_id);
+          // console.log('GameSession created for challenge ID:', challenge_id);
   
           const newRunningChallenge = {
             challenge_id, 
