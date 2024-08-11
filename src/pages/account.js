@@ -39,16 +39,21 @@ const Page = () => {
         component="main"
         sx={{
           flexGrow: 1,
-          py: 8
+          py: 4
         }}
       >
         <Container maxWidth="lg">
           <Stack spacing={3}>
-            <div>
-              <Typography variant="h4">
+            {/* <div>
+              <Typography  variant="h4">
                 Account
               </Typography>
-            </div>
+            </div> */}
+            <Box display="flex" justifyContent="center" marginTop={2}>
+             <Typography variant="h4" gutterBottom>
+             Account
+             </Typography>
+            </Box>
             <div>
               <Grid
                 container
