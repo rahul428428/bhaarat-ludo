@@ -52,7 +52,7 @@ const Page = () => {
         Commission Rates:
       </Typography>
       <Box component="ol" sx={{ pl: 2 }}>
-        <li>5% commission will be charged on the battle amount.</li>
+        <li>10s% commission will be charged on the battle amount.</li>
       </Box>
     </Container>
   );
