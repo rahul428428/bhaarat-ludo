@@ -41,7 +41,7 @@ const Page = () => {
           variant="contained"
           color="primary"
           startIcon={<WhatsAppIcon />}
-          href="https://wa.me/919887164532"
+          href="https://wa.me/916367650727"
           target="_blank"
           rel="noopener noreferrer"
           style={{ marginBottom: '20px', width: '100%' }}
