@@ -2,7 +2,7 @@
 
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";
-import { getUserByUserId } from "src/utils/securityutils";
+ 
  
 
 export default authMiddleware( async function handler(req, res) {
@@ -14,8 +14,6 @@ export default authMiddleware( async function handler(req, res) {
       return res.status(400).json({ message: 'Missing required Feilds' });
     }
 
-    const user = await getUserByUserId(userId);
-   
     const connection = await connectToDatabase();
     
     try {
