@@ -3,6 +3,8 @@
 import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
+import { sendNotification } from "src/utils/sendnotification";
+
 
 export default authMiddleware(async function handler(req, res) {
   if (req.method === 'POST') {
@@ -119,6 +121,22 @@ export default authMiddleware(async function handler(req, res) {
       };
     
       res.socket.server.io.emit('newRunningGameSesions', newRunningChallenge);
+
+       // notify the other using push notification with help of firebase
+       const fcmToken = opponent.fcm_token;
+       const message = `Join Fast`;
+       const messageIcon = opponent_avatar;
+       const messageTitle = `${creator_username} has accepted your challenge`;
+       
+     
+       try {
+         const response = await sendNotification(fcmToken, message , messageTitle ,messageIcon);
+         console.log('Notification sent:', response);
+       } catch (error) {
+         console.error('Failed to send notification:', error);
+       }
+ 
+
       res.status(201).json({ message: 'Game session created successfully', session_id: result.insertId });
     } catch (error) {
       await connection.rollback();

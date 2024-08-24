@@ -14,6 +14,9 @@ import { useEffect } from 'react';
 import { useRouter } from 'next/router';
 import io from 'socket.io-client';
 import Cookies from 'js-cookie';
+import { messaging } from 'src/utils/firebase';
+import { getToken  } from 'firebase/messaging';
+import axios from 'axios';
 
   
 
@@ -55,6 +58,51 @@ const App = (props) => {
     };
     fetchData();
   }, [router]);
+
+  async function requestPermission() {
+    try {
+      const permission = await Notification.requestPermission();
+      // if (permission === "granted") {
+        // Generate Token
+        try {
+          const token = await getToken(messaging, {
+            vapidKey: "BNghv5WS_QY2lSinR18_byXaR7FVxyu63vd_cEao0HfY9Nf9tzVgWu595yze0gMBqN0-2iZTvT-pxeDyeYIdJNk",
+          });
+  
+          if (token) {
+            console.log("Token Gen", token);
+            // Send this token to server (db)
+            try {
+              await axios.post(`/api/user/storeFcmToken?userId=${storedUser.user_id}`, {
+                fcmToken: token,  // Use the generated token here
+              }, {
+                headers: {
+                  'Authorization': `${storedToken}`,
+                },
+              });
+              console.log('FCM token sent to the server successfully.');
+            } catch (error) {
+              console.error('Error sending FCM token to the server:', error);
+            }
+          } else {
+            console.error('Failed to generate FCM token.');
+          }
+        } catch (error) {
+          console.error('Error during getToken: ', error);
+        }
+      // } else if (permission === "denied") {
+      //   alert("You denied the notification");
+      // }
+    } catch (error) {
+      console.error('Error requesting notification permission:', error);
+    }
+  }
+
+  useEffect(() => {
+    
+    // Req user for notification permission
+    requestPermission();
+  }, []);
 
 
   // useEffect(() => {

@@ -4,6 +4,8 @@ import { connectToDatabase } from "src/database/db";
 import authMiddleware from "src/utils/authMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
 import { getCreatorIdByChallengeId } from "src/utils/securityutils";
+import { sendNotification } from "src/utils/sendnotification";
+
 
 export default authMiddleware( async function handler(req, res) {
   if (req.method !== 'POST') {
@@ -97,6 +99,22 @@ export default authMiddleware( async function handler(req, res) {
     if (res.socket.server.io) {
       console.log(`Emitting Challenge Request event for challengeId: ${challengeId}`);
       res.socket.server.io.emit('challengeRequestCreated', { challengeId, userId, requesting_username , user_avatar });
+    }
+   
+    const creatorUser = await getUserByUserId(creator_id);
+
+    // notify the other using push notification with help of firebase
+    const fcmToken = creatorUser.fcm_token;
+    const message = `Join Fast`;
+    const messageIcon = user_avatar;
+    const messageTitle = `${requesting_username} has sent you request to play challenge`;
+    
+  
+    try {
+      const response = await sendNotification(fcmToken, message , messageTitle ,messageIcon);
+      console.log('Notification sent:', response);
+    } catch (error) {
+      console.error('Failed to send notification:', error);
     }
 
     // Respond with success message
