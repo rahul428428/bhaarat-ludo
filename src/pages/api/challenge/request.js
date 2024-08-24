@@ -108,10 +108,11 @@ export default authMiddleware( async function handler(req, res) {
     const message = `Join Fast`;
     const messageIcon = user_avatar;
     const messageTitle = `${requesting_username} has sent you request to play challenge`;
+    const url =  "https://bhaaratludo.com" ;
     
   
     try {
-      const response = await sendNotification(fcmToken, message , messageTitle ,messageIcon);
+      const response = await sendNotification(fcmToken, message , messageTitle ,messageIcon,url);
       console.log('Notification sent:', response);
     } catch (error) {
       console.error('Failed to send notification:', error);

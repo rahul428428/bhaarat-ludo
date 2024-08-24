@@ -1,7 +1,7 @@
 // notificationService.js
 import { adminmessaging } from "./firebaseAdmin";
 
-export async function sendNotification(fcmToken, message,messageTitle,messageIcon) {
+export async function sendNotification(fcmToken, message,messageTitle,messageIcon,url) {
   if (!fcmToken || !message) {
     throw new Error('FCM token and message are required');
   }
@@ -17,6 +17,9 @@ export async function sendNotification(fcmToken, message,messageTitle,messageIco
         notification: {
           icon: messageIcon  
         }
+      },
+      data: {
+        url: url, // Custom data field for the URL
       },
     });
 
