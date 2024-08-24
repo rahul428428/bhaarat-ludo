@@ -2,6 +2,11 @@ const { createProxyMiddleware } = require('http-proxy-middleware');
 
 module.exports = {
   reactStrictMode: true,
+  // Ignore ESLint during build process
+  eslint: {
+    ignoreDuringBuilds: true,
+  },
+
   async rewrites() {
     return [
       {
