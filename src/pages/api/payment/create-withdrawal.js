@@ -26,11 +26,11 @@ export default authMiddleware( async function handler(req, res) {
              // Check if the user has an active challenge
              const [existingChallenge] = await connection.execute(
                `SELECT * FROM Challenges WHERE creator_id = ${userId} AND status = 'active' `
-           );
+             );
 
-           if (existingChallenge.length > 0) {
+             if (existingChallenge.length > 0) {
                return res.status(400).json({ message: 'Please Cancel your challenge first' });
-           }
+             }
 
            const [myExistingRequest] = await connection.execute(`SELECT *  FROM ChallengeRequest  WHERE requesting_user_id = ${userId} AND status = 'pending'  ORDER BY created_at DESC  LIMIT 1; `);
              
@@ -42,6 +42,15 @@ export default authMiddleware( async function handler(req, res) {
                   return res.status(409).json({ message: 'Please Cancel your challenge Request first' });
                 }
  
+             }
+
+             // Check if the user has an active challenge
+             const [existingGameSession] = await connection.execute(
+               `SELECT * FROM GameSessions WHERE (creator_id = ${userId} OR opponent_id = ${userId}) AND session_status = 'pending' OR session_status = 'dispute'  `
+             );
+
+             if (existingGameSession.length > 0) {
+               return res.status(400).json({ message: 'Please Update your active game first' });
              }
 
              const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id = ? AND status = 'pending' `,

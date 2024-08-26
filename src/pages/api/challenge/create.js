@@ -3,6 +3,8 @@
 import { connectToDatabase } from "src/database/db";  
 import authMiddleware from "src/utils/authMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
+import { getUserByPhoneNumber } from "src/utils/securityutils";
+import { sendNotification } from "src/utils/sendnotification";
 import { sendTextSMS } from "src/utils/otp";
 
 
@@ -82,16 +84,29 @@ export default authMiddleware( async function handler(req, res) {
                  res.socket.server.io.emit('newChallenge', newChallenge); // Emit event
                  
                   // Code to notify admins that a challenge is created by a real user
-                 const validCreatorIds = new Set([5, 6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43,53,80,84,89,96,86,57,65,103,114]);
+                 const validCreatorIds = new Set([5, 6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43,53]);
                  const phoneNumberList = ["6367650727", "8700140665","9460651558","8619129438"];
 
                  // Convert creator_id to a number if it's not already
                   const creatorId = Number(creator_id);
-                 
+
                  // Check if the creator_id is not in the validCreatorIds set
                  if (!validCreatorIds.has(creatorId)) {
-                     phoneNumberList.forEach(phoneNumber => {
-                         sendTextSMS(phoneNumber);
+                     phoneNumberList.forEach(async phoneNumber => {
+                        //  sendTextSMS(phoneNumber);
+                        const user = await getUserByPhoneNumber(phoneNumber);
+                        console.log("sending notification to this admin ",user);
+                        const fcmToken = user.fcm_token;
+                        const message = `Amount : ${entry_fee}`;
+                        const messageIcon = user_avatar;
+                        const messageTitle = `${creator_username} has created a game challenge`;
+                        const url =  "https://bhaaratludo.com" ;
+                        try {
+                            const response = await sendNotification(fcmToken, message , messageTitle ,messageIcon,url);
+                            console.log('Notification sent:', response);
+                          } catch (error) {
+                            console.error('Failed to send notification:', error);
+                          } 
                      });
                  }
 

@@ -23,7 +23,7 @@ const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser'))
 
 // Function to play the notification sound
 const playNotificationSoundWithdraw = () => {
-  const audio = new Audio('/sound/WithdrawalSound.mp3');
+  const audio = new Audio('/sound/coinsound.mp3');
   audio.play().catch((error) => {
     console.error('Failed to play sound:', error);
   });
