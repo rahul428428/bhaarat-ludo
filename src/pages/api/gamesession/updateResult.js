@@ -13,8 +13,8 @@ const s3Client = new S3Client({
   forcePathStyle: false,
   region: "us-east-1", // Replace with your Space's region
   credentials: {
-    accessKeyId: "DO00ML38U6BKHCYBV2LA" , // Replace with your Spaces Access Key ID
-    secretAccessKey: "b/rV7EucLLHLj1M/I8dmqJtOj7taxkxW4pFoF+7JPvM" // Replace with your Spaces Secret Access Key
+    accessKeyId: "DO00DHTFEEFWGBQLGC7N" , // Replace with your Spaces Access Key ID
+    secretAccessKey: "mTqp5ZQaJCXDhQ7rnGkpSGqJhG5Lhq7Q7HBAxU26M+I" // Replace with your Spaces Secret Access Key
   }
 });
 
