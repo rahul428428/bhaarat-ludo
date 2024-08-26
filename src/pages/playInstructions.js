@@ -9,7 +9,7 @@ import Script from 'next/script';
 
 
 const Page = () => {
-    const videoUrl = "https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/video/howtoPlay.mp4"; // Replace this with your actual CDN video URL
+    const videoUrl = "https://bhaaratludov1.blr1.cdn.digitaloceanspaces.com/video/howtoPlay.mp4"; // Replace this with your actual CDN video URL
   const playerRef = useRef(null);
 
   const openFullscreen = () => {
@@ -37,7 +37,7 @@ const Page = () => {
         <meta name="description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
         <meta property="og:title" content="Bhaarat Ludo - Win Real Cash" />
         <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
-        <meta property="og:image" content="https://bhaaratludo.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:image" content="https://bhaaratludov1.blr1.cdn.digitaloceanspaces.com/sitebackground.JPG" />
         <meta property="og:url" content="https://bhaaratludo.com/" />
         <link rel="canonical" href="https://bhaaratludo.com/" />
       </Head>
