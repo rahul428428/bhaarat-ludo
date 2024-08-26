@@ -25,6 +25,9 @@ export const config = {
   },
 };
 
+// In-memory object to track ongoing requests
+const ongoingRequests = new Map();
+
 export default authMiddleware( async function handler(req, res){
   if (req.method !== 'POST') {
     return res.status(405).json({ message: 'Method not allowed' });
@@ -87,6 +90,17 @@ export default authMiddleware( async function handler(req, res){
     console.log('Fields:', fields);
 
     const connection = await connectToDatabase();
+
+    const { userId } = req.query;
+    console.log("userid who is updating result", userId);
+
+    // Check if there's an ongoing request for this user
+    if (ongoingRequests.has(userId)) {
+     return res.status(429).json({ message: 'Request is already being processed' });
+    }
+
+    // Mark the request as ongoing for this user
+    ongoingRequests.set(userId, true);
 
 
     try {
@@ -396,6 +410,7 @@ export default authMiddleware( async function handler(req, res){
       console.error('Error processing form:', error);
       res.status(500).json({ message: 'Internal server error' });
     } finally {
+      ongoingRequests.delete(userId); // Remove the user from tracking after request is processed
       connection.end(); // Close the connection after executing the query
     }
   });
