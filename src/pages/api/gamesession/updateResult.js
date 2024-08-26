@@ -11,10 +11,10 @@ import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'; // Import AWS S
 const s3Client = new S3Client({
   endpoint: "https://blr1.digitaloceanspaces.com", // Replace with your Space's endpoint
   forcePathStyle: false,
-  region: "blr1", // Replace with your Space's region
+  region: "us-east-1", // Replace with your Space's region
   credentials: {
-    accessKeyId: "DO00D7MZQ92J8Y3N3HTK" , // Replace with your Spaces Access Key ID
-    secretAccessKey: "pEBm10S9uwbO7QYPOwyg0WDMTd2PxaIvQDeCYkC3WD0" // Replace with your Spaces Secret Access Key
+    accessKeyId: "DO00JEFNBVLMTH6CHTX6" , // Replace with your Spaces Access Key ID
+    secretAccessKey: "SZyDIsdqmBzxGty4ggvK5DkP0C0m51D0HPJO0QG7muM" // Replace with your Spaces Secret Access Key
   }
 });
 
@@ -68,7 +68,7 @@ export default authMiddleware( async function handler(req, res){
     if (screenshot !== null) {
       const fileContent = await fs.promises.readFile(screenshot.filepath);
       const params = {
-        Bucket: "bhaaratludo", // Your Space name
+        Bucket: "bhaaratludov2", // Your Space name
         Key: `uploads/${screenshot.newFilename}`, // File path in the Space
         Body: fileContent,
         ACL: "public-read", // Define ACL permissions
@@ -79,7 +79,7 @@ export default authMiddleware( async function handler(req, res){
 
       try {
         const data = await s3Client.send(new PutObjectCommand(params));
-        newScreenshotPath = `https://bhaaratludov1.blr1.cdn.digitaloceanspaces.com/uploads/${screenshot.newFilename}`;
+        newScreenshotPath = `https://bhaaratludov2.blr1.cdn.digitaloceanspaces.com/uploads/${screenshot.newFilename}`;
         console.log("Successfully uploaded object: " + newScreenshotPath);
       } catch (err) {
         console.log("Error uploading to Space", err);
