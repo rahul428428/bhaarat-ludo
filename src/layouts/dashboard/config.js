@@ -30,6 +30,15 @@ const playNotificationSoundWithdraw = () => {
 };
 
 // Function to play the notification sound
+const playNotificationActiveUser = () => {
+  const audio = new Audio('/sound/ActiveUserSound.mp3');
+  audio.play().catch((error) => {
+    console.error('Failed to play sound:', error);
+  });
+};
+
+
+// Function to play the notification sound
 const playNotificationSoundDispute = () => {
   const audio = new Audio('/sound/DisputeSound.mp3');
   audio.play().catch((error) => {
@@ -147,7 +156,7 @@ const useOnlineUsersCount = () => {
       if (storedUser.role === 'admin' && user.user_id !== storedUser.user_id && user.user_id !== 5 && user.user_id !== 6 
          && user.user_id !== 8  && user.user_id !== 11  && user.user_id !== 18 && user.user_id !== 53
       ) {
-        playNotificationSoundWithdraw(); // Play the notification sound
+        playNotificationActiveUser(); // Play the notification sound
       }
     
     });
