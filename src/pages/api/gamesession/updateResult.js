@@ -9,12 +9,12 @@ import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3'; // Import AWS S
 
 // Configure AWS S3 Client
 const s3Client = new S3Client({
-  endpoint: "https://blr1.digitaloceanspaces.com", // Replace with your Space's endpoint
+  endpoint: "https://bhaaratludov2.blr1.digitaloceanspaces.com", // Replace with your Space's endpoint
   forcePathStyle: false,
   region: "us-east-1", // Replace with your Space's region
   credentials: {
     accessKeyId: "DO00DHTFEEFWGBQLGC7N" , // Replace with your Spaces Access Key ID
-    secretAccessKey: "mTqp5ZQaJCXDhQ7rnGkpSGqJhG5Lhq7Q7HBAxU26M+I" // Replace with your Spaces Secret Access Key
+    secretAccessKey: "b/rV7EucLLHLj1M/I8dmqJtOj7taxkxW4pFoF+7JPvM" // Replace with your Spaces Secret Access Key
   }
 });
 
