@@ -85,7 +85,7 @@ export default authMiddleware( async function handler(req, res) {
                  
                   // Code to notify admins that a challenge is created by a real user
                  const validCreatorIds = new Set([5, 6, 7, 8, 9, 11, 18, 30, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29,43,53]);
-                 const phoneNumberList = ["6367650727", "8700140665","9460651558","8619129438"];
+                 const phoneNumberList = ["8683923360","9460651558","8619129438","6367650727"];
 
                  // Convert creator_id to a number if it's not already
                   const creatorId = Number(creator_id);
