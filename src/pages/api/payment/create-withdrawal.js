@@ -44,14 +44,7 @@ export default authMiddleware( async function handler(req, res) {
  
              }
 
-             // Check if the user has an active challenge
-             const [existingGameSession] = await connection.execute(
-               `SELECT * FROM GameSessions WHERE (creator_id = ${userId} OR opponent_id = ${userId}) AND session_status = 'pending' OR session_status = 'dispute'  `
-             );
-
-             if (existingGameSession.length > 0) {
-               return res.status(400).json({ message: 'Please Update your active game first' });
-             }
+             
 
              const [WithdrawTransaction] = await connection.execute(`SELECT * FROM Transactions where user_id = ? AND status = 'pending' `,
                 [userId]
