@@ -65,7 +65,11 @@ const useDisputeCount = () => {
       }
     };
 
-    fetchDisputeCount();
+    if(storedUser.role === 'admin'){
+      fetchDisputeCount();
+    }
+
+    
 
     // Set up socket connection
     const socket = io();
@@ -102,8 +106,13 @@ const useWithdrawCount = () => {
         console.error('Error fetching dispute games count:', error);
       }
     };
-     
-    fetchWithdrawCount();
+    
+    if(storedUser.role === 'admin'){
+      fetchWithdrawCount();
+    }
+
+
+    
 
     // Set up socket connection
     const socket = io();
@@ -140,8 +149,12 @@ const useOnlineUsersCount = () => {
         console.error('Error fetching dispute games count:', error);
       }
     };
-     
-    fetchUsersCount();
+
+    if(storedUser.role === 'admin'){
+      fetchUsersCount();
+    }
+
+      
 
     // Set up socket connection
     const socket = io();
