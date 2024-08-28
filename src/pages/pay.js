@@ -4,7 +4,7 @@ import Head from 'next/head';
 import Script from 'next/script';
 import styled  from 'styled-components';
 import Cookies from 'js-cookie';
-import {Container,Box, TextField, Button, Grid, Typography, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions} from '@mui/material';
+import {Container,Box, TextField, Button, Grid, Typography, Dialog, DialogTitle, DialogContent, DialogContentText, DialogActions,Snackbar} from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 
 // Custom styled components for the notification dialog
@@ -31,8 +31,16 @@ const Page = () => {
     const [dialogOpen, setDialogOpen] = useState(false);
     const [errorMessage, setErrorMessage] = useState('');
      // Notification dialog state
-     const [openNotification, setOpenNotification] = useState(true);
+    const [openNotification, setOpenNotification] = useState(true);
     const [amount, setAmount] = useState(100);
+    const [snackbarMessage, setSnackbarMessage] = useState('');
+    const [openSnackbar, setOpenSnackbar] = useState(false);
+
+    const handleSnackbarClose = () => {
+      setOpenSnackbar(false);
+    };
+  
+
 
     const handleAmountChange = (event) => {
       setAmount(event.target.value);
@@ -60,6 +68,7 @@ const Page = () => {
             }
           })
           .then(response => {
+            
             console.log('Paid the amount :', response.data);
             if (response.data.status) {
               // Redirect user to payment URL
@@ -69,7 +78,9 @@ const Page = () => {
           }
           })
           .catch(error => {
-            console.error('Error creating order:', error.response );
+            setSnackbarMessage(error.response.data.message);
+            setOpenSnackbar(true);
+            console.error('Error creating order:', error.response.data.message );
           });
 
 
@@ -232,6 +243,14 @@ const Page = () => {
           </Button>
         </DialogActions>
       </NotificationDialog>
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={2000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        style={{ marginTop: '465px' }} 
+      />
       </Container>
       
     );
