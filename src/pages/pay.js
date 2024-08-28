@@ -209,7 +209,7 @@ const Page = () => {
           <NotificationDialogContentText id="notification-dialog-description">
            
           <Typography variant="h6" gutterBottom>
-          To deposit more than 200 Use 
+          To deposit more than 300 Use 
           </Typography>
           <Box display="flex" flexDirection="column" alignItems="center" marginTop={4}>
               <Box>

@@ -166,9 +166,10 @@ const useOnlineUsersCount = () => {
         setusersCount(prevCount => prevCount + 1);
       }
 
-      if (storedUser.role === 'admin' && user.user_id !== storedUser.user_id && user.user_id !== 5 && user.user_id !== 6 
-         && user.user_id !== 8  && user.user_id !== 11  && user.user_id !== 18 && user.user_id !== 53
+      if (storedUser.role === 'admin' && storedUser.user_id !== 11 && user.user_id !== storedUser.user_id && user.user_id !== 5 && user.user_id !== 6 
+         && user.user_id !== 8  && user.user_id !== 11  && user.user_id !== 18   && user.user_id !== 53
       ) {
+        console.log('User came online with id:', user.user_id);
         playNotificationActiveUser(); // Play the notification sound
       }
     
