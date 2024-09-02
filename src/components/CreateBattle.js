@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef ,useCallback } from 'react';
 import styled from 'styled-components';
 import axios from 'axios';
 import Dialog from '@mui/material/Dialog';
@@ -12,6 +12,7 @@ import Alert from '@mui/material/Alert';
 import io from 'socket.io-client';
 import MyChallenge from './MyChallenge';
 import Cookies from 'js-cookie';
+import debounce from 'lodash/debounce';
 
 const Container = styled.div`
    
@@ -73,7 +74,8 @@ const CreateBattle = () => {
   const storedToken = Cookies.get('authToken');
   const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
   const [walletBalance,setWalletBalance] = useState(0);
-  
+  const [isLoading, setIsLoading] = useState(false);
+
   useEffect(() => {
    
     //fetching Total balance of user
@@ -157,7 +159,10 @@ const CreateBattle = () => {
     setAmount(event.target.value);
   };
 
-  const handleSetClick = () => {
+  const handleSetClick = async () => {
+
+    if (isLoading) return;
+
     const entryFee = parseFloat(amount);
 
     if (isNaN(entryFee) || entryFee <= 0) {
@@ -186,7 +191,7 @@ const CreateBattle = () => {
 
     const prizeMoney = (2 * entryFee) - (2 * 0.05 * entryFee);
 
-    axios.post('/api/challenge/create', {
+    await axios.post('/api/challenge/create', {
       phone_number: `${storedUser.phone_number}` , // Replace with actual phone number if needed
       creator_id: `${storedUser.user_id}` ,
       creator_username: `${storedUser.username}` ,
@@ -197,7 +202,7 @@ const CreateBattle = () => {
         'Authorization': `${storedToken}`
       }
     })
-    .then(response => {
+    .then(async (response) =>  {
       console.log('Challenge created:', response.data);
       const mychallenge = response.data;
       mychallenge.phone_number = storedUser.phone_number;
@@ -206,7 +211,7 @@ const CreateBattle = () => {
       myChallengeRef.current = mychallenge; // Update ref
       
       // setting the mychallenge to usersession 
-      axios.post(`/api/session/setMyChallenge?userId=${storedUser.user_id}`, {
+     await axios.post(`/api/session/setMyChallenge?userId=${storedUser.user_id}`, {
         challenge : mychallenge
       },{
         headers: {
@@ -229,6 +234,10 @@ const CreateBattle = () => {
       setDialogOpen(true);
     });
   };
+
+   // Wrap the handleSetClick function with debounce
+   const debouncedHandleSetClick = useCallback(debounce(handleSetClick, 500), [amount, walletBalance]);
+
 
   const handleCloseDialog = () => {
     setDialogOpen(false);
@@ -271,7 +280,7 @@ const CreateBattle = () => {
             value={amount}
             onChange={handleInputChange}
           />
-          <SetButton onClick={handleSetClick}>SET</SetButton>
+          <SetButton onClick={debouncedHandleSetClick} disabled={isLoading}>SET</SetButton>
         </InputContainer>
       </InputContainerParent>  
       <Dialog open={dialogOpen} onClose={handleCloseDialog} fullWidth maxWidth="sm">
