@@ -698,7 +698,7 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
     const debouncedHandlePostResult = useCallback(
       _.debounce(() => {
         handlePostResult();
-      }, 4000),
+      }, 400),
       [matchStatus, screenshot, cancelReason]
     );
 

@@ -340,7 +340,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
     });
   };
 
-  const debouncedHandleStart = useCallback(_.debounce(handleStart, 4000), [opponent]); // Debounce with 300ms delay
+  const debouncedHandleStart = useCallback(_.debounce(handleStart, 400), [opponent]); // Debounce with 300ms delay
 
   return (
   <Grid item xs={12} md={6} lg={3} sx={{padding : '10px'}} >  

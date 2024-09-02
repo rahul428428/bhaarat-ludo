@@ -151,7 +151,7 @@ const Page = () => {
     
   };
 
-  const debouncedHandleWithdraw = useCallback(_.debounce(handleWithdraw, 3000), [amount, storedUser.user_id, storedToken]);
+  const debouncedHandleWithdraw = useCallback(_.debounce(handleWithdraw, 300), [amount, storedUser.user_id, storedToken]);
 
   const handleCloseDialog = () => {
     setDialogOpen(false);

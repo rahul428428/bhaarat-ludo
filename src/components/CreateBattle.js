@@ -249,7 +249,7 @@ const CreateBattle = () => {
   };
 
    // Wrap the handleSetClick function with debounce
-   const debouncedHandleSetClick = useCallback(debounce(handleSetClick, 500), [amount, walletBalance]);
+   const debouncedHandleSetClick = useCallback(debounce(handleSetClick, 200), [amount, walletBalance]);
 
 
   const handleCloseDialog = () => {
