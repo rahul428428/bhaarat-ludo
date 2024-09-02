@@ -1,4 +1,4 @@
-import React , { useEffect, useState } from 'react';
+import React , { useEffect, useState ,useCallback } from 'react';
 import styled , {keyframes} from 'styled-components';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
@@ -8,6 +8,7 @@ import DiceLoader from './DiceLoader';
 import io from 'socket.io-client';
 import { useRouter } from 'next/router'; 
 import Cookies from 'js-cookie';
+import _ from 'lodash'; // Import lodash for debouncing
 
  
 const fadeIn = keyframes`
@@ -339,6 +340,8 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
     });
   };
 
+  const debouncedHandleStart = useCallback(_.debounce(handleStart, 4000), [opponent]); // Debounce with 300ms delay
+
   return (
   <Grid item xs={12} md={6} lg={3} sx={{padding : '10px'}} >  
     <ChallengeCardContainer>
@@ -633,7 +636,7 @@ const MyChallenge = ({ entry_fee, creator_username, prize_money, challenge_id, c
               </Box>
             ) : (
               <Box sx={{ justifyContent: 'center' }}>
-                <StartButton onClick={handleStart}>START</StartButton>
+                <StartButton onClick={debouncedHandleStart}>START</StartButton>
                 <RejectButton onClick={handleReject}>REJECT</RejectButton>
               </Box>
             )}

@@ -1,4 +1,4 @@
-import { useState,useEffect} from 'react';
+import { useState,useEffect , useCallback } from 'react';
 import { TextField, Button, Container, Typography, Box , CircularProgress , Snackbar } from '@mui/material';
 import axios from 'axios';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
@@ -10,6 +10,7 @@ import DialogActions from '@mui/material/DialogActions';
 import Alert from '@mui/material/Alert';
 import Head from 'next/head';
 import Script from 'next/script';
+import _ from 'lodash';
 
 const Page = () => {
   
@@ -149,6 +150,8 @@ const Page = () => {
     }
     
   };
+
+  const debouncedHandleWithdraw = useCallback(_.debounce(handleWithdraw, 3000), [amount, storedUser.user_id, storedToken]);
 
   const handleCloseDialog = () => {
     setDialogOpen(false);
@@ -310,7 +313,7 @@ const Page = () => {
       <Button
         variant="contained"
         color="success"
-        onClick={handleWithdraw}
+        onClick={debouncedHandleWithdraw}
         fullWidth
         disabled={loading}
       >

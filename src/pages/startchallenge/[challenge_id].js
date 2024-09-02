@@ -1,6 +1,6 @@
 // pages/startchallenge/[challenge_id].js
 
-import React, {useState, useEffect} from 'react';
+import React, {useState, useEffect, useCallback  } from 'react';
 import styled , { keyframes , css  } from 'styled-components';
 import Grid from '@mui/material/Grid';
 import Box from '@mui/material/Box';
@@ -16,7 +16,7 @@ import { useRouter } from 'next/router';
 import axios from 'axios';
 import io from 'socket.io-client';
 import Cookies from 'js-cookie';
-
+import _ from "lodash";
 
 
 const Container = styled.div`
@@ -695,14 +695,21 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
         router.push(`/`);
     };
 
+    const debouncedHandlePostResult = useCallback(
+      _.debounce(() => {
+        handlePostResult();
+      }, 4000),
+      [matchStatus, screenshot, cancelReason]
+    );
+
     const handleFileChange = async (e) => {
         
      const { name, files } = e.target;
         if (name === 'screenshot') {
 
           const file = files[0];
-          if (file.size > 1.5 * 1048576) { // > 1.5MB error . 1 MB = 1048576 bytes
-            setErrorMessage('The file size should be less than 1 MB.');
+          if (file.size > 2 * 1048576) { // > 1.5MB error . 1 MB = 1048576 bytes
+            setErrorMessage('The file size should be less than 2 MB.');
             setOpenDialog(true);
             return;
           }
@@ -829,7 +836,7 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
                     />
                 </>
             )}
-            <PostResultButton onClick={handlePostResult} disabled={isPostResultDisabled}>POST RESULT</PostResultButton>
+            <PostResultButton  onClick={debouncedHandlePostResult} disabled={isPostResultDisabled}>POST RESULT</PostResultButton>
         </MatchStatusSection>
 
         <Dialog open={openDialog} onClose={() => setOpenDialog(false)}>

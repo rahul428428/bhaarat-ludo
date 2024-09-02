@@ -39,7 +39,7 @@ export default authMiddleware( async function handler(req, res){
   const form = formidable({
     
     keepExtensions: true,
-    maxFileSize: 1.5 * 1024 * 1024, // 1.5MB in bytes
+    maxFileSize: 2 * 1024 * 1024, // 2MB in bytes
   });
 
   form.parse(req, async (err, fields, files) => {

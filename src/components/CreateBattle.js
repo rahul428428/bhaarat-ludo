@@ -189,8 +189,11 @@ const CreateBattle = () => {
       return;
     }
 
-    const prizeMoney = (2 * entryFee) - (2 * 0.05 * entryFee);
+    setIsLoading(true);
 
+    const prizeMoney = (2 * entryFee) - (2 * 0.05 * entryFee);
+  
+    try {
     await axios.post('/api/challenge/create', {
       phone_number: `${storedUser.phone_number}` , // Replace with actual phone number if needed
       creator_id: `${storedUser.user_id}` ,
@@ -233,6 +236,16 @@ const CreateBattle = () => {
       setDialogMessage(error.response.data.message);
       setDialogOpen(true);
     });
+    } catch (error) {
+     if (error.response && error.response.status === 401) {
+       router.push('/auth/login');
+     } else {
+       setDialogMessage(error.response ? error.response.data.message : 'An error occurred');
+       setDialogOpen(true);
+     }
+    } finally {
+     setIsLoading(false);
+    }
   };
 
    // Wrap the handleSetClick function with debounce
@@ -265,6 +278,8 @@ const CreateBattle = () => {
       console.error('Error clearing mychallenge state:', error);
       setDialogMessage(error.response.data.message);
       setDialogOpen(true);
+    }).finally(() => {
+      setIsLoading(false);
     });
   };
 
