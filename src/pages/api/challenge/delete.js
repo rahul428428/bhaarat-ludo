@@ -28,6 +28,11 @@ export default authMiddleware( async function handler(req, res) {
                    // Delete the challenge
                    await connection.execute(
                        `DELETE FROM Challenges WHERE creator_id = ${creator_id} AND status = 'active' `);
+
+                       await connection.execute(
+                        `UPDATE UserSessions SET myopponent = NULL WHERE user_id = ?`,
+                        [creator_id]
+                      );
                    
                    // Emit the deleteChallenge event
                    if (res.socket.server.io) {
