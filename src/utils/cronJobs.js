@@ -218,7 +218,7 @@ async function createChallenge(io) {
 
         console.log("debug create challenge in cronJOb", results, count);
 
-        if (count < 4) {
+        if (count < 3) {
           const creator_id = getNextCreatorID();
           const creator_username = getRandomElement(names);
           const avatar = getRandomElement(avatars);
