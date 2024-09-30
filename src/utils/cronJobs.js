@@ -160,7 +160,7 @@ const avatars = [
 // const entryFees = [30,50,20,20,30,10,10,20,40];
 
 // 50,80,100,120,140,150,20
-const entryFees = [250,200,500,550,250,150,200,250,350,350,350,400,580,700,650,650,600,700,950, 1000, 800, 300, 500, 800, 300, 800, 800, 300, 550, 350, 400, 480, 300, 450, 250];
+const entryFees = [50,100,250,200,500,550,250,150,200,250,350,350,350,400,580,700,650,600, 1000, 300, 500, 300, 800, 300, 550, 350, 400, 300, 450, 250];
 
 // Increase intervals to fast  down the creation and deletion process
 const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
@@ -369,7 +369,7 @@ function startCronJobs(io) {
   }
 
   function scheduleDeleteJob() {
-    const interval = getRandomElement(deleteIntervals);
+    const interval = 10;
     // const interval = 2500;
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {

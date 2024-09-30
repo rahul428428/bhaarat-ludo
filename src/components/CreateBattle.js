@@ -171,14 +171,14 @@ const CreateBattle = () => {
       return;
     }
 
-    if (entryFee < 10 || entryFee > 10000) {
-      setDialogMessage('Game Amount should be Greater than 10 and less than 10000');
+    if (entryFee < 50 || entryFee > 10000) {
+      setDialogMessage('Game Amount should be Greater than 50 and less than 15000');
       setDialogOpen(true);
       return;
     }
 
-    if (entryFee % 10 !== 0) {
-      setDialogMessage('Invalid Game Amount. Only multiple of 10 Allowed');
+    if (entryFee % 50 !== 0) {
+      setDialogMessage('Invalid Game Amount. Only multiple of 50 Allowed');
       setDialogOpen(true);
       return;
     }
