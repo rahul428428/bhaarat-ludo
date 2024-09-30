@@ -369,7 +369,9 @@ function startCronJobs(io) {
   }
 
   function scheduleDeleteJob() {
-    const interval = 10;
+     
+    
+    const interval = getRandomElement(deleteIntervals);
     // const interval = 2500;
     console.log('delete create Cron  created for interval:', interval);
     deleteTask = cron.schedule(`*/${interval} * * * * *`, () => {
