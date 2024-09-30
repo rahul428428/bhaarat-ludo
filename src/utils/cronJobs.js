@@ -209,7 +209,7 @@ async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
       // const randomDelay = getRandomElement(delayIntervals);
-      await delay(randomDelay);
+      // await delay(randomDelay);
 
       const connection = await connectToDatabase();
       try {
