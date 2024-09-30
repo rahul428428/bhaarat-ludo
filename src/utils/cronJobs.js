@@ -208,7 +208,7 @@ function getNextCreatorID() {
 async function createChallenge(io) {
   await createMutex.runExclusive(() => {
     return new Promise(async (resolve, reject) => {
-      const randomDelay = getRandomElement(delayIntervals);
+      // const randomDelay = getRandomElement(delayIntervals);
       await delay(randomDelay);
 
       const connection = await connectToDatabase();
@@ -218,7 +218,7 @@ async function createChallenge(io) {
 
         console.log("debug create challenge in cronJOb", results, count);
 
-        if (count < 3) {
+        if (count < 4) {
           const creator_id = getNextCreatorID();
           const creator_username = getRandomElement(names);
           const avatar = getRandomElement(avatars);
