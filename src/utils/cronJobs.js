@@ -163,16 +163,16 @@ const avatars = [
 const entryFees = [50,100,250,200,500,550,250,150,200,250,350,350,350,400,700,650,600, 1000, 300, 500, 300, 800, 300, 550, 350, 400, 300, 450, 250];
 
 // Increase intervals to fast  down the creation and deletion process
-const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
-const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
+// const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
+// const deleteIntervals = [20, 25, 30, 35, 40, 45, 50, 60, 70];
 
 // Increase intervals to medium slow  down the creation and deletion process
 // const createIntervals = [240000,480000,370000,339000,220000,180000,350000,310000,240000,480000,370000,339000,220000,180000,350000,310000,,240000,480000,370000,339000,220000,180000,350000,310000];
 // const deleteIntervals =  [240000,480000,370000, 339000,220000,180000,350000,310000,240000,480000,370000,339000,220000,180000,350000,310000,240000,480000,370000,339000,220000,180000,350000,310000];
 
 // // perfect intervals
-// const createIntervals = [200, 250, 300, 350, 40, 450, 30, 450, 500];
-// const deleteIntervals = [100, 150, 200, 250, 30, 35, 50, 60, 70];
+const createIntervals = [200, 250, 300, 350, 40, 450, 30, 450, 500];
+const deleteIntervals = [100, 150, 200, 250, 30, 35, 50, 60, 70];
 
 // //  intervals in seconds
 // const createIntervals = [1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000,1000, 1500, 2000, 2500, 3000, 3500, 4000, 4500, 5000];
