@@ -3,6 +3,7 @@ import Head from 'next/head';
 import Script from 'next/script';
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import styled from 'styled-components'; 
 import {
   Card,
   CardContent,
@@ -26,11 +27,23 @@ import {
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import { ExpandMore, Close  } from '@mui/icons-material';
 import Cookies from 'js-cookie';
+import _ from "lodash";
+
+
 
 const statusImages = {
   win: '/assets/icons/win.png',
   cancel: '/assets/icons/cancelled.png',
 };
+
+const DateTextContainer = styled.div`
+  display: flex;
+  flex-direction: column;
+  
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: #00004d;
+`;
 
 const Page = () => {
 
@@ -132,6 +145,38 @@ const Page = () => {
   };
 
 
+  const handleCancel = async (session_id) => {
+    try {
+      await axios.post(`/api/gamesession/cancelDisputedGame?userId=${storedUser.user_id}`, 
+      {sessionId : session_id},
+      {
+        headers: {
+          'Authorization': `${storedToken}`
+        }
+      });
+      // Reload the page or update the local state after canceling the game
+      // window.location.reload();
+    } catch (error) {
+      console.error('Error canceling game:', error);
+    }
+  };
+
+  // Debounced functions
+  const debouncedHandleResolve = _.debounce(handleResolve, 400);
+  const debouncedHandleCancel = _.debounce(handleCancel, 400);
+
+  const formatDate = (dateString) => {
+    const date = new Date(dateString);
+    const day = date.getDate();
+    const month = date.toLocaleString('default', { month: 'short' });
+    const time = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' , second : '2-digit' });
+    return (
+      <DateTextContainer>
+        <span>{time}</span>
+      </DateTextContainer>
+    );
+  };
+
 
   return (
     <Container >
@@ -187,17 +232,23 @@ const Page = () => {
                 </Typography>
               </Box>
               <CardContent>
-                <Box display="flex" alignItems="center">
+                <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
                   <Typography variant="body2" color="text.secondary">
                     <strong>{game.creator_username}  : </strong> {game.creator_mobile}
                   </Typography>
                   {renderStatusImage(game.creator_status)}
+                  <Typography variant="body1" color="text.secondary">
+                    <strong> {formatDate(game.creatorTime)} </strong> 
+                  </Typography>
                 </Box>
-                <Box display="flex" alignItems="center">
+                <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
                   <Typography variant="body2" color="text.secondary">
                     <strong>{game.opponent_username}  :</strong> {game.opponent_mobile}
                   </Typography>
                   {renderStatusImage(game.opponent_status)}
+                  <Typography variant="body1" color="text.secondary">
+                    <strong> {formatDate(game.opponentTime)} </strong> 
+                  </Typography>
                 </Box>
                 <Typography variant="body2" color="text.secondary">
                   <strong>Fee:</strong> {game.fee}
@@ -205,9 +256,14 @@ const Page = () => {
                 <Typography variant="body2" color="text.secondary">
                   <strong>Prize:</strong> {game.prize}
                 </Typography>
+                <Box display="flex" alignItems="center" justifyContent="space-between" width="100%">
                 <Typography variant="body2" color="text.secondary">
                   <strong>Room Code:</strong> {game.room_code}
                 </Typography>
+                <Typography variant="body1" color="text.secondary">
+                    <strong> {formatDate(game.created_at)} </strong> 
+                </Typography>
+                </Box>
                 {game.creator_cancel_reason && (
                   <Typography variant="body2" color="text.secondary">
                     <strong>Creator Cancel Reason:</strong> {game.creator_cancel_reason}
@@ -293,12 +349,26 @@ const Page = () => {
                   <Button
                     variant="contained"
                     color="primary"
-                    onClick={() => handleResolve(game)}
+                    onClick={() => debouncedHandleResolve(game)}
                     sx={{ ml: 2 }}
                   >
                     Resolve
                   </Button>
                 </Box>
+
+                {(game.creator_status === 'cancel' || game.opponent_status === 'cancel') && (
+                 <Box display="flex" justifyContent="center" mt={1}>
+                   <Button
+                     variant="contained"
+                     color="error"
+                     onClick={() => debouncedHandleCancel(game.session_id)}
+                     sx={{ width: '100%' }}
+                   >
+                     Cancel
+                   </Button>
+                 </Box>
+                )}
+              
               </CardContent>
             </Card>
           </Grid>

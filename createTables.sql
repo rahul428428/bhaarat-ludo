@@ -62,6 +62,8 @@ CREATE TABLE GameSessions (
     prize INT, -- Representing prize as an integer
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
     updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    creatorTime TIMESTAMP NULL DEFAULT NULL,
+    opponentTime TIMESTAMP NULL DEFAULT NULL,
     FOREIGN KEY (challenge_id) REFERENCES Challenges(challenge_id),
     FOREIGN KEY (creator_id) REFERENCES Users(user_id),
     FOREIGN KEY (opponent_id) REFERENCES Users(user_id),
@@ -190,3 +192,31 @@ CREATE TABLE webhooks (
     udf3 VARCHAR(25),
     upi_txn_id VARCHAR(50)
 );
+
+DELIMITER //
+CREATE TRIGGER update_creator_time
+BEFORE UPDATE ON GameSessions
+FOR EACH ROW
+BEGIN
+    -- Only update creatorTime if the creator_status is changing
+    IF (OLD.creator_status IS NULL AND NEW.creator_status IS NOT NULL) 
+        OR (OLD.creator_status IS NOT NULL AND NEW.creator_status IS NULL)
+        OR (OLD.creator_status <> NEW.creator_status) THEN
+        SET NEW.creatorTime = CURRENT_TIMESTAMP;
+    END IF;
+END; //
+DELIMITER ;
+
+DELIMITER //
+CREATE TRIGGER update_opponent_time
+BEFORE UPDATE ON GameSessions
+FOR EACH ROW
+BEGIN
+    -- Only update opponentTime if the opponent_status is changing
+    IF (OLD.opponent_status IS NULL AND NEW.opponent_status IS NOT NULL) 
+        OR (OLD.opponent_status IS NOT NULL AND NEW.opponent_status IS NULL)
+        OR (OLD.opponent_status <> NEW.opponent_status) THEN
+        SET NEW.opponentTime = CURRENT_TIMESTAMP;
+    END IF;
+END; //
+DELIMITER ;
