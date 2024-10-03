@@ -155,7 +155,7 @@ const Page = () => {
         }
       });
       // Reload the page or update the local state after canceling the game
-      // window.location.reload();
+      window.location.reload();
     } catch (error) {
       console.error('Error canceling game:', error);
     }
