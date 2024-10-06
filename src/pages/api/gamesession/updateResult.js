@@ -68,7 +68,7 @@ export default authMiddleware( async function handler(req, res){
     if (screenshot !== null) {
       const fileContent = await fs.promises.readFile(screenshot.filepath);
       const params = {
-        Bucket: "bhaaratludov2", // Your Space name
+        Bucket: "bhaaratludov3", // Your Space name
         Key: `uploads/${screenshot.newFilename}`, // File path in the Space
         Body: fileContent,
         ACL: "public-read", // Define ACL permissions
