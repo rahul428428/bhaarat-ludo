@@ -15,7 +15,7 @@ export default async function handler(req, res) {
 
   const { phone_number, otp } = req.body;
   const customer_id = process.env.C_ID;
-  const auth_token =  process.env.AUTH_TOKEN;
+  let auth_token =  process.env.AUTH_TOKEN;
    
   try {
     const user = await getUserByPhoneNumber(phone_number);
@@ -28,6 +28,13 @@ export default async function handler(req, res) {
 
    // validate otp api call
     try {
+
+      const resp = await axios.get(`https://cpaas.messagecentral.com/auth/v1/authentication/token?customerId=C-AAF955D3999845F&key=UXdlcnR5QCMxMjM=&scope=NEW&country=91&email=1996meenarahul@gmail.com`, 
+        {});
+    
+      auth_token = resp.data.token;
+      
+
       const response = await axios.get(`https://cpaas.messagecentral.com/verification/v2/verification/validateOtp?countryCode=91&mobileNumber=${phone_number}&verificationId=${verificationId}&customerId=${customer_id}&code=${otp}`,
         {
           headers: {
