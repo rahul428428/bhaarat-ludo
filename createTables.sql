@@ -220,3 +220,21 @@ BEGIN
     END IF;
 END; //
 DELIMITER ;
+
+
+
+DELIMITER //
+
+CREATE TRIGGER update_session_status_to_dispute
+BEFORE UPDATE ON GameSessions
+FOR EACH ROW
+BEGIN
+    -- Check if only one of the creator_status or opponent_status is updated and the other is empty
+    IF (NEW.creator_status IS NOT NULL AND NEW.creator_status <> '' AND (NEW.opponent_status IS NULL OR NEW.opponent_status = ''))
+    OR (NEW.opponent_status IS NOT NULL AND NEW.opponent_status <> '' AND (NEW.creator_status IS NULL OR NEW.creator_status = '')) THEN
+        -- Update the session_status to 'dispute'
+        SET NEW.session_status = 'dispute';
+    END IF;
+END; //
+
+DELIMITER ;
