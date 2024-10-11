@@ -204,7 +204,7 @@ async function createChallenge(io) {
 
         console.log("debug create challenge in cronJOb", results, count);
 
-        const NChallenges = [1,2,3];
+        const NChallenges = [1,2;
         const N = getRandomElement(NChallenges);
 
 
