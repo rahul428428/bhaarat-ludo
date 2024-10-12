@@ -213,20 +213,21 @@ const CreateBattle = () => {
       setMyChallenge(mychallenge);
       myChallengeRef.current = mychallenge; // Update ref
       
+      //wrote in backend
       // setting the mychallenge to usersession 
-     await axios.post(`/api/session/setMyChallenge?userId=${storedUser.user_id}`, {
-        challenge : mychallenge
-      },{
-        headers: {
-          'Authorization': `${storedToken}`
-        }
-      })
-      .then((response) => {
-        console.log(response.data);
-      })
-      .catch(error => {
-        console.error('Error setting mychallenge state:', error);
-      });
+    //  await axios.post(`/api/session/setMyChallenge?userId=${storedUser.user_id}`, {
+    //     challenge : mychallenge
+    //   },{
+    //     headers: {
+    //       'Authorization': `${storedToken}`
+    //     }
+    //   })
+    //   .then((response) => {
+    //     console.log(response.data);
+    //   })
+    //   .catch(error => {
+    //     console.error('Error setting mychallenge state:', error);
+    //   });
 
     })
     .catch(error => {

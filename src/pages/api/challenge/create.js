@@ -115,6 +115,11 @@ export default authMiddleware( async function handler(req, res) {
                  if (res.socket.server.notifyChallengeUpdate) {
                    res.socket.server.notifyChallengeUpdate();
                  }
+
+                 await connection.execute(
+                  `UPDATE UserSessions SET mychallenge = ?  WHERE user_id = ?`,
+                  [newChallenge, creator_id]
+                );
                  
                  res.status(201).json( newChallenge );
              } catch (error) {
