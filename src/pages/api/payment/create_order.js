@@ -33,7 +33,7 @@ export default authMiddleware ( async function handler(req, res) {
 
         // Check if the user has an active challenge
         const [existingGameSession] = await connection.execute(
-            `SELECT * FROM GameSessions WHERE (creator_id = ${user_id} OR opponent_id = ${user_id}) AND session_status = 'pending' OR session_status = 'dispute'  `
+            `SELECT * FROM GameSessions WHERE (creator_id = ${user_id} OR opponent_id = ${user_id}) AND (session_status = 'pending' OR session_status = 'dispute' )  `
           );
 
           if (existingGameSession.length > 0) {
