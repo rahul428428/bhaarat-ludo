@@ -146,7 +146,7 @@ const avatars = [
 // const entryFees = [30,50,20,20,30,10,10,20,40];
 
 // 50,80,100,120,140,150,20
-const entryFees = [50,100,250,200,500,550,250,150,200,250,350,350,350, 300, 500, 300, 100, 300, 550, 350, 400, 300, 450, 250];
+const entryFees = [50,100,250,200,,250,150,200,250,350,350,350, 300, 500, 300, 100, 300, 500, 350, 400, 300, 450, 250];
 
 // Increase intervals to fast  down the creation and deletion process
 // const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
