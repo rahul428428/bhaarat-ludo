@@ -4,6 +4,9 @@ import { connectToDatabase } from "src/database/db";
 import authAdminMiddleware from "src/utils/authAdminMiddleware";
 import { getUserByUserId } from "src/utils/securityutils";
 
+// In-memory object to track ongoing requests
+const ongoingRequests = new Map();
+
 export default authAdminMiddleware(async function handler(req, res) {
   if (req.method !== 'POST') {
     res.setHeader('Allow', ['POST']);
@@ -11,6 +14,16 @@ export default authAdminMiddleware(async function handler(req, res) {
   }
   
   const { winnerId, sessionId } = req.body;
+
+  const { userId } = req.query;
+
+  // Check if there's an ongoing request for this user
+  if (ongoingRequests.has(userId)) {
+    return res.status(429).json({ message: 'Request is already being processed' });
+  }
+
+   // Mark the request as ongoing for this user
+   ongoingRequests.set(userId, true); 
 
   if (!winnerId || !sessionId) {
     return res.status(400).json({ message: 'Winner ID and Session ID are required.' });
@@ -142,6 +155,7 @@ export default authAdminMiddleware(async function handler(req, res) {
     await connection.rollback();
     res.status(500).json({ message: error.message });
   } finally {
+    ongoingRequests.delete(userId); // Remove the user from tracking after request is processed
     connection.end();
   }
 });

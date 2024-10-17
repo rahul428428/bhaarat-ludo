@@ -238,3 +238,18 @@ BEGIN
 END; //
 
 DELIMITER ;
+
+
+
+CREATE TABLE Users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    phone_number VARCHAR(20) UNIQUE,
+    wallet_balance INT DEFAULT 0,
+    withdrawal_balance INT DEFAULT 0,
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP, 
+    name VARCHAR(100),
+    address VARCHAR(255),
+    avatar VARCHAR(100),
+    isOnline BOOLEAN default false;
+);
