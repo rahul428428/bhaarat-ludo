@@ -96,17 +96,18 @@ const RoomCodeContainer = styled.div`
 
 const Notification = styled.div`
   position: absolute;
-  top: 50%;
+  top: 35%;
   left: 50%;
   transform: translateX(-50%);
-  background-color: #4caf50;
+  background-color: green; /* Added transparency with 0.8 alpha */
   color: white;
   padding: 10px;
   border-radius: 5px;
   z-index: 1000; /* Ensure this is on top of all elements */
   display: ${(props) => (props.show ? 'block' : 'none')};
-  transition: opacity 0.2s ease-in-out;
+  transition: opacity 0.3s ease-in-out;
 `;
+
 
 const WaitingRoomCodeContainerText = styled.div`
   padding: 20px;
