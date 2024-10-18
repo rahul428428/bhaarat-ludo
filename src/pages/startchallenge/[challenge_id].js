@@ -90,9 +90,24 @@ const RoomCodeContainer = styled.div`
   border-radius: 5px;
   background-color: #f54c14;
   color: blue;
+  cursor: pointer;
 `;
 
- 
+
+const Notification = styled.div`
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4caf50;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  z-index: 1000; /* Ensure this is on top of all elements */
+  display: ${(props) => (props.show ? 'block' : 'none')};
+  transition: opacity 0.2s ease-in-out;
+`;
+
 const WaitingRoomCodeContainerText = styled.div`
   padding: 20px;
   font-weight: bold;
@@ -523,6 +538,18 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
     // Notification dialog state
     const [openNotification, setOpenNotification] = useState(true);
 
+    const [showNotification, setShowNotification] = useState(false);
+
+    // Function to handle copying room code
+    const handleCopyRoomCode = () => {
+      navigator.clipboard.writeText(roomCode).then(() => {
+        setShowNotification(true);// Show the "Copied" message
+        setTimeout(() => setShowNotification(false), 1000); // Hide after 2 seconds
+      }).catch(err => {
+        console.error("Failed to copy room code: ", err);
+      });
+    };
+
     // Function to play the notification sound
     const playNotificationSound = () => {
       const audio = new Audio('/sound/matchFoundSound.mp3');
@@ -760,12 +787,15 @@ const RunningChallenge = ({ creator_username, opponent_username,creator_avatar,o
           ) : (
             <> <SectionTitle>Room Code</SectionTitle>
               {roomCode ? (
-                <RoomCodeContainer>{roomCode}</RoomCodeContainer>
+                <RoomCodeContainer onClick={handleCopyRoomCode}>{roomCode}</RoomCodeContainer>
               ) : (
                 <RoomCodeContainer  > <WaitingRoomCodeContainerText blinking>Waiting For Room Code </WaitingRoomCodeContainerText> </RoomCodeContainer>
               )}
             </>
           )}
+          <Notification show={showNotification}>
+           Room Code Copied
+          </Notification>
         </Section>
       )}
   

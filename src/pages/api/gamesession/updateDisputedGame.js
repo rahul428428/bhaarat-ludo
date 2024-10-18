@@ -41,9 +41,11 @@ export default authAdminMiddleware(async function handler(req, res) {
       return res.status(404).json({ message: 'Session not found.' });
     }
 
-    // if(session_status === 'completed'){
-    //   res.status(403).json({ message: 'Game Table already updated' });
-    // }
+    const { session_status } = session[0];
+
+    if(session_status === 'completed'){
+      res.status(403).json({ message: 'Game Table already updated' });
+    }
 
     const { creator_id, opponent_id, prize } = session[0];
    

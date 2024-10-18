@@ -22,7 +22,8 @@ import {
   Select,
   MenuItem,
   FormControl,
-  InputLabel
+  InputLabel,
+  Snackbar
 } from '@mui/material';
 import { Layout as DashboardLayout } from 'src/layouts/dashboard/layout';
 import { ExpandMore, Close  } from '@mui/icons-material';
@@ -64,6 +65,13 @@ const Page = () => {
   const indexOfLastItem = currentPage * itemsPerPage;
   const indexOfFirstItem = indexOfLastItem - itemsPerPage;
   const currentItems = disputedGames.slice(indexOfFirstItem, indexOfLastItem);
+
+  const [snackbarMessage, setSnackbarMessage] = useState('');
+  const [openSnackbar, setOpenSnackbar] = useState(false);
+
+  const handleSnackbarClose = () => {
+    setOpenSnackbar(false);
+  };
 
   
   useEffect(() => {
@@ -140,6 +148,9 @@ const Page = () => {
         prev.map((g) => (g.session_id === game.session_id ? { ...g, session_status: 'completed' } : g))
       );
     } catch (error) {
+      setSnackbarMessage(error.response.data.message);
+      setOpenSnackbar(true);
+      window.location.reload();
       console.error('Error resolving dispute:', error);
     }
   };
@@ -401,6 +412,15 @@ const Page = () => {
           <img src={selectedImage} alt="Full Screen" style={{ width: '100%' }} />
         </DialogContent>
       </Dialog>
+
+      <Snackbar
+        open={openSnackbar}
+        autoHideDuration={2000}
+        onClose={handleSnackbarClose}
+        message={snackbarMessage}
+        anchorOrigin={{ vertical: 'top', horizontal: 'center' }}
+        style={{ marginTop: '485px' }} 
+      />
     </Container>
   );
 };
