@@ -33,7 +33,7 @@ export default authAdminMiddleware(async function handler(req, res) {
 
   try {
     const [session] = await connection.execute(
-      `SELECT creator_id, opponent_id, prize FROM GameSessions WHERE session_id = ?`,
+      `SELECT creator_id, opponent_id, prize , session_status FROM GameSessions WHERE session_id = ?`,
       [sessionId]
     );
 
@@ -41,9 +41,9 @@ export default authAdminMiddleware(async function handler(req, res) {
       return res.status(404).json({ message: 'Session not found.' });
     }
 
-    // if(session_status === 'completed'){
-    //   res.status(403).json({ message: 'Game Table already updated' });
-    // }
+    if(session_status === 'completed'){
+      res.status(403).json({ message: 'Game Table already updated' });
+    }
 
     const { creator_id, opponent_id, prize } = session[0];
    
