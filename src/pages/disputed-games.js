@@ -130,7 +130,13 @@ const Page = () => {
   };
 
   const handleResolve = async (game) => {
-    const winnerId = selectedWinner[game.session_id] === game.creator_mobile ? game.creator_id : game.opponent_id;
+    // const winnerId = selectedWinner[game.session_id] === game.creator_mobile ? game.creator_id : game.opponent_id;
+    const winnerId = selectedWinner[game.session_id] === game.creator_mobile 
+                     ? game.creator_id 
+                     : selectedWinner[game.session_id] === game.opponent_mobile 
+                     ? game.opponent_id 
+                     : null;
+
 
     try {
       await axios.post(`/api/gamesession/updateDisputedGame?userId=${storedUser.user_id}`, 
@@ -150,7 +156,6 @@ const Page = () => {
     } catch (error) {
       setSnackbarMessage(error.response.data.message);
       setOpenSnackbar(true);
-      window.location.reload();
       console.error('Error resolving dispute:', error);
     }
   };
@@ -166,7 +171,7 @@ const Page = () => {
         }
       });
       // Reload the page or update the local state after canceling the game
-      window.location.reload();
+      window.location.reload
     } catch (error) {
       console.error('Error canceling game:', error);
     }

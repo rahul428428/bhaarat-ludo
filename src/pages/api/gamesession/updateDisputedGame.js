@@ -17,6 +17,11 @@ export default authAdminMiddleware(async function handler(req, res) {
 
   const { userId } = req.query;
 
+  
+  if (!winnerId || !sessionId) {
+    return res.status(400).json({ message: 'Please Select Winner' });
+  }
+
   // Check if there's an ongoing request for this user
   if (ongoingRequests.has(userId)) {
     return res.status(429).json({ message: 'Request is already being processed' });
@@ -25,9 +30,6 @@ export default authAdminMiddleware(async function handler(req, res) {
    // Mark the request as ongoing for this user
    ongoingRequests.set(userId, true); 
 
-  if (!winnerId || !sessionId) {
-    return res.status(400).json({ message: 'Winner ID and Session ID are required.' });
-  }
 
   const connection = await connectToDatabase();
 
