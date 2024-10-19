@@ -1,35 +1,84 @@
-// hooks/useUserStatus.js
 import { useEffect } from 'react';
+import axios from 'axios';
 import io from 'socket.io-client';
 
+
+
 const useUserStatus = (userId, authToken) => {
-  useEffect(() => {
-    // Connect to Socket.io server
-    const socket = io('https://bhaaratludo.com', {
-      path: '/api/socketio', // Ensure this matches your backend API route
-      transports: ['websocket'], // Only allow WebSocket transport
-      auth: {
-        token: authToken, // Pass authorization token if necessary
-      },
-    });
+    useEffect(() => {
+        const socket = io(); // Initialize the socket connection
 
-    // Handle successful connection
-    socket.on('connect', () => {
-      console.log('Socket connected:', socket.id);
-      // Handle setting the user online here (optional)
-    });
+        const handleUserOnline = async () => {
+            console.log('Setting user state to online:', userId);
+            try {
+                const response = await axios.post(`/api/user/online?userId=${userId}`, {}, {
+                    headers: {
+                        'Authorization': authToken
+                    }
+                });
+                console.log('User online API response:', response.data);
+            } catch (error) {
+                console.error('Error setting user state online:', error);
+            }
+        };
 
-    // Handle disconnection
-    socket.on('disconnect', () => {
-      console.log('Socket disconnected:', socket.id);
-      // Handle setting the user offline here (optional)
-    });
+        const handleUserOffline = async () => {
+            console.log('Setting user state to offline:', userId);
+            try {
+                const response = await axios.post(`/api/user/offline?userId=${userId}`, {}, {
+                    headers: {
+                        'Authorization': authToken
+                    }
+                });
+                console.log('User offline API response:', response.data);
+            } catch (error) {
+                console.error('Error setting user state offline:', error);
+            }
+        };
 
-    // Cleanup on component unmount or user ID change
-    return () => {
-      socket.disconnect();
-    };
-  }, [userId, authToken]); // Only re-run if userId or authToken changes
+        // When socket connects, set user online
+        socket.on('connect', () => {
+            console.log('Socket connected');
+            handleUserOnline();
+        });
+
+        // When socket disconnects, set user offline
+        socket.on('disconnect', () => {
+            console.log('Socket disconnected');
+            handleUserOffline();
+        });
+
+        // Fallback: Handle browser visibility and unload events
+        const handleVisibilityChange = () => {
+            if (document.visibilityState === 'hidden') {
+                console.log('Document hidden, setting user offline');
+                handleUserOffline();
+            } else {
+                console.log('Document visible, setting user online');
+                handleUserOnline();
+            }
+        };
+
+        const handleBeforeUnload = (e) => {
+            console.log('Before unload event triggered, setting user offline');
+            handleUserOffline();
+            e.preventDefault();
+            return (e.returnValue = 'Are you sure you want to leave?');
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        window.addEventListener('beforeunload', handleBeforeUnload);
+
+        // Cleanup on unmount
+        return () => {
+            handleUserOffline(); // Ensure offline status before disconnecting
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+            window.removeEventListener('beforeunload', handleBeforeUnload);
+            socket.disconnect(); // Disconnect socket on cleanup
+        };
+    }, [userId, authToken]);
+
+    return null;
 };
 
 export default useUserStatus;
