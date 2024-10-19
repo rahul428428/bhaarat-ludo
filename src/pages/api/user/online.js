@@ -38,9 +38,9 @@ export default authMiddleware( async function handler(req, res) {
                if (!validUserIds.has(creatorId)) {
                    phoneNumberList.forEach(async phoneNumber => {
                       //  sendTextSMS(phoneNumber);
-                      const user = await getUserByPhoneNumber(phoneNumber);
+                      const reciever = await getUserByPhoneNumber(phoneNumber);
                       console.log("sending notification to this admin for user online ");
-                      const fcmToken = user.fcm_token;
+                      const fcmToken = reciever.fcm_token;
                       const message = `Name : ${user.name}`;
                       const messageIcon = user.avatar;
                       const messageTitle = `${user.username} is online`;
