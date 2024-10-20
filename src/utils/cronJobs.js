@@ -85,30 +85,30 @@ const names = [
     'Manjeet', 'Dharampal', 'narayan lal', 'shital', 'Umesh', 'Jafar Ali', 'Vikas', 'Bittu', 'Deni', 'Gopal lal',
     'Naveen lal', 'lalu🤣🤣', 'Maan Singh', 'Tarun', 'Shiv prasad', 'Dilavar', 'Abhishek12', 'Parkash', 'Pritam', 'Bajaj',
     'Mannu', 'Nad33m', 'Said ahmed', 'Jeetu', 'Kataria', 'Mo. vahid', 'Ashok agrrwal', 'prinsh', 'jai kishan', 'Vinod Kumar',
-    'Shivam', 'Lalchand', 'suraj pal', 'rahul', 'suresh','rinku', 'kalu lal', 'Bunda ram', 'shjad ali', 'kauva', 'Sethi', 'manoj', 'deepak', 'sukhbir', 'prem', 'babu lal',
-    'madan', 'Jamaal', 'Abhisek', 'rajdev', 'rohtash', 'nitin', 'malkeet', 'Ramji', 'yasin', 'suresh', 'Julfikar',
+    'Shivam', 'Lalchand', 'Suraj pal', 'R``hul', 'Suresh','Rinku', 'Kalu Don', 'Bunda ram', 'Shjad ali', 'kauva', 'Sethi', 'Manoj', 'deepak', 'sukhbir', 'prem', 'babu lal',
+    'Madan', 'Jamaal', 'Abhisek', 'rajdev', 'rohtash', 'nitin', 'malkeet', 'Ramji', 'yasin', 'suresh', 'Julfikar',
     'Kundan', 'Jaibir', 'Tilakraj', 'Rahul', 'Vipin', 'Vicky', 'Sahnaj', , 'Pintu', 'Shahid', 'Satish', 'Tarun',
-    'vivek', 'prince', 'amit', 'devesh', 'manoj', 'arun','Chunaram', 'Arjun', 'Vikrant', 'Rinku', 'Rohit', 'Suraj', 'umar', 'suresh', 'rajiv shah', 'rahul', 'javed',
+    'Vivek', 'Prince', 'Amit', 'Devesh', 'Manoj', 'Arun','Chunaram', 'Arjun', 'Vikrant', 'Rinku', 'Rohit', 'Suraj', 'umar', 'suresh', 'rajiv shah', 'rahul', 'javed',
     'Karishan', 'RajKumar', 'Adil', 'Aman', 'Yadvir', 'Ganga ram', 'Ramniwas', 'Gulshan singh', 'Un=known', 'sunil',
     'Nadeem', 'Sallu Bhai', '☠️Tarq☠️', 'Gopal', 'Banti', 'satish', 'Atif', 'Shivam', 'महेश', 'sauhal', 'lokesh', 'sajid',
-    'arun', 'Adarsh', 'Sanny💋👄', 'Mukesh', 'virender','Ghantoli', 'nitin', 'adil', 'subhash', 'sushil', 'muzmil', 'abhinav', 'shivraj',
+    'Arun💯', 'Adarsh', 'Sanny💋👄', 'Mukesh', 'virender','Ghantoli', 'nitin', 'adil', 'subhash', 'sushil', 'muzmil', 'abhinav', 'shivraj',
     'riyajul', 'Anoop Roy', 'Chandpreet', 'ved pal', 'leelu', 'Sahnabaj', 'Rahul singh','Bhkkkk🤪',
     'nabi hussain', 'Ajay', 'Ram kuamr', 'Nanak Chand', 'Santram', 'Karan', 'Harunga', 'No Bakwas',
-    'vijaypal', 'Titu', 'Kishan Singh', 'Aman Bhatt', 'Mayank' ,'Pandey ji', 'sachin tomar',
+    'vijaypal', 'Titu', 'Kishan Singh', 'Aman Bhatt', 'Mayank' ,'Pandey ji', 'sachin tomar','HArega',
     'ashwani', 'Dev', 'satpal kaura', 'Jaspreet', 'Satendra', 'Pintu', 'Sabir', 'rajesh',
     'Vivek', 'Laxman', 'Subhan', 'Manoj', 'Kamal', 'Rahul', 'Rohit', 'Jatin', 'A.K Gupta','Sharmaji',
-    'raju', 'monu', 'raj kumar', 'Nehda KA', 'Sohal Pal', 'Ajay Sadana', 'tulcharam',
-    'jitendra', 'Santosh ji', 'Punkaj', 'Dashrath', 'Adalat', 'ranjeet', 'sumnesh',
-    'Ashok kumar','Ram Niwas', 'Sonu', 'Suraj', 'RAAju', 'Rajesh', 'sumesh', 'sajan', 'fahim', 
+    'RajuDon', 'Monu', 'Raj Kumar', 'Nehda KA', 'Sohal Pal', 'Ajay Sadana', 'tulcharam',
+    'Jitendra', 'Santosh ji', 'Punkaj', 'Dashrath', 'Adalat', 'ranjeet', 'sumnesh',
+    'Ashok kumar','Ram Niwas', 'Sonu', 'Suraj', 'RAAju', 'Rajesh', 'Sumesh', 'Sajan', 'Fahim', 
     'Danish', 'Menpal', 'Vikash', 'Hitlar', 'Kala', 'Faiyaaz', 'Salim22','Akky007' ,'Ooooo',
     'AAftab', 'Vinayak', 'Dilshad', 'Mohd. kaish', 'Braj mohan', 'Neeraj', 
     'Netram', 'Akram Ali', 'Hansraj', 'Afjal', 'Amir Khan', 'Pankaj', 'Maisan', 
-    'nadem', 'Ajit⚽', 'Sorab', 'Amarnath', 'Jitesh', 'Manjeet', 'kouchu', 
+    'nadem', 'Ajit⚽', 'Sorab', 'Amarnath', 'Jitesh', 'Manjeet', 'Kouchu', 
     'Rama kant', 'Mujeeb', 'Amit pal', 'CChuni lal', 'Krish', 'Saud', 'Ankit','1122❤️❤️❤️',
     'chandan','राम रतन', 'आकाश', 'आमिर', 'परवीन', 'संदीप', 'सलमान', 'राजा राम', '❌🅱️🅾️❌',
     'रोहित', 'अनूप', 'रफी', 'दीपु', 'गौरव', 'जोनी', 'जय कुमार', 'फिरोज❤️‍🔥', 
     'दीपक', 'राजबीर', 'अरुण', 'भूरा राम', 'अर्जुन', 'छोटू', 'अल्ताब', 'राजू', 
-    'मोहम्मद अफजल', 'राजू', 'सतपाल', 'सुमित', 'याकूब', 'अर्शद', 'प्रिंस', 'रवि', 
+    'मोहम्मद अफजल', 'राजू❣️❣️', 'सतपाल', 'सुमित', 'याकूब', 'अर्शद', 'प्रिंस', 'रवि', 
     'सलीम', 'मुज़ामिल', 'अमर', 'शिशपाल', 'आदर्श', 'लेखराम', 'कृष्ण', 'मोहसिन', 
     'हरदेव', 'विरेंद्र', 'रामनाथ', 'अनिल' , 'राकेश', 'सचिन', 'आदिल', 'शाहबाज', 'राहुल', 'उपेंद्र', 'बाबर', 
     'रवि', 'ओमकार', 'विकास', 'लतेश', 'आशीष', 'कृष्ण', 'राजू😇😇', 
@@ -146,7 +146,7 @@ const avatars = [
 // const entryFees = [30,50,20,20,30,10,10,20,40];
 
 // 50,80,100,120,140,150,20
-const entryFees = [50,100,250,200,,250,150,200,250,350,350,350, 300, 500, 300, 100, 300, 500, 350, 300,  250];
+const entryFees = [50,100,150,200,250,300,350,400,450,500,550];
 
 // Increase intervals to fast  down the creation and deletion process
 // const createIntervals = [10, 15, 20, 25, 30, 35, 40, 45, 50];
