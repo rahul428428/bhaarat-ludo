@@ -9,7 +9,7 @@ import Script from 'next/script';
 
 
 const Page = () => {
-    const videoUrl = "https://bhaaratludov2.blr1.cdn.digitaloceanspaces.com/video/howtoPlay.mp4"; // Replace this with your actual CDN video URL
+    const videoUrl = "https://bhaaratludov3.blr1.cdn.digitaloceanspaces.com/video/howtoPlay.mp4"; // Replace this with your actual CDN video URL
   const playerRef = useRef(null);
 
   const openFullscreen = () => {
