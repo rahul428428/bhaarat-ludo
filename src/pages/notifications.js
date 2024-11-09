@@ -38,7 +38,7 @@ const Page  =  () => {
         <meta name="keywords" content="Bhaarat Ludo, Bharat Ludo, Play Ludo, Ludo Game, Win Cash" />
         <meta property="og:title" content="Bhaarat Ludo - Play Ludo and Win Cash" />
         <meta property="og:description" content="Play Ludo on Bhaarat Ludo and win real cash prizes. Join now and enjoy the game! Explore both Bhaarat Ludo and Bharat Ludo for exciting gameplay." />
-        <meta property="og:image" content="https://bhaaratludov2.blr1.cdn.digitaloceanspaces.com/backgroundsite.PNG.digitaloceanspaces.com/sitebackground.JPG" />
+        <meta property="og:image" content="https://bhaaratludov3.blr1.cdn.digitaloceanspaces.com/backgroundsite.PNG" />
         <meta property="og:url" content="https://bhaaratludo.com/notifications" />
       </Head>
 
