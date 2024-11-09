@@ -90,13 +90,13 @@ const Page = () => {
             headers: {
               'authorization': `${token}`,
               'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
-              'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+              'x-api-version': '2.0',
               'Content-Type': 'application/json',
             }
           }
         );
-    
-          setRefId(otpResponse.data.data.ref_id);
+         
+          setRefId(otpResponse.data.data.reference_id);
           setIsOtpSent(true);
           // Display Snackbar with message
           setSnackbarMessage(otpResponse.data.data.message);
@@ -114,12 +114,12 @@ const Page = () => {
     const storedToken = Cookies.get('authToken');
     const storedUser = Cookies.get('authUser') ? JSON.parse(Cookies.get('authUser')) : {};
     setLoading(true);
-    try {
+
       // Step 3: Verify OTP
       const verifyResponse = await axios.post('/api/verifyOtp', {
         "@entity": "in.co.sandbox.kyc.aadhaar.okyc.request",
-        "ref_id": refId,
-        "otp": otp,
+        "reference_id": String(refId),
+        "otp": String(otp),
       },
       {
         headers: {
@@ -134,8 +134,8 @@ const Page = () => {
       if (verifyResponse.data.code === 200) {
         setIsVerified(true);
         
-        const { split_address } = verifyResponse.data.data;
-        const { house, street, landmark, dist,subdist,po, pincode, state ,vtc} = split_address;
+        
+        const { house, street, landmark, dist,subdist,po, pincode, state ,vtc} = verifyResponse.data.data.address;
       
         let addressParts = [];
       
@@ -155,7 +155,7 @@ const Page = () => {
           const updateKYCResponse = await axios.post(`api/user/updateKYC?userId=${storedUser.user_id}`, {
             'FullName': `${verifyResponse.data.data.name}`,
             "adhaar_no": aadhaarNumber,
-            'imageBase64' : `${verifyResponse.data.data.photo_link}`,
+            'imageBase64' : `${verifyResponse.data.data.photo}`,
             'Address' : address
           },
           {
@@ -177,11 +177,7 @@ const Page = () => {
       } else {
         console.error('OTP verification failed:', verifyResponse.data.message);
       }
-    } catch (error) {
-      setSnackbarMessage(error.response.data.message);
-      setOpenSnackbar(true);
-      console.error('Error verifying OTP:', error);
-    }
+    
     setLoading(false);
   };
 
