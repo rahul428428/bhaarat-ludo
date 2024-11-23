@@ -10,7 +10,7 @@ export default authMiddleware( async function handler(req, res) {
     const { userId } = req.query;
     const {upiID,FullName} = req.body
 
-    if (!userId || !upiID || !FullName ) {
+    if (!userId || !upiID  ) {
       return res.status(400).json({ message: 'Missing required Feilds' });
     }
 

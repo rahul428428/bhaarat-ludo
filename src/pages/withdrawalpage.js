@@ -51,63 +51,59 @@ const Page = () => {
     try {
 
       // Step 1: Authenticate
-      const authResponse = await axios.post('api/authenticate',{},
+      // const authResponse = await axios.post('api/authenticate',{},
+      //   {
+      //     headers: {
+      //       'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+      //       'x-api-secret': 'secret_live_ico2ngdDOHZzNfgeFc4OPryfthCdaikT',
+      //       'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+      //     }
+      //   }
+      // );
+      // const token = authResponse.data.access_token;
+      
+
+    //   // Step 2: Verify UPI ID
+    //   const UPIResponse = await axios.get(`/api/upi/${upiID}`, 
+    //   {
+    //     headers: {
+    //       'authorization': `${token}`,
+    //       'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+    //       'x-api-version': 'v3.0#e5z12wlxa7rjlc'  
+    //     }
+    //   }
+    // );
+    
+    // console.log('UPIResponse  :', UPIResponse.data.data.name_at_bank);
+    
+    
+
+    try {
+      // Call API to update UPI ID
+      
+     const response =  await axios.post(`/api/user/updateUpi?userId=${storedUser.user_id}`, 
+        { upiID: upiID
+        },
         {
           headers: {
-            'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
-            'x-api-secret': 'secret_live_ico2ngdDOHZzNfgeFc4OPryfthCdaikT',
-            'x-api-version': 'v3.0#e5z12wlxa7rjlc',
+            'Authorization': `${storedToken}`
           }
         }
       );
-      const token = authResponse.data.access_token;
-      
-
-      // Step 2: Verify UPI ID
-      const UPIResponse = await axios.get(`/api/upi/${upiID}`, 
-      {
-        headers: {
-          'authorization': `${token}`,
-          'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
-          'x-api-version': 'v3.0#e5z12wlxa7rjlc'  
-        }
-      }
-    );
-    
-    console.log('UPIResponse  :', UPIResponse.data.data.name_at_bank);
-    
-    if(!UPIResponse.data.data.account_exists){
+       
+      console.log("responde is",response);
+      storedUser.upi_id = upiID;
+      Cookies.set('authUser', JSON.stringify(storedUser),{ expires: 1, secure: true,  sameSite: 'Lax'});
+      setDialogMessage(response.data);
       setDialogOpen(true);
-      setDialogMessage('Invalid UPI Id');
-    } else {
-
-      try {
-        // Call API to update UPI ID
-        
-       const response =  await axios.post(`/api/user/updateUpi?userId=${storedUser.user_id}`, 
-          { upiID: upiID,
-            FullName : UPIResponse.data.data.name_at_bank
-          },
-          {
-            headers: {
-              'Authorization': `${storedToken}`
-            }
-          }
-        );
-         
-        console.log("responde is",response);
-        storedUser.upi_id = upiID;
-        Cookies.set('authUser', JSON.stringify(storedUser),{ expires: 1, secure: true,  sameSite: 'Lax'});
-        setDialogMessage(response.data);
-        setDialogOpen(true);
-        setIsEditingUpi(false);
-      } catch (error) {
-        setDialogMessage(error.response.data.message);
-        setDialogOpen(true);
-        console.error('Error updating UPI ID:', error);
-      }
-
+      setIsEditingUpi(false);
+    } catch (error) {
+      setDialogMessage(error.response.data.message);
+      setDialogOpen(true);
+      console.error('Error updating UPI ID:', error);
     }
+
+    
      
     } catch (error) {
        
