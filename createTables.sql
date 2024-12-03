@@ -107,16 +107,17 @@ CREATE TABLE ChallengeRequest (
     FOREIGN KEY (requesting_user_id) REFERENCES Users(user_id)
 );
 
+-- not Required
 
-DELIMITER //  --calculates the time difference in minutes between the old created_at value and the new updated_at
-CREATE TRIGGER update_time_difference
-BEFORE UPDATE ON GameSessions
-FOR EACH ROW
-BEGIN
-    SET NEW.time_difference_minutes = TIMESTAMPDIFF(MINUTE, OLD.created_at, NEW.updated_at);
-END;
-//
-DELIMITER ;
+-- DELIMITER //  --calculates the time difference in minutes between the old created_at value and the new updated_at
+-- CREATE TRIGGER update_time_difference
+-- BEFORE UPDATE ON GameSessions
+-- FOR EACH ROW
+-- BEGIN
+--     SET NEW.time_difference_minutes = TIMESTAMPDIFF(MINUTE, OLD.created_at, NEW.updated_at);
+-- END;
+-- //
+-- DELIMITER ;
 
 
 CREATE TABLE UserSessions (

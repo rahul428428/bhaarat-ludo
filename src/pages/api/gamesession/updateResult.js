@@ -13,8 +13,8 @@ const s3Client = new S3Client({
   forcePathStyle: false,
   region: "us-east-1", // Replace with your Space's region
   credentials: {
-    accessKeyId: "DO00N9UJGLYFA6JNCQKD" , // Replace with your Spaces Access Key ID
-    secretAccessKey: "WoT/zRcdl+uO3qVZIyZsK5AQVk4GhwSs0hNsumBOEy4" // Replace with your Spaces Secret Access Key
+    accessKeyId: "DO00KCL6848BMCAFJBZF" , // Replace with your Spaces Access Key ID
+    secretAccessKey: "6UE/AyxOjdLKsMjP1julHb5k3GsMD27fylsNoML250Q" // Replace with your Spaces Secret Access Key
   }
 });
 
@@ -78,7 +78,7 @@ export default authMiddleware( async function handler(req, res){
       };
        try {
         const data = await s3Client.send(new PutObjectCommand(params));
-        newScreenshotPath = `https://bhaaratludov3.blr1.cdn.digitaloceanspaces.com/uploads/${screenshot.newFilename}`;
+        newScreenshotPath = `https://bharattech.blr1.digitaloceanspaces.com/uploads/${screenshot.newFilename}`;
         console.log("Successfully uploaded object: " + newScreenshotPath);
       } catch (err) {
         console.log("Error uploading to Space", err);
