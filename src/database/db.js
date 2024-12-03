@@ -18,9 +18,9 @@ export async function connectToDatabase() {
     var  connection = null;
     try{
          connection = await mysql.createConnection({
-           host: 'db-mysql-blr1-72947-do-user-17966927-0.j.db.ondigitalocean.com',
+           host: 'db-mysql-nyc3-73268-do-user-18482348-0.d.db.ondigitalocean.com',
            user: 'doadmin',
-           password: 'AVNS_jxCPWCX9F5d3YyB5lUm',
+           password: 'AVNS_0s2YTaenqw9zmw7KiK7',
            database: 'defaultdb',
            port : 25060,
            ssl: {
