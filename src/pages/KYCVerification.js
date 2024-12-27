@@ -70,8 +70,8 @@ const Page = () => {
           const authResponse = await axios.post('/api/authenticate',{},
             {
               headers: {
-                'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
-                'x-api-secret': 'secret_live_ico2ngdDOHZzNfgeFc4OPryfthCdaikT',
+                'x-api-key': 'key_live_Zd50XQrwNQ5RLWlGR1RBqmLJTe5MBQeh',
+                'x-api-secret': 'secret_live_NeVCBBOnAZMGkZhIBngeKyH4kd74cR3O',
                 'x-api-version': 'v3.0#e5z12wlxa7rjlc',
               }
             }
@@ -89,7 +89,7 @@ const Page = () => {
           {
             headers: {
               'authorization': `${token}`,
-              'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+              'x-api-key': 'key_live_Zd50XQrwNQ5RLWlGR1RBqmLJTe5MBQeh',
               'x-api-version': '2.0',
               'Content-Type': 'application/json',
             }
@@ -124,7 +124,7 @@ const Page = () => {
       {
         headers: {
           'authorization': `${accessToken}`,
-          'x-api-key': 'key_live_ZXTpqxTQeyBBtGWzdE0xPntRZO2MVv5b',
+          'x-api-key': 'key_live_Zd50XQrwNQ5RLWlGR1RBqmLJTe5MBQeh',
           'x-api-version': 'v3.0#e5z12wlxa7rjlc',
           'Content-Type': 'application/json',
         }
